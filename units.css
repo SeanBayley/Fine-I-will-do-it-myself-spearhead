@@ -3122,3 +3122,156 @@ details.phase-section > summary,
         padding: 0.6rem 0.85rem;
     }
 }
+
+/* ==========================================================================
+   Solo mobile bottom tabs (Cards / Units / Phases)
+   Floating pill nav; desktop layout unchanged.
+   ========================================================================== */
+
+.solo-bottom-nav {
+    display: none;
+}
+
+@media (min-width: 901px) {
+    #solo-panel-units {
+        min-width: 0;
+    }
+}
+
+@media (max-width: 900px) {
+    .app-container {
+        padding-bottom: 6.5rem;
+    }
+
+    .solo-bottom-nav {
+        display: flex;
+        position: fixed;
+        left: 50%;
+        bottom: calc(0.85rem + env(safe-area-inset-bottom, 0px));
+        transform: translateX(-50%);
+        z-index: 1200;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.35rem;
+        width: min(22rem, calc(100vw - 1.75rem));
+        padding: 0.45rem 0.55rem;
+        border-radius: 9999px;
+        background: rgba(24, 28, 36, 0.94);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        box-shadow:
+            0 12px 28px rgba(0, 0, 0, 0.45),
+            0 2px 8px rgba(0, 0, 0, 0.35),
+            inset 0 1px 0 rgba(255, 255, 255, 0.06);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+    }
+
+    .solo-tab-btn {
+        flex: 1 1 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.2rem;
+        margin: 0;
+        padding: 0.2rem 0.35rem 0.35rem;
+        border: none;
+        background: transparent;
+        color: rgba(226, 232, 240, 0.72);
+        cursor: pointer;
+        border-radius: 9999px;
+        min-height: 3.4rem;
+        touch-action: manipulation;
+        transition: color 160ms ease, transform 140ms ease;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .solo-tab-btn:active {
+        transform: scale(0.96);
+    }
+
+    .solo-tab-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 2.55rem;
+        height: 2.55rem;
+        border-radius: 9999px;
+        background: transparent;
+        transition: background-color 180ms ease, color 180ms ease, box-shadow 180ms ease, transform 160ms ease;
+    }
+
+    .solo-tab-icon .material-symbols-outlined {
+        font-size: 1.35rem;
+        line-height: 1;
+        font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+    }
+
+    .solo-tab-label {
+        font-size: 0.68rem;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+        line-height: 1;
+    }
+
+    .solo-tab-btn.is-active {
+        color: #fff;
+    }
+
+    .solo-tab-btn.is-active .solo-tab-icon {
+        /* Darken primary slightly so white icons stay readable on light faction themes */
+        background:
+            linear-gradient(0deg, rgba(0, 0, 0, 0.28), rgba(0, 0, 0, 0.28)),
+            var(--primary-color);
+        color: #fff;
+        box-shadow:
+            0 6px 14px rgba(var(--primary-color-rgb), 0.45),
+            0 0 0 1px rgba(255, 255, 255, 0.12) inset;
+        transform: translateY(-1px);
+    }
+
+    .solo-tab-btn.is-active .solo-tab-icon .material-symbols-outlined {
+        font-variation-settings: 'FILL' 1, 'wght' 600, 'GRAD' 0, 'opsz' 24;
+    }
+
+    .units-page-layout {
+        display: block;
+        gap: 0;
+    }
+
+    /* Cards tab: hide units + phases. Keep turn controls (game-left) visible. */
+    body[data-solo-tab="cards"] #solo-panel-units,
+    body[data-solo-tab="cards"] #phase-rules-column {
+        display: none !important;
+    }
+
+    /* Units tab */
+    body[data-solo-tab="units"] #phase-rules-column,
+    body[data-solo-tab="units"] .game-right-section,
+    body[data-solo-tab="units"] #card-display {
+        display: none !important;
+    }
+
+    /* Phases tab */
+    body[data-solo-tab="phases"] #solo-panel-units,
+    body[data-solo-tab="phases"] .game-right-section,
+    body[data-solo-tab="phases"] #card-display {
+        display: none !important;
+    }
+
+    /* When only turn controls show (units/phases tabs), tighten the chrome */
+    body[data-solo-tab="units"] .game-in-progress,
+    body[data-solo-tab="phases"] .game-in-progress {
+        display: block;
+    }
+
+    body[data-solo-tab="units"] .game-left-section,
+    body[data-solo-tab="phases"] .game-left-section {
+        width: 100%;
+    }
+
+    #solo-panel-units.is-active #unit-cards-container,
+    #phase-rules-column.is-active {
+        width: 100%;
+    }
+}

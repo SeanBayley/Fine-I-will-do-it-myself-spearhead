@@ -3435,4 +3435,40 @@ document.addEventListener('DOMContentLoaded', () => {
     // Confirm card drawing button
     confirmCardDrawingBtn.addEventListener('click', confirmCardDrawing);
 
+    // --- Mobile solo tabs: Cards / Units / Phases ---
+    const soloTabButtons = document.querySelectorAll('[data-solo-tab]');
+    const soloPanels = document.querySelectorAll('[data-solo-panel]');
+
+    function setSoloTab(tabId) {
+        if (!tabId) return;
+        document.body.dataset.soloTab = tabId;
+        soloPanels.forEach((panel) => {
+            panel.classList.toggle('is-active', panel.dataset.soloPanel === tabId);
+        });
+        soloTabButtons.forEach((btn) => {
+            const active = btn.dataset.soloTab === tabId;
+            btn.classList.toggle('is-active', active);
+            btn.setAttribute('aria-selected', active ? 'true' : 'false');
+            btn.tabIndex = active ? 0 : -1;
+        });
+        try {
+            sessionStorage.setItem('soloMobileTab', tabId);
+        } catch (err) {
+            console.warn('Could not persist solo mobile tab', err);
+        }
+        console.log('Solo mobile tab set to', tabId);
+    }
+
+    soloTabButtons.forEach((btn) => {
+        btn.addEventListener('click', () => setSoloTab(btn.dataset.soloTab));
+    });
+
+    let savedSoloTab = 'cards';
+    try {
+        savedSoloTab = sessionStorage.getItem('soloMobileTab') || 'cards';
+    } catch (err) {
+        /* ignore */
+    }
+    setSoloTab(savedSoloTab);
+
 }); 

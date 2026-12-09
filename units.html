@@ -25,14 +25,29 @@
             <h2 id="faction-name-header">Faction Name Loading...</h2>
         </div>
 
-        <!-- Game Controls Section -->
+        <!-- Mobile-only floating pill tabs: Cards / Units / Phases -->
+        <nav id="solo-bottom-nav" class="solo-bottom-nav" aria-label="Solo play sections" role="tablist">
+            <button type="button" class="solo-tab-btn is-active" role="tab" aria-selected="true" aria-controls="solo-panel-cards" id="solo-tab-cards-btn" data-solo-tab="cards">
+                <span class="solo-tab-icon" aria-hidden="true"><span class="material-symbols-outlined">layers</span></span>
+                <span class="solo-tab-label">Cards</span>
+            </button>
+            <button type="button" class="solo-tab-btn" role="tab" aria-selected="false" aria-controls="solo-panel-units" id="solo-tab-units-btn" data-solo-tab="units">
+                <span class="solo-tab-icon" aria-hidden="true"><span class="material-symbols-outlined">swords</span></span>
+                <span class="solo-tab-label">Units</span>
+            </button>
+            <button type="button" class="solo-tab-btn" role="tab" aria-selected="false" aria-controls="phase-rules-column" id="solo-tab-phases-btn" data-solo-tab="phases">
+                <span class="solo-tab-icon" aria-hidden="true"><span class="material-symbols-outlined">schedule</span></span>
+                <span class="solo-tab-label">Phases</span>
+            </button>
+        </nav>
+
+        <!-- Game chrome: turn/phase controls stay available on every mobile tab -->
         <div id="game-controls" class="game-controls">
             <div id="game-setup" class="game-setup">
                 <button id="start-game-btn" class="start-game-btn">Start Game</button>
             </div>
             
             <div id="game-in-progress" class="game-in-progress" style="display: none;">
-                <!-- Left Section: Game Status & Controls -->
                 <div class="game-left-section">
                     <div class="game-status-section">
                         <div class="turn-indicator">
@@ -52,8 +67,8 @@
                     </div>
                 </div>
                 
-                <!-- Right Section: Score & Cards -->
-                <div class="game-right-section">
+                <!-- Cards tab content (also shown beside controls on desktop) -->
+                <div class="game-right-section" data-solo-panel="cards" role="tabpanel" aria-labelledby="solo-tab-cards-btn" id="solo-panel-cards">
                     <div class="score-cards-container">
                         <div class="score-section">
                             <h3>Score</h3>
@@ -97,8 +112,8 @@
             </div>
         </div>
 
-        <!-- Card Display Section -->
-        <div id="card-display" class="card-display" style="display: none;">
+        <!-- Card Display Section (Cards tab on mobile) -->
+        <div id="card-display" class="card-display" data-solo-panel="cards" style="display: none;">
             <div class="card-header">
                 <h3 id="card-title">Round Cards</h3>
                 <button id="toggle-cards-btn" class="toggle-cards-btn">Show All Drawn</button>
@@ -109,40 +124,32 @@
         </div>
     
         <main id="units-content" class="units-page-layout">
-            <!-- Unit Cards Container Now First -->
-            <div id="unit-cards-container">
-                <!-- Unit cards will be loaded here by units.js -->
-            </div>
+            <section id="solo-panel-units" class="solo-panel" data-solo-panel="units" role="tabpanel" aria-labelledby="solo-tab-units-btn">
+                <div id="unit-cards-container">
+                    <!-- Unit cards will be loaded here by units.js -->
+                </div>
+            </section>
     
-            <!-- Phase Rules Column Now Second -->
-            <aside id="phase-rules-column">
+            <aside id="phase-rules-column" class="solo-panel" data-solo-panel="phases" role="tabpanel" aria-labelledby="solo-tab-phases-btn">
                 <h2>Phase Rules</h2>
-                <!-- Phase rules content will go here -->
-                <!-- REMOVED Placeholder -->
     
                 <details class="phase-section" data-phase="hero">
                     <summary>Hero Phase</summary>
-                    <!-- Content added by JS -->
                 </details>
                 <details class="phase-section" data-phase="movement">
                     <summary>Movement Phase</summary>
-                     <!-- Content added by JS -->
                 </details>
                 <details class="phase-section" data-phase="shooting">
                     <summary>Shooting Phase</summary>
-                     <!-- Content added by JS -->
                 </details>
                 <details class="phase-section" data-phase="charge">
                     <summary>Charge Phase</summary>
-                     <!-- Content added by JS -->
                 </details>
                 <details class="phase-section" data-phase="combat">
                     <summary>Combat Phase</summary>
-                     <!-- Content added by JS -->
                 </details>
                 <details class="phase-section" data-phase="end">
                     <summary>End of Turn</summary>
-                     <!-- Content added by JS -->
                 </details>
             </aside>
         </main>
