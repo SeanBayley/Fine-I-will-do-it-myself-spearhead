@@ -133,36 +133,35 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // --- NEW Helper function to display a single Unit Card ---
     function displayUnitCard(unit, container) {
-        const card = document.createElement('div');
+        // details/summary so the whole unit body can collapse (esp. mobile)
+        const card = document.createElement('details');
         card.className = 'unit-card';
+        card.open = true;
 
-        // Create unit header with background image
-        let headerHTML = '';
-        if (unit.imageUrl) {
-            // Calculate background position based on backgroundPosition property
-            let backgroundPosition = 'center center'; // Default
-            if (unit.backgroundPosition !== undefined) {
-                // Convert percentage to CSS background-position
-                // 100% means top of image aligns with top of card
-                // 0% means bottom of image aligns with bottom of card
-                backgroundPosition = `center ${unit.backgroundPosition}%`;
-            }
-            
-            headerHTML = `
-                <div class="unit-header" style="background-image: url('${escapeHtml(unit.imageUrl)}'); background-position: ${backgroundPosition};">
-                    <a href="${escapeHtml(unit.imageUrl)}" target="_blank" class="unit-image-link" title="View full-size image">
-                        <div class="unit-header-content">
-                            <h3>${unit.name}</h3>
-                            <div class="stats-container">
-            `;
-        } else {
-            headerHTML = `
-                <div class="unit-header">
-                    <div class="unit-header-content">
-                        <h3>${unit.name}</h3>
-                        <div class="stats-container">
-            `;
+        // Create unit header with background image (summary stays visible when collapsed)
+        let backgroundPosition = 'center center';
+        if (unit.imageUrl && unit.backgroundPosition !== undefined) {
+            // Convert percentage to CSS background-position
+            // 100% means top of image aligns with top of card
+            // 0% means bottom of image aligns with bottom of card
+            backgroundPosition = `center ${unit.backgroundPosition}%`;
         }
+
+        const headerStyle = unit.imageUrl
+            ? ` style="background-image: url('${escapeHtml(unit.imageUrl)}'); background-position: ${backgroundPosition};"`
+            : '';
+        // Dedicated image control — does not wrap the header (header tap toggles collapse)
+        const imageLinkHTML = unit.imageUrl
+            ? `<a href="${escapeHtml(unit.imageUrl)}" target="_blank" rel="noopener noreferrer" class="unit-image-link" title="View full-size image" aria-label="View full-size image of ${escapeHtml(unit.name)}"></a>`
+            : '';
+
+        let headerHTML = `
+            <summary class="unit-summary">
+                <div class="unit-header"${headerStyle}>
+                    <div class="unit-header-content">
+                        <h3>${escapeHtml(unit.name)}</h3>
+                        <div class="stats-container">
+        `;
 
         // Stats
         if (unit.stats) {
@@ -171,21 +170,14 @@ document.addEventListener('DOMContentLoaded', () => {
                  headerHTML += `<div class="stat-box"><span class="stat-label">${header.toUpperCase()}</span><span class="stat-value">${unit.stats[header]}</span></div>`;
             });
         }
-        
-        if (unit.imageUrl) {
-            headerHTML += `
-                            </div>
-                        </div>
-                    </a>
-                </div>
-            `;
-        } else {
-            headerHTML += `
+
+        headerHTML += `
                         </div>
                     </div>
+                    ${imageLinkHTML}
                 </div>
-            `;
-        }
+            </summary>
+        `;
 
         let cardHTML = headerHTML + '<div class="unit-content">';
 
@@ -292,6 +284,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
         card.innerHTML = cardHTML;
         container.appendChild(card);
+
+        // Image link must not toggle the unit collapse (summary click would otherwise)
+        const imageLink = card.querySelector('.unit-image-link');
+        if (imageLink) {
+            const stopToggle = (e) => e.stopPropagation();
+            imageLink.addEventListener('click', stopToggle);
+            imageLink.addEventListener('pointerdown', stopToggle);
+        }
         
         // Add event listeners for ability buttons
         const abilityButtons = card.querySelectorAll('.ability-activate-btn');

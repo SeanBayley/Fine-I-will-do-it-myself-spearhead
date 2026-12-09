@@ -79,6 +79,40 @@ header p a:hover {
     border-color: var(--primary-500);
 }
 
+/* Whole-unit collapse: header stays as summary, body hides when closed */
+details.unit-card > summary.unit-summary {
+    cursor: pointer;
+    list-style: none;
+    display: block;
+    position: relative;
+}
+
+details.unit-card > summary.unit-summary::-webkit-details-marker {
+    display: none;
+}
+
+details.unit-card > summary.unit-summary::marker {
+    content: '';
+}
+
+/* Collapse chevron — matches weapon-section marker language */
+details.unit-card > summary.unit-summary::before {
+    content: '\25B6';
+    position: absolute;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 3;
+    font-size: 0.85em;
+    color: var(--heading-color);
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.9);
+    transition: transform 0.2s ease-in-out;
+    pointer-events: none;
+}
+
+details.unit-card[open] > summary.unit-summary::before {
+    transform: rotate(90deg);
+}
+
 /* Unit Header with Background Image */
 .unit-header {
     position: relative;
@@ -87,6 +121,10 @@ header p a:hover {
     background-position: center;
     background-repeat: no-repeat;
     border-bottom: 1px solid var(--border-color);
+}
+
+details.unit-card:not([open]) > summary.unit-summary .unit-header {
+    border-bottom: none;
 }
 
 .unit-header::before {
@@ -100,35 +138,41 @@ header p a:hover {
     z-index: 1;
 }
 
+/* Dedicated image control (does not wrap the header — header tap collapses unit) */
 .unit-image-link {
-    display: block;
-    position: relative;
-    z-index: 2;
-    text-decoration: none;
-    color: inherit;
-    transition: opacity 0.2s ease-in-out;
-}
-
-.unit-image-link:hover {
-    opacity: 0.9;
-}
-
-.unit-image-link::after {
-    content: '🔍';
     position: absolute;
     top: 0.5rem;
     right: 0.5rem;
+    z-index: 4;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.25rem;
+    min-height: 2.25rem;
+    padding: 0.35rem 0.5rem;
     background: rgba(0, 0, 0, 0.7);
     color: white;
-    padding: 0.25rem 0.5rem;
-    border-radius: 0.25rem;
+    border-radius: 0.35rem;
+    text-decoration: none;
     font-size: 0.875rem;
-    opacity: 0;
-    transition: opacity 0.2s ease-in-out;
+    line-height: 1;
+    opacity: 0.85;
+    transition: opacity 0.2s ease-in-out, background-color 0.2s ease-in-out, transform 0.15s ease;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
 }
 
-.unit-image-link:hover::after {
+.unit-image-link::before {
+    content: '🔍';
+}
+
+.unit-image-link:hover,
+.unit-image-link:focus-visible {
     opacity: 1;
+    background: rgba(0, 0, 0, 0.85);
+}
+
+.unit-image-link:active {
+    transform: scale(0.94);
 }
 
 .unit-header-content {
@@ -617,6 +661,7 @@ details.phase-section > ul > li .ability-source {
 }
 
 /* Details summary hover feedback */
+details.unit-card > summary.unit-summary,
 details.weapon-section > summary,
 details.phase-section > summary {
     transition: background-color 160ms ease, box-shadow 160ms ease;
@@ -2789,8 +2834,10 @@ button,
 .effect-symbol,
 .library-card-item,
 .current-card-item,
+details.unit-card > summary.unit-summary,
 details.weapon-section > summary,
-details.phase-section > summary {
+details.phase-section > summary,
+.unit-image-link {
     touch-action: manipulation;
 }
 
@@ -2924,6 +2971,22 @@ details.phase-section > summary {
 
     .unit-header {
         padding: 1.25rem 1rem;
+        /* Room for collapse chevron + image control on small screens */
+        padding-left: 2.25rem;
+        padding-right: 3rem;
+    }
+
+    details.unit-card > summary.unit-summary::before {
+        top: 1rem;
+        left: 0.85rem;
+        font-size: 1rem;
+    }
+
+    /* Always-visible image control on touch / narrow viewports */
+    .unit-image-link {
+        opacity: 1;
+        min-width: 2.75rem;
+        min-height: 2.75rem;
     }
 
     /* Battle tactics scoring: stack card + actions */
