@@ -3343,15 +3343,24 @@ document.addEventListener('DOMContentLoaded', () => {
     
     toggleCardsBtn.addEventListener('click', toggleCardView);
     
-    closeTacticBtn.addEventListener('click', () => {
+    function closeTacticModal() {
         tacticModal.style.display = 'none';
         tacticModal.classList.remove('modal-stack-top');
-        // Restore previous modal if it exists
+        // Restore previous modal if it exists (e.g. opened from scoring / card management)
         if (previousModal) {
             previousModal.style.display = 'flex';
             previousModal = null;
         }
-    });
+    }
+
+    closeTacticBtn.addEventListener('click', closeTacticModal);
+    const tacticModalCloseX = document.getElementById('tactic-modal-close-x');
+    if (tacticModalCloseX) {
+        tacticModalCloseX.addEventListener('click', (e) => {
+            e.stopPropagation();
+            closeTacticModal();
+        });
+    }
     
     useCommandBtn.addEventListener('click', () => {
         const cardNumber = parseInt(tacticModal.dataset.currentCard);
@@ -3419,13 +3428,14 @@ document.addEventListener('DOMContentLoaded', () => {
             gameOverModal.style.display = 'none';
         }
         if (event.target === tacticModal) {
-            tacticModal.style.display = 'none';
-            tacticModal.classList.remove('modal-stack-top');
-            // Restore previous modal if it exists
-            if (previousModal) {
-                previousModal.style.display = 'flex';
-                previousModal = null;
-            }
+            closeTacticModal();
+        }
+    });
+
+    // Escape closes the open tactic card details
+    window.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && tacticModal.style.display === 'flex') {
+            closeTacticModal();
         }
     });
     
