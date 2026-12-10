@@ -1823,6 +1823,13 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     closeTacticBtn.addEventListener('click', closeTacticModal);
+    const matchTacticCloseX = document.getElementById('match-tactic-modal-close-x');
+    if (matchTacticCloseX) {
+        matchTacticCloseX.addEventListener('click', (e) => {
+            e.stopPropagation();
+            closeTacticModal();
+        });
+    }
 
     if (closeTwistBtn) {
         closeTwistBtn.addEventListener('click', closeTwistModal);
@@ -1902,6 +1909,15 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         if (event.target === gameOverModal) {
             gameOverModal.style.display = 'none';
+        }
+    });
+
+    window.addEventListener('keydown', (event) => {
+        if (event.key !== 'Escape') return;
+        if (tacticModal && tacticModal.style.display === 'flex') {
+            closeTacticModal();
+        } else if (twistModal && twistModal.style.display === 'flex') {
+            closeTwistModal();
         }
     });
 

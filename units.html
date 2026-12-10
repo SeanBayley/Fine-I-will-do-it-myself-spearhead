@@ -178,37 +178,42 @@
         </div>
         
                  <!-- Battle Tactic Modal -->
-         <div id="tactic-modal" class="modal" style="display: none;">
+         <div id="tactic-modal" class="modal" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="tactic-title">
              <div class="modal-content tactic-modal-content">
-                 <h3 id="tactic-title">Battle Tactic</h3>
-                 <div class="tactic-section">
-                     <h4>Battle Tactic</h4>
-                     <p id="tactic-description">Battle tactic description will appear here.</p>
-                     <div class="requirement-section">
-                         <h5>Requirement</h5>
-                         <p id="tactic-requirement">Requirement will appear here.</p>
-                     </div>
+                 <div class="modal-header tactic-modal-header">
+                     <h3 id="tactic-title">Battle Tactic</h3>
+                     <button type="button" id="tactic-modal-close-x" class="modal-close" aria-label="Close card details">&times;</button>
                  </div>
-                 <div class="command-section">
-                     <h4>Command Ability</h4>
-                     <div class="command-details">
-                         <div class="command-row">
-                             <strong>Name:</strong> <span id="command-name">Command name</span>
-                         </div>
-                         <div class="command-row">
-                             <strong>Timing:</strong> <span id="command-timing">Timing</span>
-                         </div>
-                         <div class="command-row">
-                             <strong>Declare:</strong> <span id="command-declare">Declaration</span>
-                         </div>
-                         <div class="command-row">
-                             <strong>Effect:</strong> <span id="command-effect">Effect description</span>
+                 <div class="tactic-modal-body">
+                     <div class="tactic-section">
+                         <h4>Battle Tactic</h4>
+                         <p id="tactic-description">Battle tactic description will appear here.</p>
+                         <div class="requirement-section">
+                             <h5>Requirement</h5>
+                             <p id="tactic-requirement">Requirement will appear here.</p>
                          </div>
                      </div>
-                 </div>
-                 <div class="tactic-buttons">
-                     <button id="use-command-btn" class="use-command-btn">Use Command</button>
-                     <button id="close-tactic-btn" class="close-tactic-btn">Close</button>
+                     <div class="command-section">
+                         <h4>Command Ability</h4>
+                         <div class="command-details">
+                             <div class="command-row">
+                                 <strong>Name:</strong> <span id="command-name">Command name</span>
+                             </div>
+                             <div class="command-row">
+                                 <strong>Timing:</strong> <span id="command-timing">Timing</span>
+                             </div>
+                             <div class="command-row">
+                                 <strong>Declare:</strong> <span id="command-declare">Declaration</span>
+                             </div>
+                             <div class="command-row">
+                                 <strong>Effect:</strong> <span id="command-effect">Effect description</span>
+                             </div>
+                         </div>
+                     </div>
+                     <div class="tactic-buttons">
+                         <button id="use-command-btn" class="use-command-btn">Use Command</button>
+                         <button id="close-tactic-btn" class="close-tactic-btn">Close</button>
+                     </div>
                  </div>
              </div>
          </div>
