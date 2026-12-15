@@ -8,7 +8,7 @@ This is a **client-side web application** that runs entirely in your browser, bu
 
 - **PHP is not used** by this project (no `.php` files, Composer, or PHP server). Do not install PHP for this app.
 - **Node.js is optional** and only needed if you choose the Node static-file server below. There is no Node server-side app or `npm` dependency tree beyond an optional local static server.
-- If you use Node, run **Node.js ≥ 22.23.4** (LTS). That release includes the [21 Oct 2026 Node.js security patches](https://nodejs.org/en/blog/vulnerability/october-2026-security-releases) (including CVE-2026-111497 and related fixes). `.nvmrc` pins `22.23.4`.
+- If you use Node, run **Node.js ≥ 22.24.0** (LTS). That release includes the Node.js security patches from [Oct](https://nodejs.org/en/blog/vulnerability/october-2026-security-releases), [Nov](https://nodejs.org/en/blog/vulnerability/november-2026-security-releases) and [Dec 2026](https://nodejs.org/en/blog/vulnerability/december-2026-security-releases). `.nvmrc` pins `22.24.0`.
 
 ### ⚠️ **IMPORTANT: Cannot Open Directly**
 **DO NOT** double-click `index.html` - this will cause "Error loading factions" because browsers block loading JSON files from local files due to CORS security.
@@ -33,9 +33,9 @@ python -m SimpleHTTPServer 8000
 ```
 Then open: `http://localhost:8000`
 
-### **Method 3: Node.js Server (If you have Node.js ≥ 22.23.4)**
+### **Method 3: Node.js Server (If you have Node.js ≥ 22.24.0)**
 ```bash
-# Confirm a patched Node LTS (must be >= 22.23.4)
+# Confirm a patched Node LTS (must be >= 22.24.0)
 node -v
 
 # Navigate to project folder
