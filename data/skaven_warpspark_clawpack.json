@@ -1,0 +1,365 @@
+{
+  "factionName": "Skaven",
+  "factionId": "skaven",
+  "factionImageUrl": "images/skaven/faction_banner.png",
+  "lore": "<h2>Warpspark Clawpack</h2><p>Warpspark Clawpacks form when the teeming multitudes of the <strong>Clans Verminus</strong> are wielded alongside the volatile war machines of the <strong>Clans Skryre</strong>. Clanrats emerge from hidden caverns and gnawholes, making up for their natural cowardice with a violent frenzy — expendable screens that die at a Grey Seer’s discretion so devastating Skryre technology can be brought to bear.</p><h3>Skryre Might</h3><p><strong>Stormfiends</strong> are towering warbeasts with weapons grafted to their limbs, able to bludgeon foes up close or blast them apart at range. For raw power, nothing matches the <strong>Warp Lightning Cannon</strong> — unreliable, but capable of cracking a target’s doom in a single volley.</p><h3>Spearhead Force</h3><p>Always Three Clawsteps Ahead lets the clawpack scurry out of danger during the enemy’s movement, while returning Clanrats and warp-laced armour keep the Stormfiends and Cannon free to do what Skaven do best: cheat, blast, and overwhelm.</p>",
+  "armyRules": [
+    {
+      "name": "Always Three Clawsteps Ahead",
+      "type": "Battle Trait",
+      "timing": "Enemy Movement Phase",
+      "frequency": "Once Per Phase",
+      "description": "The best-laid plans of the Skaven never go awry (or so they claim). Declare: Pick a friendly unit that is not in combat. Effect: That unit can use the 'Normal Move' ability as if it were your movement phase.",
+      "keywords": [
+        "CORE"
+      ]
+    }
+  ],
+  "regimentAbilities": [
+    {
+      "name": "Warpstone-Laced Armour",
+      "type": "Regiment Ability",
+      "timing": "Reaction: Opponent declared an ATTACK ability and targeted your Stormfiends unit",
+      "frequency": "Once Per Battle",
+      "description": "Lurid green lightning begins to crackle across the armour of the Stormfiends, momentarily deflecting any blows levelled at them. Used By: Your Stormfiends unit. Effect: Your Stormfiends unit has WARD (5+) for the rest of the turn.",
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Stormfiends"
+          },
+          "ability": {
+            "name": "Ward (5+)",
+            "description": "Roll a dice each time a wound or mortal wound is allocated to this unit. On a 5+, that wound or mortal wound is negated.",
+            "timing": "Passive",
+            "frequency": "Rest of turn"
+          }
+        },
+        {
+          "type": "addKeyword",
+          "target": {
+            "unit": "Stormfiends"
+          },
+          "keyword": "WARD (5+)"
+        }
+      ],
+      "usage": {
+        "max_uses": 1,
+        "reset_period": "per_battle"
+      }
+    },
+    {
+      "name": "Endless Swarm of Rats",
+      "type": "Regiment Ability",
+      "timing": "Passive",
+      "frequency": "N/A",
+      "description": "From the many gnawholes that encircle the battlefield, more and more verminkin swarm forth without cease. Effect: When a friendly Clanrats unit uses its 'Seething Swarm' ability, you can return D6 slain models to that unit instead of D3."
+    }
+  ],
+  "enhancements": [
+    {
+      "name": "Skilled Manipulator",
+      "type": "Artefact of Power",
+      "timing": "Passive",
+      "frequency": "N/A",
+      "description": "This Grey Seer is particularly devious and self-serving, deftly ensuring that their minions are always conveniently positioned between themselves and potential threats. Effect: Your general has WARD (4+) while they are within 1\" of any friendly Clanrats units.",
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Grey Seer"
+          },
+          "ability": {
+            "name": "Skilled Manipulator",
+            "description": "Your general has WARD (4+) while they are within 1\" of any friendly Clanrats units.",
+            "timing": "Passive",
+            "frequency": "N/A"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Skitterleap",
+      "type": "Spell",
+      "timing": "Your Hero Phase",
+      "frequency": "N/A",
+      "description": "The Grey Seer vanishes in a puff of foul-smelling smoke, reappearing elsewhere on the battlefield an eye-blink later. Declare: Make a casting roll of 2D6. Effect: On a 6+, remove your general from the battlefield and set them up again on the battlefield more than 6\" from all enemy units. They cannot use MOVE abilities in the following movement phase.",
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Grey Seer"
+          },
+          "ability": {
+            "name": "Skitterleap",
+            "description": "Declare: Make a casting roll of 2D6. Effect: On a 6+, remove your general from the battlefield and set them up again on the battlefield more than 6\" from all enemy units. They cannot use MOVE abilities in the following movement phase.",
+            "timing": "Your Hero Phase",
+            "frequency": "N/A"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Scurry Away",
+      "type": "Artefact of Power",
+      "timing": "Any Combat Phase",
+      "frequency": "N/A",
+      "description": "This Grey Seer is a staunch believer in the Skaven philosophy that prudent cowardice is a virtue, and they do not think twice about scampering to safety when things look to be going south. Effect: Roll a dice. On a 3+, this unit can immediately use the 'Retreat' ability as if it were your movement phase. If it does so, no mortal damage is inflicted on it.",
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Grey Seer"
+          },
+          "ability": {
+            "name": "Scurry Away",
+            "description": "Roll a dice. On a 3+, this unit can immediately use the 'Retreat' ability as if it were your movement phase. If it does so, no mortal damage is inflicted on it.",
+            "timing": "Any Combat Phase",
+            "frequency": "N/A"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Cage of Warp Lightning",
+      "type": "Artefact of Power",
+      "timing": "Any Combat Phase",
+      "frequency": "Once Per Battle",
+      "description": "A 'gift' to the Grey Seer from the Clans Skryre, when this unstable device works correctly, it can momentarily trap its victims in a prison of thrashing galvanic tendrils. Declare: Pick a visible enemy unit within 6\" of your general and roll a dice. Effect: On a 2+, the enemy unit has STRIKE-LAST this phase. On a 1, inflict 1 mortal damage on your general.",
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Grey Seer"
+          },
+          "ability": {
+            "name": "Cage of Warp Lightning",
+            "description": "Declare: Pick a visible enemy unit within 6\" of your general and roll a dice. Effect: On a 2+, the enemy unit has STRIKE-LAST this phase. On a 1, inflict 1 mortal damage on your general.",
+            "timing": "Any Combat Phase",
+            "frequency": "Once Per Battle"
+          }
+        }
+      ],
+      "usage": {
+        "max_uses": 1,
+        "reset_period": "per_battle"
+      }
+    }
+  ],
+  "spearheadComposition": [
+    "General: 1 Grey Seer",
+    "Units:",
+    "3 Stormfiends",
+    "1 Warp Lightning Cannon",
+    "10 Clanrats",
+    "10 Clanrats"
+  ],
+  "units": [
+    {
+      "name": "Grey Seer",
+      "imageUrl": "images/skaven/grey_seer.png",
+      "backgroundPosition": 80,
+      "stats": {
+        "move": "6\"",
+        "health": 5,
+        "control": 2,
+        "save": "6+"
+      },
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        {
+          "name": "Warpstone Staff",
+          "attacks": 3,
+          "hit": "4+",
+          "wound": "4+",
+          "rend": 1,
+          "damage": "D3"
+        }
+      ],
+      "abilities": [
+        {
+          "name": "Will of the Horned Rat",
+          "type": "Ability",
+          "timing": "Your Hero Phase",
+          "frequency": "N/A",
+          "description": "Declare: Pick a friendly unit wholly within 13\" of this unit to be the target, then roll a dice. Effect: On a 3+, add the roll to the target's control score until the start of your next turn."
+        },
+        {
+          "name": "Wither",
+          "type": "Ability",
+          "timing": "Your Hero Phase",
+          "frequency": "N/A",
+          "description": "Declare: Pick a visible enemy unit within 13\" of this unit to be the target, then make a casting roll of 2D6. Effect: On a 6+, inflict D3 mortal damage on the target."
+        }
+      ],
+      "keywords": [
+        "CHAOS",
+        "SKAVEN",
+        "HERO",
+        "WIZARD",
+        "INFANTRY"
+      ]
+    },
+    {
+      "name": "Stormfiends",
+      "imageUrl": "images/skaven/stormfiends.png",
+      "backgroundPosition": 45,
+      "stats": {
+        "move": "6\"",
+        "health": 6,
+        "control": 2,
+        "save": "4+"
+      },
+      "rangedWeapons": [
+        {
+          "name": "Ratling Cannons (1 model)",
+          "range": "15\"",
+          "attacks": "3D6",
+          "hit": "4+",
+          "wound": "3+",
+          "rend": 1,
+          "damage": 1
+        },
+        {
+          "name": "Windlaunchers (1 model)",
+          "range": "15\"",
+          "attacks": 3,
+          "hit": "4+",
+          "wound": "3+",
+          "rend": 2,
+          "damage": "D3"
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "name": "Shock Gauntlets (1 model)",
+          "attacks": 4,
+          "hit": "4+",
+          "wound": "2+",
+          "rend": 1,
+          "damage": 2
+        },
+        {
+          "name": "Clubbing Blows (2 models)",
+          "attacks": 4,
+          "hit": "4+",
+          "wound": "2+",
+          "rend": "-",
+          "damage": 2
+        }
+      ],
+      "abilities": [
+        {
+          "name": "Stormfiend Armament",
+          "type": "Ability",
+          "timing": "Passive",
+          "frequency": "N/A",
+          "description": "This unit has 1 Stormfiend armed with Shock Gauntlets, 1 Stormfiend armed with Windlaunchers and Clubbing Blows, and 1 Stormfiend armed with Ratling Cannons and Clubbing Blows."
+        },
+        {
+          "name": "Shock Gauntlets",
+          "type": "Ability",
+          "timing": "Passive",
+          "frequency": "N/A",
+          "description": "Sometimes the electrical discharge created by a pair of shock gauntlets triggers a series of linked explosions. Effect: Each time an attack made with this unit's Shock Gauntlets scores a critical hit, that attack scores D6 hits instead of 1 (make a wound roll for each hit)."
+        }
+      ],
+      "keywords": [
+        "CHAOS",
+        "SKAVEN",
+        "INFANTRY"
+      ]
+    },
+    {
+      "name": "Warp Lightning Cannon",
+      "imageUrl": "images/skaven/warp_lightning_cannon.png",
+      "backgroundPosition": 50,
+      "stats": {
+        "move": "3\"",
+        "health": 8,
+        "control": 2,
+        "save": "4+"
+      },
+      "rangedWeapons": [
+        {
+          "name": "Warp Lightning Blast",
+          "range": "20\"",
+          "attacks": "2D6",
+          "hit": "4+",
+          "wound": "See below",
+          "rend": "-",
+          "damage": "-",
+          "abilities": [
+            {
+              "name": "Warp Lightning Blast",
+              "description": "Each attack made with this weapon in a single phase must target the same enemy unit. Each hit inflicts 1 mortal damage on the target and the attack sequence ends."
+            }
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "name": "Crew's Teeth and Knives",
+          "attacks": "D6",
+          "hit": "4+",
+          "wound": "5+",
+          "rend": "-",
+          "damage": 1
+        }
+      ],
+      "abilities": [
+        {
+          "name": "Warp Lightning Blast",
+          "type": "Ability",
+          "timing": "Passive",
+          "frequency": "N/A",
+          "description": "A Warp Lightning Cannon fires massive bolts of warp lightning that disintegrate any who are struck by them. Effect: Each attack made with this weapon in a single phase must target the same enemy unit. Each hit inflicts 1 mortal damage on the target and the attack sequence ends."
+        }
+      ],
+      "keywords": [
+        "CHAOS",
+        "SKAVEN",
+        "WAR MACHINE"
+      ]
+    },
+    {
+      "name": "Clanrats",
+      "imageUrl": "images/skaven/clanrats.png",
+      "backgroundPosition": 60,
+      "stats": {
+        "move": "6\"",
+        "health": 1,
+        "control": 1,
+        "save": "5+"
+      },
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        {
+          "name": "Rusty Blade",
+          "attacks": 2,
+          "hit": "4+",
+          "wound": "5+",
+          "rend": "-",
+          "damage": 1
+        }
+      ],
+      "abilities": [
+        {
+          "name": "Seething Swarm",
+          "type": "Ability",
+          "timing": "Any End of Turn",
+          "frequency": "N/A",
+          "description": "Effect: You can return D3 slain models to this unit at the end of any turn."
+        }
+      ],
+      "keywords": [
+        "CHAOS",
+        "SKAVEN",
+        "INFANTRY",
+        "REINFORCEMENTS"
+      ]
+    }
+  ],
+  "spearheadName": "Warpspark Clawpack",
+  "spearheadId": "warpspark-clawpack"
+}

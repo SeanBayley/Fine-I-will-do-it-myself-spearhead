@@ -17,6 +17,10 @@
         {
           "name": "Gnawfeast Clawpack",
           "dataFile": "data/skaven.json"
+        },
+        {
+          "name": "Warpspark Clawpack",
+          "dataFile": "data/skaven_warpspark_clawpack.json"
         }
       ]
     },
