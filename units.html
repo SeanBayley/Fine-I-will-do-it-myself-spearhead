@@ -44,6 +44,11 @@
         <!-- Game chrome: turn/phase controls stay available on every mobile tab -->
         <div id="game-controls" class="game-controls">
             <div id="game-setup" class="game-setup">
+                <div id="solo-twist-deck-picker" class="solo-twist-deck-picker">
+                    <h3>Twist Deck</h3>
+                    <p class="solo-twist-deck-intro">Pick Aqshy or Ghyran. One twist is drawn at the start of each battle round.</p>
+                    <div id="solo-twist-deck-options" class="solo-twist-deck-options" role="radiogroup" aria-label="Twist deck"></div>
+                </div>
                 <button id="start-game-btn" class="start-game-btn">Start Game</button>
             </div>
             
@@ -85,11 +90,18 @@
                                     <span class="breakdown-label">Battle Tactics:</span>
                                     <span id="main-tactic-score">0</span>
                                 </div>
+                                <div class="breakdown-row" id="main-twist-breakdown">
+                                    <span class="breakdown-label">Twist:</span>
+                                    <span id="main-twist-score">0</span>
+                                </div>
                             </div>
                         </div>
                         
                         <div class="cards-section">
                             <h3>Current Cards</h3>
+                            <div id="solo-twist-slot" class="solo-twist-slot is-empty" title="No twist drawn yet">
+                                <div class="no-cards-message">No twist yet</div>
+                            </div>
                             <div id="current-cards-display" class="current-cards-display">
                                 <div class="no-cards-message">No cards drawn yet</div>
                             </div>
@@ -252,6 +264,24 @@
                          <!-- Battle tactic cards will be dynamically added here -->
                      </div>
                  </div>
+
+                 <!-- Twist Section -->
+                 <div class="scoring-section" id="solo-twist-scoring-section" style="display: none;">
+                     <h4>Twist</h4>
+                     <div class="solo-twist-scoring-panel">
+                         <div class="solo-twist-scoring-header">
+                             <strong id="solo-twist-scoring-name">—</strong>
+                             <button type="button" id="solo-twist-scoring-view-btn" class="solo-twist-view-btn">View Twist</button>
+                         </div>
+                         <p id="solo-twist-scoring-hint" class="solo-twist-scoring-hint">Add up to the maximum twist points for this card. Scoring does not discard the twist.</p>
+                         <div class="solo-twist-points-controls" id="solo-twist-points-controls">
+                             <button type="button" id="solo-twist-points-minus" class="solo-twist-points-btn" aria-label="Decrease twist points">−</button>
+                             <input type="number" id="solo-twist-points-input" class="solo-twist-points-input" min="0" value="0" readonly>
+                             <button type="button" id="solo-twist-points-plus" class="solo-twist-points-btn" aria-label="Increase twist points">+</button>
+                             <span class="solo-twist-points-max">/ <span id="solo-twist-points-max">0</span> max</span>
+                         </div>
+                     </div>
+                 </div>
          
                  <!-- Score Summary -->
                  <div class="score-summary">
@@ -262,6 +292,10 @@
                      <div class="score-row">
                          <span>Battle Tactic Score:</span>
                          <span id="tactic-score">0</span>
+                     </div>
+                     <div class="score-row">
+                         <span>Twist Score:</span>
+                         <span id="solo-twist-score">0</span>
                      </div>
                      <div class="score-row total">
                          <span>Round Total:</span>
@@ -275,6 +309,43 @@
          
                  <div class="scoring-buttons">
                      <button id="confirm-scoring-btn" class="confirm-scoring-btn">Confirm Scoring</button>
+                 </div>
+             </div>
+         </div>
+
+         <!-- End of battle round twist scoring -->
+         <div id="solo-end-round-twist-modal" class="modal" style="display: none;">
+             <div class="modal-content scoring-modal-content">
+                 <h3 id="solo-end-round-twist-title">End of Round — Twist Scoring</h3>
+                 <p id="solo-end-round-twist-name" class="solo-twist-scoring-hint"></p>
+                 <div class="solo-twist-scoring-header" style="margin: 0.75rem 0;">
+                     <button type="button" id="solo-end-round-twist-view-btn" class="solo-twist-view-btn">View Twist</button>
+                 </div>
+                 <div class="solo-twist-points-controls">
+                     <button type="button" id="solo-end-round-twist-minus" class="solo-twist-points-btn" aria-label="Decrease twist points">−</button>
+                     <input type="number" id="solo-end-round-twist-input" class="solo-twist-points-input" min="0" value="0" readonly>
+                     <button type="button" id="solo-end-round-twist-plus" class="solo-twist-points-btn" aria-label="Increase twist points">+</button>
+                     <span class="solo-twist-points-max">/ <span id="solo-end-round-twist-max">0</span> max</span>
+                 </div>
+                 <div class="scoring-buttons">
+                     <button id="solo-confirm-end-round-twist-btn" class="confirm-scoring-btn" type="button">Confirm Twist Scoring</button>
+                 </div>
+             </div>
+         </div>
+
+         <!-- Twist details modal -->
+         <div id="solo-twist-modal" class="modal" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="solo-twist-modal-title">
+             <div class="modal-content tactic-modal-content">
+                 <div class="modal-header tactic-modal-header">
+                     <h3 id="solo-twist-modal-title">Twist</h3>
+                     <button type="button" id="solo-twist-modal-close-x" class="modal-close" aria-label="Close twist details">&times;</button>
+                 </div>
+                 <p class="solo-twist-modal-deck" id="solo-twist-modal-deck"></p>
+                 <p id="solo-twist-modal-flavor" class="solo-twist-modal-flavor"></p>
+                 <div id="solo-twist-modal-rules" class="solo-twist-modal-rules"></div>
+                 <p class="solo-twist-modal-max">Max points this round: <strong id="solo-twist-modal-max">0</strong></p>
+                 <div class="tactic-buttons">
+                     <button id="solo-close-twist-btn" class="close-tactic-btn" type="button">Close</button>
                  </div>
              </div>
          </div>

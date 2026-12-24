@@ -924,6 +924,7 @@ document.addEventListener('DOMContentLoaded', () => {
     
     // Load battle tactics data
     loadBattleTactics();
+    loadTwistDecks();
 
     // --- GAME STATE MANAGEMENT ---
     let gameState = {
@@ -946,6 +947,15 @@ document.addEventListener('DOMContentLoaded', () => {
         // New centralized card status storage
         cardStates: {}, // Store each card's status: Pending, Used, Scored, Kept, Discarded
         battleTactics: [], // Will store battle tactics data
+        // Twist system (Fire and Jade decks for solo play)
+        twistDeckId: null,
+        twistDeckName: '',
+        currentTwist: null,
+        twistByRound: {},
+        drawnTwistIds: [],
+        endRoundTwistScored: {},
+        pendingTwistPoints: 0,
+        pendingEndRoundTwistPoints: 0,
         // Scoring system
         scores: {
             rounds: {}, // Store scores for each round
@@ -2339,6 +2349,314 @@ document.addEventListener('DOMContentLoaded', () => {
             });
     }
 
+    // --- TWIST FUNCTIONS ---
+    let twistsData = null;
+    let activeTwistDeck = null;
+    let twistModalReturn = null;
+
+    function getCurrentTwistMaxPoints() {
+        const max = Number(gameState.currentTwist?.maxPoints);
+        return Number.isFinite(max) && max > 0 ? max : 0;
+    }
+
+    function getTwistScoringTiming(twist = gameState.currentTwist) {
+        return twist?.scoringTiming === 'end_of_battle_round'
+            ? 'end_of_battle_round'
+            : 'end_of_turn';
+    }
+
+    function twistScoresAtEndOfTurn() {
+        return Boolean(
+            gameState.currentTwist &&
+            getCurrentTwistMaxPoints() > 0 &&
+            getTwistScoringTiming() === 'end_of_turn'
+        );
+    }
+
+    function twistScoresAtEndOfBattleRound() {
+        return Boolean(
+            gameState.currentTwist &&
+            getCurrentTwistMaxPoints() > 0 &&
+            getTwistScoringTiming() === 'end_of_battle_round'
+        );
+    }
+
+    function loadTwistDecks() {
+        fetch('data/twists.json')
+            .then((response) => {
+                if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+                return response.json();
+            })
+            .then((data) => {
+                twistsData = data;
+                console.log('Loaded twist decks for solo play', Object.keys(data.rulesets || {}));
+                renderTwistDeckPicker(gameState.twistDeckId);
+            })
+            .catch((error) => {
+                console.error('Error loading twists.json:', error);
+                twistsData = { rulesets: {} };
+                renderTwistDeckPicker(null);
+            });
+    }
+
+    function getFireAndJadeTwistDecks() {
+        return twistsData?.rulesets?.['fire-and-jade']?.decks || [];
+    }
+
+    function selectTwistDeck(deckId) {
+        const decks = getFireAndJadeTwistDecks();
+        const deck = decks.find((item) => item.id === deckId) || null;
+        activeTwistDeck = deck;
+        gameState.twistDeckId = deck ? deck.id : null;
+        gameState.twistDeckName = deck ? deck.name : '';
+        console.log('Solo twist deck selected', gameState.twistDeckId, gameState.twistDeckName);
+    }
+
+    function renderTwistDeckPicker(preferredDeckId) {
+        const optionsEl = document.getElementById('solo-twist-deck-options');
+        if (!optionsEl) return;
+
+        const decks = getFireAndJadeTwistDecks();
+        optionsEl.innerHTML = '';
+
+        if (!decks.length) {
+            optionsEl.innerHTML = '<p class="solo-twist-deck-intro">Twist decks are still loading.</p>';
+            return;
+        }
+
+        const selectedId = preferredDeckId && decks.some((d) => d.id === preferredDeckId)
+            ? preferredDeckId
+            : decks[0].id;
+
+        decks.forEach((deck) => {
+            const label = document.createElement('label');
+            label.className = 'solo-twist-deck-option';
+            const input = document.createElement('input');
+            input.type = 'radio';
+            input.name = 'solo-twist-deck';
+            input.value = deck.id;
+            input.checked = deck.id === selectedId;
+            const body = document.createElement('span');
+            body.className = 'solo-twist-deck-option-body';
+            body.innerHTML = `
+                <span class="solo-twist-deck-option-title">${escapeHtml(deck.name)}</span>
+                <span class="solo-twist-deck-option-desc">${(deck.twists || []).length} twist cards</span>
+            `;
+            input.addEventListener('change', () => {
+                if (!input.checked) return;
+                optionsEl.querySelectorAll('.solo-twist-deck-option').forEach((el) => {
+                    el.classList.remove('selected');
+                });
+                label.classList.add('selected');
+                selectTwistDeck(deck.id);
+            });
+            label.appendChild(input);
+            label.appendChild(body);
+            optionsEl.appendChild(label);
+            if (input.checked) label.classList.add('selected');
+        });
+
+        selectTwistDeck(selectedId);
+    }
+
+    function drawTwistForRound() {
+        if (!activeTwistDeck) {
+            gameState.currentTwist = null;
+            renderCurrentTwistSlot();
+            return;
+        }
+
+        if (gameState.twistByRound[gameState.currentRound]) {
+            gameState.currentTwist = gameState.twistByRound[gameState.currentRound];
+            renderCurrentTwistSlot();
+            console.log('Reusing twist for round', gameState.currentRound, gameState.currentTwist?.name);
+            return;
+        }
+
+        const pool = (activeTwistDeck.twists || []).filter(
+            (twist) => !gameState.drawnTwistIds.includes(twist.id)
+        );
+        const source = pool.length ? pool : [...(activeTwistDeck.twists || [])];
+        if (!source.length) {
+            console.warn('Twist deck is empty; no card drawn');
+            gameState.currentTwist = null;
+            renderCurrentTwistSlot();
+            return;
+        }
+
+        const drawn = source[Math.floor(Math.random() * source.length)];
+        gameState.currentTwist = drawn;
+        gameState.twistByRound[gameState.currentRound] = drawn;
+        if (drawn.id && !gameState.drawnTwistIds.includes(drawn.id)) {
+            gameState.drawnTwistIds.push(drawn.id);
+        }
+        renderCurrentTwistSlot();
+        console.log(`Drew twist for round ${gameState.currentRound}:`, drawn.name, {
+            maxPoints: drawn.maxPoints,
+            scoringTiming: getTwistScoringTiming(drawn)
+        });
+    }
+
+    function renderCurrentTwistSlot() {
+        const slot = document.getElementById('solo-twist-slot');
+        if (!slot) return;
+
+        const twist = gameState.currentTwist;
+        if (!twist) {
+            slot.className = 'solo-twist-slot is-empty';
+            slot.title = 'No twist drawn yet';
+            slot.innerHTML = '<div class="no-cards-message">No twist yet</div>';
+            slot.onclick = null;
+            return;
+        }
+
+        const maxPts = getCurrentTwistMaxPoints();
+        slot.className = 'solo-twist-slot is-active';
+        slot.title = `${twist.name} (click for details)`;
+        slot.innerHTML = `
+            <div class="solo-twist-slot-deck">${escapeHtml(gameState.twistDeckName || 'Twist')}</div>
+            <div class="solo-twist-slot-name">${escapeHtml(twist.name)}</div>
+            <div class="solo-twist-slot-meta">${maxPts > 0 ? `Up to ${maxPts} VP` : 'No VP'}</div>
+        `;
+        slot.onclick = () => openTwistModal(twist);
+    }
+
+    function openTwistModal(twist, fromModal = null) {
+        const modal = document.getElementById('solo-twist-modal');
+        if (!twist || !modal) return;
+
+        if (fromModal) {
+            twistModalReturn = fromModal;
+            fromModal.style.display = 'none';
+        } else {
+            twistModalReturn = null;
+        }
+
+        document.getElementById('solo-twist-modal-title').textContent = twist.name || 'Twist';
+        document.getElementById('solo-twist-modal-deck').textContent = gameState.twistDeckName || '';
+        document.getElementById('solo-twist-modal-flavor').textContent = twist.flavor || '';
+        const rulesEl = document.getElementById('solo-twist-modal-rules');
+        const rules = Array.isArray(twist.rules) ? twist.rules : [];
+        rulesEl.innerHTML = rules.length
+            ? `<ul>${rules.map((rule) => `<li>${escapeHtml(rule)}</li>`).join('')}</ul>`
+            : '<p>No extra rules listed.</p>';
+        document.getElementById('solo-twist-modal-max').textContent = String(getCurrentTwistMaxPoints());
+        modal.style.display = 'flex';
+        console.log('Opened twist details', twist.name);
+    }
+
+    function closeTwistModal() {
+        const modal = document.getElementById('solo-twist-modal');
+        if (modal) modal.style.display = 'none';
+        if (twistModalReturn) {
+            twistModalReturn.style.display = 'flex';
+            twistModalReturn = null;
+        }
+    }
+
+    function setPendingTwistPoints(value) {
+        const max = getCurrentTwistMaxPoints();
+        gameState.pendingTwistPoints = Math.max(0, Math.min(max, Number(value) || 0));
+        const input = document.getElementById('solo-twist-points-input');
+        if (input) input.value = String(gameState.pendingTwistPoints);
+        updateModalScoreDisplay();
+    }
+
+    function setupTwistScoringControls() {
+        const section = document.getElementById('solo-twist-scoring-section');
+        if (!section) return;
+
+        // End-of-battle-round twists are scored after both turns, not here
+        if (!gameState.currentTwist || getTwistScoringTiming() !== 'end_of_turn') {
+            section.style.display = 'none';
+            gameState.pendingTwistPoints = 0;
+            return;
+        }
+
+        const maxPts = getCurrentTwistMaxPoints();
+        section.style.display = 'block';
+        document.getElementById('solo-twist-scoring-name').textContent = gameState.currentTwist.name || 'Twist';
+        document.getElementById('solo-twist-points-max').textContent = String(maxPts);
+        const controls = document.getElementById('solo-twist-points-controls');
+        const hint = document.getElementById('solo-twist-scoring-hint');
+        if (controls) controls.style.display = maxPts > 0 ? 'flex' : 'none';
+        if (hint) {
+            hint.textContent = maxPts > 0
+                ? 'Add up to the maximum twist points for this card. Scoring does not discard the twist.'
+                : 'This twist awards no victory points this round.';
+        }
+
+        const existing = gameState.scores.rounds[gameState.currentRound]?.twist;
+        gameState.pendingTwistPoints = typeof existing === 'number' ? existing : 0;
+        const input = document.getElementById('solo-twist-points-input');
+        if (input) input.value = String(gameState.pendingTwistPoints);
+    }
+
+    function applyTwistPointsToRound(twistPoints) {
+        if (!gameState.scores.rounds[gameState.currentRound]) {
+            gameState.scores.rounds[gameState.currentRound] = {
+                primary: 0,
+                tactics: 0,
+                twist: 0,
+                total: 0
+            };
+        }
+        const round = gameState.scores.rounds[gameState.currentRound];
+        round.twist = Math.max(0, Number(twistPoints) || 0);
+        round.total = (round.primary || 0) + (round.tactics || 0) + (round.twist || 0);
+        gameState.scores.gameTotal = Object.values(gameState.scores.rounds)
+            .reduce((sum, item) => sum + (item.total || 0), 0);
+        console.log('Applied twist points to round', gameState.currentRound, round);
+    }
+
+    function showEndRoundTwistModal() {
+        const modal = document.getElementById('solo-end-round-twist-modal');
+        if (!modal || !gameState.currentTwist) {
+            proceedAfterRoundTwists();
+            return;
+        }
+        const maxPts = getCurrentTwistMaxPoints();
+        document.getElementById('solo-end-round-twist-title').textContent =
+            `End of Round ${gameState.currentRound} — Twist Scoring`;
+        document.getElementById('solo-end-round-twist-name').textContent =
+            `${gameState.currentTwist.name} (up to ${maxPts} VP)`;
+        document.getElementById('solo-end-round-twist-max').textContent = String(maxPts);
+        const existing = gameState.scores.rounds[gameState.currentRound]?.twist;
+        gameState.pendingEndRoundTwistPoints = typeof existing === 'number' ? existing : 0;
+        document.getElementById('solo-end-round-twist-input').value =
+            String(gameState.pendingEndRoundTwistPoints);
+        modal.style.display = 'flex';
+        console.log('Opened end-of-round twist scoring', gameState.currentTwist.name);
+    }
+
+    function setPendingEndRoundTwistPoints(value) {
+        const max = getCurrentTwistMaxPoints();
+        gameState.pendingEndRoundTwistPoints = Math.max(0, Math.min(max, Number(value) || 0));
+        const input = document.getElementById('solo-end-round-twist-input');
+        if (input) input.value = String(gameState.pendingEndRoundTwistPoints);
+    }
+
+    function confirmEndRoundTwistScoring() {
+        applyTwistPointsToRound(gameState.pendingEndRoundTwistPoints);
+        gameState.endRoundTwistScored[gameState.currentRound] = true;
+        const modal = document.getElementById('solo-end-round-twist-modal');
+        if (modal) modal.style.display = 'none';
+        updateGameDisplay();
+        proceedAfterRoundTwists();
+    }
+
+    function finishCurrentRound() {
+        if (twistScoresAtEndOfBattleRound() && !gameState.endRoundTwistScored[gameState.currentRound]) {
+            showEndRoundTwistModal();
+            return;
+        }
+        proceedAfterRoundTwists();
+    }
+
+    function proceedAfterRoundTwists() {
+        showCardDrawingModal();
+    }
+
     // Card status management functions
     function getCardStatus(cardNumber) {
         return gameState.cardStates[cardNumber] || 'Pending';
@@ -2741,6 +3059,9 @@ document.addEventListener('DOMContentLoaded', () => {
             updateModalScoreDisplay();
         });
         
+        // Show twist scoring when this round's twist scores at end of turn
+        setupTwistScoringControls();
+
         // Initialize score display
         updateModalScoreDisplay();
         
@@ -2762,6 +3083,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 gameState.scores.rounds[gameState.currentRound] = {
                     primary: 0,
                     tactics: 0,
+                    twist: 0,
                     total: 0
                 };
             }
@@ -2794,9 +3116,14 @@ document.addEventListener('DOMContentLoaded', () => {
         
         // Get current round tactic score
         const tacticScore = (gameState.scores.rounds[gameState.currentRound] || { tactics: 0 }).tactics;
+
+        // Twist points: preview pending end-of-turn points, otherwise keep stored round twist
+        const twistScore = twistScoresAtEndOfTurn()
+            ? gameState.pendingTwistPoints
+            : (gameState.scores.rounds[gameState.currentRound]?.twist || 0);
         
         // Calculate round total
-        const roundTotal = primaryScore + tacticScore;
+        const roundTotal = primaryScore + tacticScore + twistScore;
         
         // Calculate game total without double-counting the current round
         let gameTotal = 0;
@@ -2808,9 +3135,11 @@ document.addEventListener('DOMContentLoaded', () => {
         gameTotal += roundTotal; // Add preview of current round
         
         // Update display
-        console.log('Updating modal display with scores:', { primaryScore, tacticScore, roundTotal, gameTotal });
+        console.log('Updating modal display with scores:', { primaryScore, tacticScore, twistScore, roundTotal, gameTotal });
         primaryScoreSpan.textContent = primaryScore;
         tacticScoreSpan.textContent = tacticScore;
+        const twistScoreSpan = document.getElementById('solo-twist-score');
+        if (twistScoreSpan) twistScoreSpan.textContent = twistScore;
         roundTotalSpan.textContent = roundTotal;
         gameTotalSpan.textContent = gameTotal;
         
@@ -2840,17 +3169,21 @@ document.addEventListener('DOMContentLoaded', () => {
         console.log('final primaryScore for round:', primaryScore);
         
         const tacticScore = (gameState.scores.rounds[gameState.currentRound] || { tactics: 0 }).tactics;
-        const roundTotal = primaryScore + tacticScore;
+        const existingTwist = gameState.scores.rounds[gameState.currentRound]?.twist || 0;
+        const twistScore = twistScoresAtEndOfTurn() ? gameState.pendingTwistPoints : existingTwist;
+        const roundTotal = primaryScore + tacticScore + twistScore;
         
         // Store the round scores
         gameState.scores.rounds[gameState.currentRound] = {
             primary: primaryScore,
             tactics: tacticScore,
+            twist: twistScore,
             total: roundTotal
         };
         
         // Update game total
-        gameState.scores.gameTotal = Object.values(gameState.scores.rounds).reduce((sum, round) => sum + round.total, 0);
+        gameState.scores.gameTotal = Object.values(gameState.scores.rounds).reduce((sum, round) => sum + (round.total || 0), 0);
+        console.log('Confirmed solo scoring', gameState.scores.rounds[gameState.currentRound]);
         
         // Update main page display
         updateGameDisplay();
@@ -2862,7 +3195,7 @@ document.addEventListener('DOMContentLoaded', () => {
         // If enemy goes first, then when player finishes their turn, it's the end of the round
         if (gameState.startingPlayer === 'enemy') {
             // Enemy goes first, so when player finishes their turn, it's the end of the round
-            showCardDrawingModal();
+            finishCurrentRound();
         } else {
             // Player goes first, so continue to enemy turn
             continueToNextTurn();
@@ -2968,29 +3301,19 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // --- GAME FUNCTIONS ---
-    function startGame() {
-        gameState.isGameActive = true;
-        gameState.currentRound = 1;
-        gameState.currentPhase = 0;
-        
-        // Reset card system
-        gameState.drawnCards = [];
-        gameState.currentRoundCards = [];
-        
-        gameSetup.style.display = 'none';
-        gameInProgress.style.display = 'flex';
-        cardDisplay.style.display = 'block';
-        
-        // Draw cards for first round
-        drawCardsForRound();
-        
-        updateGameDisplay();
-        highlightCurrentPhase();
-    }
-
     function nextPhase() {
+        if (!gameState.isGameActive) {
+            console.warn('Cannot advance phase because the game is not active');
+            return;
+        }
+
+        const endRoundTwistModal = document.getElementById('solo-end-round-twist-modal');
         // Blocking modals must be confirmed — advancing while they are open desyncs turn state
-        if (scoringModal.style.display === 'flex' || cardDrawingModal.style.display === 'flex') {
+        if (
+            scoringModal.style.display === 'flex' ||
+            cardDrawingModal.style.display === 'flex' ||
+            endRoundTwistModal?.style.display === 'flex'
+        ) {
             console.warn('Cannot advance phase while scoring or card management modal is open');
             return;
         }
@@ -3048,8 +3371,8 @@ document.addEventListener('DOMContentLoaded', () => {
 		
 		// If we've completed 2 turns in this round, the round is over
 		if (gameState.roundTurnsCompleted >= 2) {
-			// Show card management modal for end of round
-			showCardDrawingModal();
+			// Score end-of-round twists, then manage cards
+			finishCurrentRound();
 			return;
 		}
 		
@@ -3070,6 +3393,7 @@ document.addEventListener('DOMContentLoaded', () => {
         let totalScore = 0;
         let primaryScore = 0;
         let tacticScore = 0;
+        let twistScore = 0;
         
         // Add scored cards (battle tactics)
         gameState.scoredCards.forEach(cardId => {
@@ -3079,16 +3403,18 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
         
-        // Add primary objectives from all completed rounds
+        // Add primary objectives and twist points from all completed rounds
         Object.values(gameState.scores.rounds).forEach(roundScore => {
             primaryScore += roundScore.primary || 0;
+            twistScore += roundScore.twist || 0;
         });
         
-        totalScore = primaryScore + tacticScore;
+        totalScore = primaryScore + tacticScore + twistScore;
         
         console.log('Main page updateScoreDisplay - totalScore:', totalScore);
         console.log('Primary score:', primaryScore);
         console.log('Tactic score:', tacticScore);
+        console.log('Twist score:', twistScore);
         console.log('Scored cards:', gameState.scoredCards);
         console.log('Round scores:', gameState.scores.rounds);
         
@@ -3098,12 +3424,16 @@ document.addEventListener('DOMContentLoaded', () => {
         // Update breakdown displays
         const mainPrimaryScoreSpan = document.getElementById('main-primary-score');
         const mainTacticScoreSpan = document.getElementById('main-tactic-score');
+        const mainTwistScoreSpan = document.getElementById('main-twist-score');
         
         if (mainPrimaryScoreSpan) {
             mainPrimaryScoreSpan.textContent = primaryScore;
         }
         if (mainTacticScoreSpan) {
             mainTacticScoreSpan.textContent = tacticScore;
+        }
+        if (mainTwistScoreSpan) {
+            mainTwistScoreSpan.textContent = twistScore;
         }
     }
     
@@ -3222,6 +3552,9 @@ document.addEventListener('DOMContentLoaded', () => {
         scoringModal.style.display = 'none';
         cardDrawingModal.style.display = 'none';
         tacticModal.style.display = 'none';
+        const endRoundTwistModal = document.getElementById('solo-end-round-twist-modal');
+        if (endRoundTwistModal) endRoundTwistModal.style.display = 'none';
+        closeTwistModal();
 
         gameOverModal.style.display = 'flex';
         console.log('Game over. Final score:', gameState.scores.gameTotal);
@@ -3233,6 +3566,7 @@ document.addEventListener('DOMContentLoaded', () => {
 		gameState.currentTurn = 'player';
 		gameState.startingPlayer = null;
 		gameState.currentPhase = 0;
+		gameState.roundTurnsCompleted = 0;
 		
 		// Reset card system
 		gameState.drawnCards = [];
@@ -3242,25 +3576,62 @@ document.addEventListener('DOMContentLoaded', () => {
 		gameState.keptCards = [];
 		gameState.scoredCards = [];
 		gameState.cardStates = {}; // Reset card status storage
+
+		// Reset twists for a fresh game; keep the chosen deck
+		gameState.currentTwist = null;
+		gameState.twistByRound = {};
+		gameState.drawnTwistIds = [];
+		gameState.endRoundTwistScored = {};
+		gameState.pendingTwistPoints = 0;
+		gameState.pendingEndRoundTwistPoints = 0;
 		
 		// Reset scoring system
 		gameState.scores = {
 			rounds: {},
 			gameTotal: 0
 		};
+
+		// Reset ability usage and lingering effects
+		gameState.abilityUsage = {};
+		gameState.enhancementUsage = {};
+		gameState.regimentAbilityUsage = {};
+		gameState.armyRuleUsage = {};
+		effectManager.activeEffects = [];
+		effectManager.updateEffectDisplay();
 		
-		gameSetup.style.display = 'block';
+		gameSetup.style.display = 'flex';
 		gameInProgress.style.display = 'none';
 		cardDisplay.style.display = 'none';
-		        gameOverModal.style.display = 'none';
+        turnOrderSelection.style.display = 'none';
+		gameOverModal.style.display = 'none';
         tacticModal.style.display = 'none';
         scoringModal.style.display = 'none';
         cardDrawingModal.style.display = 'none';
+        const endRoundTwistModal = document.getElementById('solo-end-round-twist-modal');
+        if (endRoundTwistModal) endRoundTwistModal.style.display = 'none';
+        closeTwistModal();
+
+        // Restore the pre-game chrome so a new game does not inherit round 4 labels
+        if (currentRoundSpan) currentRoundSpan.textContent = '1';
+        if (currentPhaseSpan) currentPhaseSpan.textContent = gameState.phaseNames[0];
+        updateTurnDisplay();
+        updateScoreDisplay();
+        if (currentCardsDisplay) {
+            currentCardsDisplay.innerHTML = '<div class="no-cards-message">No cards drawn yet</div>';
+        }
+        if (currentCards) currentCards.innerHTML = '';
+        renderCurrentTwistSlot();
+
+        const gameOverFinalScore = document.getElementById('game-over-final-score');
+        if (gameOverFinalScore) gameOverFinalScore.textContent = '0';
 		
 		// Remove active highlighting
 		document.querySelectorAll('.phase-section').forEach(section => {
 			section.classList.remove('active');
+            section.open = false;
 		});
+
+        console.log('Solo game reset to a clean start state');
 	}
 
     // --- TURN ORDER FUNCTIONS ---
@@ -3282,16 +3653,20 @@ document.addEventListener('DOMContentLoaded', () => {
         
         // Hide turn order selection
         turnOrderSelection.style.display = 'none';
+
+        // One twist is drawn at the start of each battle round
+        drawTwistForRound();
         
         // Start the game/round
         if (!gameState.isGameActive) {
             startGame();
         } else {
-            // Just update the display and continue with the existing round
+            // Continue with the existing round after first-player selection
             updateTurnDisplay();
             updateGameDisplay();
             highlightCurrentPhase();
-            gameInProgress.style.display = 'block';
+            gameInProgress.style.display = 'flex';
+            renderCurrentTwistSlot();
         }
     }
     
@@ -3301,19 +3676,19 @@ document.addEventListener('DOMContentLoaded', () => {
         gameState.currentRound = 1;
         gameState.currentPhase = 0;
         gameState.roundTurnsCompleted = 0;
+        gameSetup.style.display = 'none';
         
-        // Update display
-        currentRoundSpan.textContent = gameState.currentRound;
-        updateTurnDisplay();
-        
-        // Draw initial cards
+        // Draw initial cards and the round 1 twist (drawTwistForRound is idempotent per round)
         drawCardsForRound();
+        drawTwistForRound();
         
         // Show game in progress
-        gameInProgress.style.display = 'block';
+        gameInProgress.style.display = 'flex';
         
-        // Update effect display when game starts
+        updateGameDisplay();
+        highlightCurrentPhase();
         effectManager.updateEffectDisplay();
+        console.log('Solo game started with twist deck', gameState.twistDeckId);
     }
     
     function updateTurnDisplay() {
@@ -3328,6 +3703,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // --- EVENT LISTENERS ---
     startGameBtn.addEventListener('click', () => {
+        if (!gameState.twistDeckId) {
+            const decks = getFireAndJadeTwistDecks();
+            if (decks.length) {
+                selectTwistDeck(decks[0].id);
+            } else {
+                console.warn('Cannot start solo game until twist decks have loaded');
+                return;
+            }
+        }
         // Show turn order selection for round 1
         showTurnOrderSelection();
     });
@@ -3398,6 +3782,29 @@ document.addEventListener('DOMContentLoaded', () => {
 
     nextPhaseBtn.addEventListener('click', nextPhase);
 
+    document.getElementById('solo-twist-points-minus')?.addEventListener('click', () => {
+        setPendingTwistPoints(gameState.pendingTwistPoints - 1);
+    });
+    document.getElementById('solo-twist-points-plus')?.addEventListener('click', () => {
+        setPendingTwistPoints(gameState.pendingTwistPoints + 1);
+    });
+    document.getElementById('solo-twist-scoring-view-btn')?.addEventListener('click', () => {
+        if (gameState.currentTwist) openTwistModal(gameState.currentTwist, scoringModal);
+    });
+    document.getElementById('solo-end-round-twist-minus')?.addEventListener('click', () => {
+        setPendingEndRoundTwistPoints(gameState.pendingEndRoundTwistPoints - 1);
+    });
+    document.getElementById('solo-end-round-twist-plus')?.addEventListener('click', () => {
+        setPendingEndRoundTwistPoints(gameState.pendingEndRoundTwistPoints + 1);
+    });
+    document.getElementById('solo-end-round-twist-view-btn')?.addEventListener('click', () => {
+        const modal = document.getElementById('solo-end-round-twist-modal');
+        if (gameState.currentTwist) openTwistModal(gameState.currentTwist, modal);
+    });
+    document.getElementById('solo-confirm-end-round-twist-btn')?.addEventListener('click', confirmEndRoundTwistScoring);
+    document.getElementById('solo-close-twist-btn')?.addEventListener('click', closeTwistModal);
+    document.getElementById('solo-twist-modal-close-x')?.addEventListener('click', closeTwistModal);
+
     endGameBtn.addEventListener('click', () => {
         if (confirm('Are you sure you want to end the game?')) {
             endGame();
@@ -3430,12 +3837,18 @@ document.addEventListener('DOMContentLoaded', () => {
         if (event.target === tacticModal) {
             closeTacticModal();
         }
+        if (event.target === document.getElementById('solo-twist-modal')) {
+            closeTwistModal();
+        }
     });
 
     // Escape closes the open tactic card details
     window.addEventListener('keydown', (event) => {
         if (event.key === 'Escape' && tacticModal.style.display === 'flex') {
             closeTacticModal();
+        }
+        if (event.key === 'Escape' && document.getElementById('solo-twist-modal')?.style.display === 'flex') {
+            closeTwistModal();
         }
     });
     
