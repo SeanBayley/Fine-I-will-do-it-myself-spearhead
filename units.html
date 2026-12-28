@@ -6,13 +6,14 @@
     <title>Spearhead Units</title>
     <link rel="stylesheet" href="style.css"> <!-- Link main styles -->
     <link rel="stylesheet" href="units.css"> <!-- Link unit-specific styles -->
+    <link rel="stylesheet" href="ornate.css">
 </head>
 <body>
     <div class="app-container">
         <header>
             <div class="header-left">
                 <a class="header-logo" href="index.html">
-                    <span class="material-symbols-outlined">shield</span>
+                    <span class="ui-icon ui-icon-helm" aria-hidden="true"></span>
                     <h1>Spearhead</h1>
                 </a>
             </div>
@@ -76,7 +77,7 @@
                 <div class="game-right-section" data-solo-panel="cards" role="tabpanel" aria-labelledby="solo-tab-cards-btn" id="solo-panel-cards">
                     <div class="score-cards-container">
                         <div class="score-section">
-                            <h3>Score</h3>
+                            <h3><span class="ui-icon ui-icon-trophy" aria-hidden="true"></span>Score</h3>
                             <div class="score-display">
                                 <span id="current-score">0</span>
                                 <span class="score-label">Victory Points</span>
@@ -181,7 +182,7 @@
             <!-- Game Over Modal -->
         <div id="game-over-modal" class="modal" style="display: none;">
             <div class="modal-content">
-                <h3>Game Over!</h3>
+                <span class="ui-icon ui-icon-crown" aria-hidden="true"></span><h3>Game Over!</h3>
                 <p id="game-over-message">All 4 rounds have been completed.</p>
                 <p class="game-over-score">Final Score: <strong id="game-over-final-score">0</strong></p>
                 <button id="new-game-btn" class="new-game-btn">Start New Game</button>

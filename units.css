@@ -1349,7 +1349,7 @@ details.phase-section > summary:hover {
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    min-width: 1600px;
+    min-width: 0;
     padding: 0 !important;
     text-align: left !important;
     background-color: var(--secondary-color) !important;
