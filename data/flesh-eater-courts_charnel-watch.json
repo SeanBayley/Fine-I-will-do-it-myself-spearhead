@@ -1,0 +1,248 @@
+{
+  "factionName": "Flesh-eater Courts",
+  "factionId": "flesh-eater-courts",
+  "spearheadName": "Charnel Watch",
+  "spearheadId": "charnel-watch",
+  "lore": "<h2>Charnel Watch</h2><p>The sovereign domains of the Flesh-eater Courts are accursed places, where death comes quickly even in the outermost reaches. Cannibal packs lope through dark forests with eyes gleaming; the scent of meat is enough to have their vampiric masters create all manner of deluded casus belli. The Charnel Watches that serve the abhorrants as border 'guardians' are, therefore, a menace to all neighbouring lands; these rabid packs of especially unstable ghouls seize any maddened impulse as an excuse to hunt fresh prey.</p><p>An Abhorrant Gorewarden inevitably commands a Charnel Watch detachment, for theirs is the duty of overseeing the marches of their lord’s domain. They are joined by Crypt Horror 'knights' who take up residence in their keeps, plying their monstrous martial skills against trespassers. Winged Crypt Flayers patrol the skies alongside their vampire liege, while Beastflayer warbands harry the prey more directly – their familiarity with each hill and furrow of their hunting grounds ensures that there is no easy escape.</p>",
+  "spearheadComposition": [
+    "General: 1 Abhorrant Gorewarden",
+    "Units:",
+    "10 Royal Beastflayers",
+    "3 Crypt Horrors",
+    "3 Crypt Flayers"
+  ],
+  "armyRules": [
+    {
+      "name": "Delusions and Madness",
+      "type": "Battle Trait",
+      "timing": "Start of Battle Round",
+      "frequency": "Once Per Battle Round (Army)",
+      "description": "The Flesh-eaters’ delusions can change on a whim. Declare: You must use this ability at the start of each battle round. If it is the first battle round, pick a Delusion. Otherwise, make a delusion roll by rolling a D6. Effect: On a 1-3, you must pick a different Delusion to the one you picked last time. On a 4+, you must pick the same Delusion as last time. For the rest of the battle round, you believe the Delusion you picked."
+    },
+    {
+      "name": "Delusion of the Great Feast",
+      "type": "Battle Trait",
+      "timing": "End of Any Turn",
+      "frequency": "Once Per Turn (Army)",
+      "description": "In victory’s wake, the ghouls gorge upon their ‘bounty’… Declare: If you believe this Delusion, pick each friendly unit on the battlefield to be the targets. Effect: Heal (1) each target. If the target is a Serfs unit, return D3 slain models to it instead.",
+      "usage": {
+        "max_uses": 1,
+        "reset_period": "per_turn"
+      }
+    },
+    {
+      "name": "Delusion of the Knightly Host",
+      "type": "Battle Trait",
+      "timing": "Passive",
+      "frequency": "N/A",
+      "description": "The earth shakes and the sky screams as the ghouls charge. Effect: While you believe this Delusion, if the unmodified charge roll for a friendly Hero or Knights unit is 8+, add 1 to hit rolls for that unit’s combat attacks for the rest of the turn."
+    }
+  ],
+  "regimentAbilities": [
+    {
+      "name": "Delusion of the Sentinel",
+      "type": "Regiment Ability",
+      "timing": "Passive",
+      "frequency": "N/A",
+      "description": "Convinced that they are the last line of defence, the ghouls fight on with a shrieking grit. Effect: While you believe this Delusion, add 1 to ward rolls for friendly units while each model in the unit is contesting an objective."
+    },
+    {
+      "name": "Delusion of the Hunter",
+      "type": "Regiment Ability",
+      "timing": "Passive",
+      "frequency": "N/A",
+      "description": "The ghouls opt to pounce on trespassers rather than hold ground. Effect: While you believe this Delusion, add 1 to wound rolls for combat attacks made by friendly units while no models in the unit are contesting an objective."
+    }
+  ],
+  "enhancements": [
+    {
+      "name": "Almost Lucid",
+      "type": "Artefact of Power",
+      "timing": "Reaction: You declared the ‘Delusions and Madness’ ability",
+      "frequency": "Once Per Battle",
+      "description": "This vampire has just enough sanity to faintly manipulate their madness. Effect: You can re-roll the delusion roll.",
+      "usage": {
+        "max_uses": 1,
+        "reset_period": "per_battle"
+      },
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Abhorrant Gorewarden"
+          },
+          "ability": {
+            "name": "Almost Lucid",
+            "description": "This vampire has just enough sanity to faintly manipulate their madness. Effect: You can re-roll the delusion roll.",
+            "timing": "Reaction: You declared the ‘Delusions and Madness’ ability",
+            "frequency": "Once Per Battle",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Companion of the Hunt",
+      "type": "Artefact of Power",
+      "timing": "End of Any Turn",
+      "frequency": "N/A",
+      "description": "This vampire has oft excelled in their monarch’s hunting parties. Effect: If your general is not in combat, they can move 3\". They cannot move into combat during any part of that move.",
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Abhorrant Gorewarden"
+          },
+          "ability": {
+            "name": "Companion of the Hunt",
+            "description": "This vampire has oft excelled in their monarch’s hunting parties. Effect: If your general is not in combat, they can move 3\". They cannot move into combat during any part of that move.",
+            "timing": "End of Any Turn",
+            "frequency": "N/A",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    },
+    {
+      "name": "A Worthy Challenge",
+      "type": "Artefact of Power",
+      "timing": "Any Combat Phase",
+      "frequency": "Once Per Battle",
+      "description": "The pinnacle of chivalry is a noble duel between virtuous warriors. Declare: Pick an enemy unit that started the battle with 3 or fewer models and is in combat with your general to be the target. Effect: Your opponent must decide whether the target will accept or refuse your general’s challenge. If they accept, for the rest of the phase, when your general and the target are picked to use a Fight ability, all of their attacks must target each other. If they refuse, the target has Strike-last for the rest of the phase.",
+      "usage": {
+        "max_uses": 1,
+        "reset_period": "per_battle"
+      },
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Abhorrant Gorewarden"
+          },
+          "ability": {
+            "name": "A Worthy Challenge",
+            "description": "The pinnacle of chivalry is a noble duel between virtuous warriors. Declare: Pick an enemy unit that started the battle with 3 or fewer models and is in combat with your general to be the target. Effect: Your opponent must decide whether the target will accept or refuse your general’s challenge. If they accept, for the rest of the phase, when your general and the target are picked to use a Fight ability, all of their attacks must target each other. If they refuse, the target has Strike-last for the rest of the phase.",
+            "timing": "Any Combat Phase",
+            "frequency": "Once Per Battle",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Choirmaster",
+      "type": "Artefact of Power",
+      "timing": "Your Shooting Phase",
+      "frequency": "Once Per Battle",
+      "description": "The shrieks of this Gorewarden further bolster the howls of their Crypt Flayers. Declare: Pick a visible enemy unit within 6\" of your general to be the target. Effect: For the rest of the turn, add 1 to the Damage characteristic of friendly units’ ranged weapons for attacks that target that enemy unit.",
+      "usage": {
+        "max_uses": 1,
+        "reset_period": "per_battle"
+      },
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Abhorrant Gorewarden"
+          },
+          "ability": {
+            "name": "Choirmaster",
+            "description": "The shrieks of this Gorewarden further bolster the howls of their Crypt Flayers. Declare: Pick a visible enemy unit within 6\" of your general to be the target. Effect: For the rest of the turn, add 1 to the Damage characteristic of friendly units’ ranged weapons for attacks that target that enemy unit.",
+            "timing": "Your Shooting Phase",
+            "frequency": "Once Per Battle",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    }
+  ],
+  "units": [
+    {
+      "name": "Abhorrant Gorewarden",
+      "backgroundPosition": 50,
+      "stats": { "move": "12\"", "health": 7, "control": 2, "save": "5+" },
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        { "name": "Gory Talons and Fangs", "attacks": 5, "hit": "3+", "wound": "3+", "rend": 1, "damage": 2 }
+      ],
+      "abilities": [
+        {
+          "name": "Sound the Pursuit!",
+          "type": "Ability",
+          "timing": "Your Hero Phase",
+          "frequency": "N/A",
+          "description": "With a howl that echoes like a winding horn, the Gorewarden infuses their minions with a feverish desire to hunt and feast. Declare: Pick a friendly unit wholly within 12\" of this unit to be the target, then make a casting roll of 2D6. Effect: On a 6+, until the start of your next turn, when making charge rolls for the target, add 1 to the number of dice rolled, to a maximum of 3, then remove 1 dice of your choice and use the remaining dice as the charge roll."
+        }
+      ],
+      "keywords": ["HERO", "WIZARD", "INFANTRY", "FLY", "WARD (6+)"]
+    },
+    {
+      "name": "Royal Beastflayers",
+      "backgroundPosition": 50,
+      "stats": { "move": "6\"", "health": 1, "control": 1, "save": "6+" },
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        { "name": "Beastflayer Weapons", "attacks": 3, "hit": "4+", "wound": "4+", "rend": "-", "damage": 1 }
+      ],
+      "abilities": [
+        {
+          "name": "Lie of the Land",
+          "type": "Ability",
+          "timing": "Your Movement Phase",
+          "frequency": "N/A",
+          "description": "The Beastflayers’ familiarity with their hunting grounds allows them to easily outflank their prey. Effect: If this unit is not in combat and is wholly within 6\" of a battlefield edge, remove this unit from the battlefield and set it up again wholly within 6\" of a battlefield edge and more than 6\" from all enemy units."
+        }
+      ],
+      "keywords": ["INFANTRY", "SERFS", "WARD (6+)"]
+    },
+    {
+      "name": "Crypt Horrors",
+      "backgroundPosition": 50,
+      "stats": { "move": "7\"", "health": 4, "control": 1, "save": "5+" },
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        { "name": "Club and Septic Talons", "attacks": 4, "hit": "4+", "wound": "3+", "rend": 1, "damage": 2 }
+      ],
+      "abilities": [
+        {
+          "name": "Holy Blades of Bone",
+          "type": "Ability",
+          "timing": "Any Combat Phase",
+          "frequency": "N/A",
+          "description": "Crypt Horrors wield huge, monstrous femurs – as well as other grisly relics – as if they were blessed weapons. Declare: Pick an enemy unit in combat with this unit and that charged this turn to be the target. Effect: Roll a dice for each model in the target unit. For each 5+, inflict 1 mortal damage on the target unit."
+        }
+      ],
+      "keywords": ["INFANTRY", "KNIGHTS", "REINFORCEMENTS", "WARD (6+)"]
+    },
+    {
+      "name": "Crypt Flayers",
+      "backgroundPosition": 50,
+      "stats": { "move": "12\"", "health": 4, "control": 1, "save": "5+" },
+      "rangedWeapons": [
+        {
+          "name": "Death Scream",
+          "range": "10\"",
+          "attacks": 4,
+          "hit": "4+",
+          "wound": "3+",
+          "rend": 2,
+          "damage": 1,
+          "abilities": [{ "name": "Shoot in Combat", "description": "This weapon can be used to shoot even while this unit is in combat." }]
+        }
+      ],
+      "meleeWeapons": [
+        { "name": "Piercing Talons", "attacks": 4, "hit": "4+", "wound": "3+", "rend": 1, "damage": 1 }
+      ],
+      "abilities": [
+        {
+          "name": "Unholy Chorus",
+          "type": "Ability",
+          "timing": "Your Shooting Phase",
+          "frequency": "N/A",
+          "description": "The shrieks of a Crypt Flayer pack leave their enemies disoriented and harrowed. Declare: Pick a visible enemy unit within 10\" of this unit to be the target. Effect: For the rest of the turn, subtract an amount from the target’s control score equal to the number of damage points allocated to the target this phase by this unit’s shooting attacks."
+        }
+      ],
+      "keywords": ["INFANTRY", "KNIGHTS", "FLY", "WARD (6+)"]
+    }
+  ]
+}

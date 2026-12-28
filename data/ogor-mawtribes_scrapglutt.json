@@ -1,0 +1,239 @@
+{
+  "factionName": "Ogor Mawtribes",
+  "factionId": "ogor-mawtribes",
+  "spearheadName": "Scrapglutt",
+  "spearheadId": "scrapglutt",
+  "lore": "<h2>Scrapglutt</h2><p>Scrapglutts trawl the deserted battlefields and rusty junkyards of the lands, driven by an ogor hunter’s obsession with fashioning lethal mantraps. Any piece of useful wreckage is quickly gathered by eager gnoblars and repurposed as armour and weapons for the warband. Should a rival happen upon their claim, deliberately or not, then violence always follows…</p><p>The hunter and his minions, known as the Mantrappers, are first into the fray, sizing up the field. Gnoblars harass the flanks, trying not to stray too close should their leader feel peckish. Bringing up the rear is the Scraplauncher. Drawn by a fearsome rhinox, this ramshackle catapult is an unusual but effective war machine as it hurls payloads of waste metal and other detritus at the enemy. Lumbering in its wake come the Ironguts. Slow but well armoured – for ogors – these brutes have been sent by their Tyrant to keep a close eye on the hunter to make sure the Scrapglutt doesn’t get their grubby mitts on anything too good.</p><p><em>‘Come ’ere, little gnoblar. Look at this shiny bauble I got... Yeh, that’s it, just a bit closer. My belly’s rumbling something fierce...’</em></p><p><em>– Hrothgorn, Icebrow Hunter</em></p>",
+  "spearheadComposition": [
+    "General: 1 Mantrappers with 3 Gnoblar tokens, 1 Frost Sabre token and 1 Trap token",
+    "Units:",
+    "2 Ironguts",
+    "2 Ironguts",
+    "4 Ironguts",
+    "12 Gnoblars",
+    "1 Gnoblar Scraplauncher"
+  ],
+  "armyRules": [
+    {
+      "name": "Better Late Than Never",
+      "type": "Battle Trait",
+      "timing": "Passive",
+      "frequency": "N/A",
+      "description": "The Ironguts are a bit slower to battle, enjoying the opportunity to work up an appetite on the way there. Effect: A unit of Ironguts with 4 models is not set up during the deployment phase. Instead, in the third battle round, that unit can use the following ability:"
+    },
+    {
+      "name": "Let’s Get Stuck In",
+      "type": "Battle Trait",
+      "timing": "Your Movement Phase",
+      "frequency": "N/A",
+      "description": "The Ironguts start to arrive, and woe betide whoever gets in their way. Effect: Set up this unit wholly within friendly territory, wholly within 6\" of the battlefield edge, and not in combat."
+    }
+  ],
+  "regimentAbilities": [
+    {
+      "name": "It’s a Hard Life",
+      "type": "Regiment Ability",
+      "timing": "Any Hero Phase",
+      "frequency": "N/A",
+      "description": "It doesn’t take much to become lunch when the leader of this Scrapglutt is around. The best the gnoblars can hope for is that someone else is gobbled up first. Declare: Pick a friendly Gnoblars unit within your general’s combat range to be the target. Effect: Roll a D3. On a 2+: • Heal (X) your general where X is an amount equal to the roll. • 1 model in that Gnoblars unit is slain."
+    },
+    {
+      "name": "Frenzied Artillery",
+      "type": "Regiment Ability",
+      "timing": "Passive",
+      "frequency": "N/A",
+      "description": "The gnoblars of this Scrapglutt’s Scraplauncher are known for getting a bit carried away. Effect: If the unmodified charge roll for a friendly Gnoblar Scraplauncher is 6+, add 3 to the Attacks characteristic of the target’s Companion weapons for the rest of the turn."
+    }
+  ],
+  "enhancements": [
+    {
+      "name": "Savage Instincts",
+      "type": "Artefact of Power",
+      "timing": "Reaction: You declared a Fight ability for your general",
+      "frequency": "N/A",
+      "description": "As this ogor lays into the enemy, nearby allies can’t help but get enthusiastic about the feast to come. Effect: Pick a friendly unit that has not used a Fight ability this turn and is within your general’s combat range to be the target. The target can be picked to use a Fight ability immediately after the Fight ability used by your general has been resolved.",
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Mantrappers"
+          },
+          "ability": {
+            "name": "Savage Instincts",
+            "description": "As this ogor lays into the enemy, nearby allies can’t help but get enthusiastic about the feast to come. Effect: Pick a friendly unit that has not used a Fight ability this turn and is within your general’s combat range to be the target. The target can be picked to use a Fight ability immediately after the Fight ability used by your general has been resolved.",
+            "timing": "Reaction: You declared a Fight ability for your general",
+            "frequency": "N/A",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Nasty Trap",
+      "type": "Artefact of Power",
+      "timing": "Your Movement Phase",
+      "frequency": "Once Per Battle",
+      "description": "Rusted and gnarled, the jaws of this iron trap mangle and snap the thickest bones with ease. Declare: Pick an enemy unit within 12\" of your general to be the target. Effect: Give the target your general’s Trap token. While the target has a Trap token, each time the target is picked to use a Move or Charge ability, roll a dice. On a 4+, that Move or Charge ability has no effect and the target’s Trap token is removed.",
+      "usage": {
+        "max_uses": 1,
+        "reset_period": "per_battle"
+      },
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Mantrappers"
+          },
+          "ability": {
+            "name": "Nasty Trap",
+            "description": "Rusted and gnarled, the jaws of this iron trap mangle and snap the thickest bones with ease. Declare: Pick an enemy unit within 12\" of your general to be the target. Effect: Give the target your general’s Trap token. While the target has a Trap token, each time the target is picked to use a Move or Charge ability, roll a dice. On a 4+, that Move or Charge ability has no effect and the target’s Trap token is removed.",
+            "timing": "Your Movement Phase",
+            "frequency": "Once Per Battle",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Massive Bulk",
+      "type": "Artefact of Power",
+      "timing": "Passive",
+      "frequency": "N/A",
+      "description": "Big, lumbering and nigh-on impossible to kill. Effect: Add 2 to the Health characteristic of your general.",
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Mantrappers"
+          },
+          "ability": {
+            "name": "Massive Bulk",
+            "description": "Big, lumbering and nigh-on impossible to kill. Effect: Add 2 to the Health characteristic of your general.",
+            "timing": "Passive",
+            "frequency": "N/A",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Veteran Hunter",
+      "type": "Artefact of Power",
+      "timing": "Any Hero Phase",
+      "frequency": "Once Per Battle",
+      "description": "This ogor hunter has a keen eye and even keener hunger, which combine to make him as dangerous as a sudden avalanche. Declare: Pick an enemy unit within 12\" of your general to be the target. Effect: For the rest of the turn, add 1 to the Rend characteristic of your general’s combat attacks that target that unit.",
+      "usage": {
+        "max_uses": 1,
+        "reset_period": "per_battle"
+      },
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Mantrappers"
+          },
+          "ability": {
+            "name": "Veteran Hunter",
+            "description": "This ogor hunter has a keen eye and even keener hunger, which combine to make him as dangerous as a sudden avalanche. Declare: Pick an enemy unit within 12\" of your general to be the target. Effect: For the rest of the turn, add 1 to the Rend characteristic of your general’s combat attacks that target that unit.",
+            "timing": "Any Hero Phase",
+            "frequency": "Once Per Battle",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    }
+  ],
+  "units": [
+    {
+      "name": "Mantrappers",
+      "backgroundPosition": 50,
+      "stats": { "move": "6\"", "health": 7, "control": 5, "save": "5+" },
+      "rangedWeapons": [
+        { "name": "Mantrapper Crossbow", "range": "12\"", "attacks": 2, "hit": "4+", "wound": "2+", "rend": 1, "damage": "D3", "abilities": [] }
+      ],
+      "meleeWeapons": [
+        { "name": "Frost Sabre’s Fangs", "attacks": 3, "hit": "4+", "wound": "3+", "rend": 1, "damage": 1, "abilities": [{ "name": "Companion", "description": "Unless otherwise specified, attacks made by this weapon cannot get an improvement to their hit, wound or weapon characteristics." }] },
+        { "name": "Culling Knife", "attacks": 4, "hit": "4+", "wound": "2+", "rend": 1, "damage": 2, "abilities": [] }
+      ],
+      "abilities": [
+        {
+          "name": "Staying Useful",
+          "type": "Ability",
+          "timing": "Passive",
+          "frequency": "N/A",
+          "description": "The Hunter’s companions are handy spotters and trackers. Effect: While any of this unit’s Gnoblar or Frost Sabre tokens are on the battlefield, this unit has Ward (5+). Each time you make a successful ward roll for this unit, remove 1 of this unit’s tokens from the battlefield. If this unit’s Frost Sabre token has been removed, it can no longer attack with its Frost Sabre’s Fangs."
+        },
+        {
+          "name": "No Slacking!",
+          "type": "Ability",
+          "timing": "Your Hero Phase",
+          "frequency": "N/A",
+          "description": "The Icebrow Hunter that leads the Mantrappers gets his followers in line with a menacing snort. Declare: Pick a friendly Infantry unit wholly within 12\" of this unit. Effect: Roll a dice. On a 3+, add the result to the target’s control score until the start of your next turn."
+        }
+      ],
+      "keywords": ["HERO", "INFANTRY"]
+    },
+    {
+      "name": "Gnoblar Scraplauncher",
+      "backgroundPosition": 50,
+      "stats": { "move": "9\"", "health": 9, "control": 2, "save": "4+" },
+      "rangedWeapons": [
+        { "name": "Piles of Old Scrap", "range": "24\"", "attacks": "3D6", "hit": "4+", "wound": "4+", "rend": "-", "damage": 1, "abilities": [{ "name": "Crit (Auto-wound)", "description": "If the roll to hit is a critical hit, the target is automatically wounded." }] }
+      ],
+      "meleeWeapons": [
+        { "name": "Scrappers’ Stabbers", "attacks": 7, "hit": "5+", "wound": "5+", "rend": "-", "damage": 1, "abilities": [] },
+        { "name": "Rhinox’s Sharp Horns", "attacks": 2, "hit": "4+", "wound": "2+", "rend": 1, "damage": "D3", "abilities": [{ "name": "Companion", "description": "Unless otherwise specified, attacks made by this weapon cannot get an improvement to their hit, wound or weapon characteristics." }] }
+      ],
+      "abilities": [
+        {
+          "name": "Rain of Scrap",
+          "type": "Ability",
+          "timing": "Your Shooting Phase",
+          "frequency": "N/A",
+          "description": "Salvaged weapons and shards of metal rain down upon the enemy, forcing them to take cover or dodge out of the way. Declare: Pick an enemy unit that had any models slain this turn by this unit’s shooting attacks to be the target. Effect: Subtract 1 from hit rolls for the target’s attacks for the rest of the turn."
+        }
+      ],
+      "keywords": ["WAR MACHINE"]
+    },
+    {
+      "name": "Gnoblars",
+      "backgroundPosition": 50,
+      "stats": { "move": "5\"", "health": 1, "control": 1, "save": "6+" },
+      "rangedWeapons": [
+        { "name": "Sharp Stuff", "range": "8\"", "attacks": 1, "hit": "4+", "wound": "5+", "rend": "-", "damage": 1, "abilities": [] }
+      ],
+      "meleeWeapons": [
+        { "name": "Motley Assortment of Weapons", "attacks": 1, "hit": "5+", "wound": "5+", "rend": "-", "damage": 1, "abilities": [] }
+      ],
+      "abilities": [
+        {
+          "name": "No Shortage of Volunteers",
+          "type": "Ability",
+          "timing": "End of Any Turn",
+          "frequency": "N/A",
+          "description": "When your choices are potentially dying at the hands of the enemy or being eaten alive by a hungry ogor, most Gnoblars are willing to take their chances with the enemy. Effect: You can return D3 models to this unit."
+        }
+      ],
+      "keywords": ["INFANTRY", "REINFORCEMENTS"]
+    },
+    {
+      "name": "Ironguts",
+      "backgroundPosition": 50,
+      "stats": { "move": "6\"", "health": 4, "control": 2, "save": "5+" },
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        { "name": "Irongut Weapon", "attacks": 3, "hit": "4+", "wound": "2+", "rend": 2, "damage": 3, "abilities": [] }
+      ],
+      "abilities": [
+        {
+          "name": "Down to the Ironguts",
+          "type": "Ability",
+          "timing": "Passive",
+          "frequency": "N/A",
+          "description": "It is not often that a mawtribe’s battleline falters, but if it does, the Tyrant will call upon their Ironguts to turn the battle back in their favour. Effect: Ignore negative modifiers to this unit’s control score."
+        }
+      ],
+      "keywords": ["INFANTRY"]
+    }
+  ]
+}

@@ -1,0 +1,223 @@
+{
+  "factionName": "Orruk Warclans",
+  "factionId": "orruk-warclans",
+  "spearheadName": "Ironjawz Bigmob",
+  "spearheadId": "ironjawz-bigmob",
+  "lore": "<h2>Ironjawz Bigmob</h2><p>Bigmobs are loose but effective formations assembled when a Megaboss decides to leave something battered and brutalised on a whim. They may serve as the start of a burgeoning Waaagh! or form from the remnants of one, or else they may simply be a group of orruks that have wandered into the orbit of a warleader in pursuit of action. All that’s needed for a Bigmob to form is an Ironjaw to decide they fancy a brawl and a handful of ladz to follow their lead.</p><p>The Megaboss leading a Bigmob is joined by whichever of their boyz can keep up. Usually, these are Ragerz: swaggering berserkers who have discarded much of their armour to reach the best kills first. Ardboyz often tag along as well. These are sent to lay claim to far-flung points of the battlefield, partially because they fight well on the defence but also because it stops the boss from having to hear their militaristic grumbling. An awful, flesh-mangling din rings out whenever a Bigmob gets stuck in, one that carries far and sees Brute mobs get drawn to the clamour. Infuriated at missing the start of the fun, these orruks are in a hurry to get stuck in. The force of their glowering can see smaller enemies who’d otherwise try and waylay them shrink away in dread.</p><p>‘Right then, ladz. Here’s da plan. Da gargants are hangin’ out over da hill. We’z gonna go bash ’em until they stop movin’. Any questions?’</p><p>– Zorkazug, Megaboss of the Ironsunz</p>",
+  "spearheadComposition": [
+    "General: 1 Megaboss",
+    "Units:",
+    "3 Brute Ragerz",
+    "5 Ardboyz",
+    "5 Ardboyz",
+    "5 Brutes"
+  ],
+  "armyRules": [
+    {
+      "name": "’Ere We Go!",
+      "type": "Battle Trait",
+      "timing": "Your Movement Phase",
+      "frequency": "N/A",
+      "description": "The din of battle draws in Ironjawz from leagues around. Effect: Set up this unit anywhere on the battlefield more than 6\" from all enemy units."
+    },
+    {
+      "name": "Mighty Destroyers",
+      "type": "Battle Trait",
+      "timing": "Any Hero Phase",
+      "frequency": "Once Per Turn (Army)",
+      "description": "The Ironjawz won’t let anything get between them and a good scrap. Declare: Pick a friendly unit that was not set up this turn to be the target. Effect: The target can move up to 3\". It can move into combat. If it was in combat at the start of the move, it must end that move in combat.",
+      "usage": {
+        "max_uses": 1,
+        "reset_period": "per_turn"
+      }
+    }
+  ],
+  "regimentAbilities": [
+    {
+      "name": "Natural Disaster",
+      "type": "Regiment Ability",
+      "timing": "Passive",
+      "frequency": "N/A",
+      "description": "A mass of heavily armoured orruks hit an enemy line like a landslide if they gain enough momentum, leaving a trail of carnage and blazing ruin in their wake. Effect: If you make an unmodified charge roll of 8+ for a friendly unit, add 1 to the Attacks characteristic of that unit’s melee weapons for the rest of the turn."
+    },
+    {
+      "name": "A Proper Ruckus",
+      "type": "Regiment Ability",
+      "timing": "Reaction: You declared the 'Mighty Destroyers' ability",
+      "frequency": "Once Per Battle",
+      "description": "Delighted by the scrap before them, the orruks barge and jostle their way into the fray. Effect: All friendly units on the battlefield that were not set up this turn are the targets of that ability instead.",
+      "usage": {
+        "max_uses": 1,
+        "reset_period": "per_battle"
+      }
+    }
+  ],
+  "enhancements": [
+    {
+      "name": "Amberbone Whetstone",
+      "type": "Artefact of Power",
+      "timing": "Passive",
+      "frequency": "N/A",
+      "description": "This prized sharpening stone, laced with veins of realmstone, is found deep in the crags of Ghur. It is loved by the Ironjawz for its ability to make a weapon 'ded sharp'. Effect: The Rend characteristic of your general’s melee weapons is 2.",
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Megaboss"
+          },
+          "ability": {
+            "name": "Amberbone Whetstone",
+            "description": "This prized sharpening stone, laced with veins of realmstone, is found deep in the crags of Ghur. It is loved by the Ironjawz for its ability to make a weapon 'ded sharp'. Effect: The Rend characteristic of your general’s melee weapons is 2.",
+            "timing": "Passive",
+            "frequency": "N/A",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Trophy Skulls",
+      "type": "Artefact of Power",
+      "timing": "Passive",
+      "frequency": "N/A",
+      "description": "Festooned with the skulls of those who crossed them, be they ferocious beast or mighty warrior, there’s no doubt that this orruk means business. Effect: Your general’s Control characteristic is 5.",
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Megaboss"
+          },
+          "ability": {
+            "name": "Trophy Skulls",
+            "description": "Festooned with the skulls of those who crossed them, be they ferocious beast or mighty warrior, there’s no doubt that this orruk means business. Effect: Your general’s Control characteristic is 5.",
+            "timing": "Passive",
+            "frequency": "N/A",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Armour of Gork",
+      "type": "Artefact of Power",
+      "timing": "Passive",
+      "frequency": "N/A",
+      "description": "This bashed-together armour is thick, heavy and possessed of its own fierce fighting spirit. Effect: Your general has Ward (6+).",
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Megaboss"
+          },
+          "ability": {
+            "name": "Armour of Gork",
+            "description": "This bashed-together armour is thick, heavy and possessed of its own fierce fighting spirit. Effect: Your general has Ward (6+).",
+            "timing": "Passive",
+            "frequency": "N/A",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Mega Bossy",
+      "type": "Artefact of Power",
+      "timing": "Passive",
+      "frequency": "N/A",
+      "description": "This boss’s booming voice rings out across the battlefield, 'encouraging' their ladz to get krumpin'. Effect: If this unit charged this turn, for the rest of the turn, add 1 to charge rolls for friendly units while they are wholly within 12\" of this unit.",
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Megaboss"
+          },
+          "ability": {
+            "name": "Mega Bossy",
+            "description": "This boss’s booming voice rings out across the battlefield, 'encouraging' their ladz to get krumpin'. Effect: If this unit charged this turn, for the rest of the turn, add 1 to charge rolls for friendly units while they are wholly within 12\" of this unit.",
+            "timing": "Passive",
+            "frequency": "N/A",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    }
+  ],
+  "units": [
+    {
+      "name": "Megaboss",
+      "backgroundPosition": 50,
+      "stats": { "move": "4\"", "health": 8, "control": 2, "save": "3+" },
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        { "name": "Boss-choppa", "attacks": 8, "hit": "4+", "wound": "2+", "rend": 1, "damage": 2 }
+      ],
+      "abilities": [
+        {
+          "name": "Get Stuck In, Ladz!",
+          "type": "Ability",
+          "timing": "Your Hero Phase",
+          "frequency": "N/A",
+          "description": "The roared commands issued by a Megaboss encourage the Ironjawz under their command to fight all the harder. Declare: Pick this unit or a friendly Brute unit wholly within 12\" of this unit to be the target. Effect: Roll a dice. On a 2+, add 1 to the Attacks characteristic of the target’s melee weapons until the start of your next turn."
+        }
+      ],
+      "keywords": ["HERO", "INFANTRY"]
+    },
+    {
+      "name": "Ardboyz",
+      "backgroundPosition": 50,
+      "stats": { "move": "4\"", "health": 2, "control": 1, "save": "3+" },
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        { "name": "Choppa or Stikka", "attacks": 2, "hit": "4+", "wound": "3+", "rend": 1, "damage": 1, "abilities": [{ "name": "Anti-charge (+1 Rend)", "description": "Add 1 to the Rend characteristic of this weapon for attacks that target a unit that charged this turn." }] }
+      ],
+      "abilities": [
+        {
+          "name": "Shield Bash",
+          "type": "Ability",
+          "timing": "Any Combat Phase",
+          "frequency": "N/A",
+          "description": "The shields carried by Ardboyz are great slabs of iron festooned with spikes and metal teeth, making them deadly weapons in their own right. Declare: Pick an enemy unit within 1\" of this unit to be the target. Effect: Make a shield bash roll of D6 for each model in this unit that is within 3\" of the target. For each 6, inflict 1 mortal damage on the target."
+        }
+      ],
+      "keywords": ["INFANTRY"]
+    },
+    {
+      "name": "Brute Ragerz",
+      "backgroundPosition": 50,
+      "stats": { "move": "4\"", "health": 3, "control": 1, "save": "5+" },
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        { "name": "Rager Weapons", "attacks": 3, "hit": "4+", "wound": "2+", "rend": 1, "damage": 2 }
+      ],
+      "abilities": [
+        {
+          "name": "Unleashed Rage",
+          "type": "Ability",
+          "timing": "Passive",
+          "frequency": "N/A",
+          "description": "Brute Ragerz waste no time in venting their pent-up rage when they get within striking distance of the foe. Effect: This unit has Strike-first if it charged in the same turn."
+        }
+      ],
+      "keywords": ["INFANTRY", "BRUTE", "REINFORCEMENTS"]
+    },
+    {
+      "name": "Brutes",
+      "backgroundPosition": 50,
+      "stats": { "move": "4\"", "health": 3, "control": 1, "save": "3+" },
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        { "name": "Brute Weapons", "attacks": 3, "hit": "4+", "wound": "3+", "rend": 1, "damage": 2 }
+      ],
+      "abilities": [
+        {
+          "name": "You Messin’?",
+          "type": "Ability",
+          "timing": "Passive",
+          "frequency": "N/A",
+          "description": "Most beings with half an ounce of common sense swiftly wither under the furious gaze of an orruk Brute who has marked their territory. Effect: Enemy units with a Health characteristic of 1 or 2 cannot contest objectives while they are in combat with this unit."
+        }
+      ],
+      "keywords": ["INFANTRY", "BRUTE"]
+    }
+  ]
+}

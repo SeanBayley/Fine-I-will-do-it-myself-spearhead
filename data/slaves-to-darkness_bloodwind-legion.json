@@ -1,0 +1,230 @@
+{
+  "factionName": "Slaves to Darkness",
+  "factionId": "slaves-to-darkness",
+  "spearheadName": "Bloodwind Legion",
+  "spearheadId": "bloodwind-legion",
+  "lore": "<h2>Bloodwind Legion</h2><p>When a worshipper of the Dark Gods has walked the Path to Glory, conquering lands and slaughtering their rivals, they will eventually reach the final obstacle that lies before their ascension to daemonhood. Such a fell blessing requires dedication tenfold compared to what hardships came before, and only feats of the most spectacular violence can hope to catch the Dark Pantheon’s eyes. Thus will a newly crowned Chaos Lord strike out in order to seek the bloodiest battles and raise their own despoiling armies.</p><p>Such cursed ranks can be spotted marauding across the realms with their Chaos Lord at their head. With the Ruinous Powers watching their every move, the Lord will cleave through lines with their reaperblade, receiving bounteous blessings in exchange. The fighters that accompany this champion are equal parts their soldiers and rivals, hoping to steal glory for themselves. Alongside Chaos Warriors thunder Chaos Knights, towering warriors atop gore-streaked steeds that shatter enemy formations with the power of their charge. Should numerically superior foes seek to overwhelm these elites, a rumbling Chaos Chariot will come to the fore. This heavy war-carriage can bowl over and crush entire rows of infantry once it gathers momentum, even as its riders lay about themselves with lash and spiked flail.</p>",
+  "spearheadComposition": [
+    "General: 1 Chaos Lord",
+    "Units:",
+    "1 Chaos Chariot",
+    "5 Chaos Warriors",
+    "5 Chaos Warriors",
+    "5 Chaos Knights"
+  ],
+  "armyRules": [
+    {
+      "name": "Eye of the Gods",
+      "type": "Battle Trait",
+      "timing": "End of Any Turn",
+      "frequency": "Once Per Turn",
+      "description": "The Slaves to Darkness seek to attract the notice of the gods by performing great deeds in battle. Declare: Pick one of the following friendly units to use this ability: A unit that is contesting an objective not controlled by your opponent and is not in combat. A unit that destroyed an enemy unit this turn. Effect: Roll once on the Eye of the Gods table for that unit. That unit gains the Eye of the Gods passive ability that corresponds to the roll (the unit keeps all Eye of the Gods abilities gained in previous turns). If the same unit gains the same ability more than once in the battle, the effects are not cumulative. Eye of the Gods table: 1 Snubbed by the Gods: No effect. 2 Ward of Tzeentch: This unit has Ward (6+). 3 Grace of Slaanesh: Add 1 to run rolls for this unit. 4 Blessing of Nurgle: Subtract 1 from wound rolls for attacks that target this unit. 5 Fury of Khorne: Add 1 to the Rend characteristic of this unit’s melee weapons. 6 Champion of Chaos: Pick any ability from the table.",
+      "usage": {
+        "max_uses": 1,
+        "reset_period": "per_turn"
+      }
+    }
+  ],
+  "regimentAbilities": [
+    {
+      "name": "The Dread Banner",
+      "type": "Regiment Ability",
+      "timing": "Start of First Battle Round",
+      "frequency": "Once Per Battle",
+      "description": "Marked with sigils of each of the Dark Gods, those who bear this banner seek ruinous blessings whatever their provenance. Declare: Pick a friendly Chaos Warriors or Chaos Knights unit. Effect: You can immediately roll on the Eye of the Gods table for that unit.",
+      "usage": {
+        "max_uses": 1,
+        "reset_period": "per_battle"
+      }
+    },
+    {
+      "name": "Fierce Conquerors",
+      "type": "Regiment Ability",
+      "timing": "Passive",
+      "frequency": "N/A",
+      "description": "These warriors are hell-bent on desecrating the territory and holdings of any who dare oppose them. Effect: Add 3 to the control scores of friendly Chaos Warriors units."
+    }
+  ],
+  "enhancements": [
+    {
+      "name": "Mark of Khorne",
+      "type": "Artefact of Power",
+      "timing": "Passive",
+      "frequency": "N/A",
+      "description": "This general serves the Blood God and promises to deliver endless carnage upon the battlefield in return for his dark gifts. Effect: Add 1 to the Rend characteristic of your general’s melee weapons if they charged in the same turn.",
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Chaos Lord"
+          },
+          "ability": {
+            "name": "Mark of Khorne",
+            "description": "This general serves the Blood God and promises to deliver endless carnage upon the battlefield in return for his dark gifts. Effect: Add 1 to the Rend characteristic of your general’s melee weapons if they charged in the same turn.",
+            "timing": "Passive",
+            "frequency": "N/A",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Mark of Tzeentch",
+      "type": "Artefact of Power",
+      "timing": "Your Movement Phase",
+      "frequency": "Once Per Battle",
+      "description": "The Changer of the Ways shapes the destiny of your general and grants them the ability to twist and warp the realms around them. Declare: Pick a friendly unit on the battlefield. You cannot pick your general. Effect: Remove that unit from the battlefield and set it up again wholly within 6\" of your general and more than 6\" from all enemy units. It cannot use Move abilities for the rest of the phase.",
+      "usage": {
+        "max_uses": 1,
+        "reset_period": "per_battle"
+      },
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Chaos Lord"
+          },
+          "ability": {
+            "name": "Mark of Tzeentch",
+            "description": "The Changer of the Ways shapes the destiny of your general and grants them the ability to twist and warp the realms around them. Declare: Pick a friendly unit on the battlefield. You cannot pick your general. Effect: Remove that unit from the battlefield and set it up again wholly within 6\" of your general and more than 6\" from all enemy units. It cannot use Move abilities for the rest of the phase.",
+            "timing": "Your Movement Phase",
+            "frequency": "Once Per Battle",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Mark of Nurgle",
+      "type": "Artefact of Power",
+      "timing": "Passive",
+      "frequency": "N/A",
+      "description": "The Father of Plagues has blessed your general with unnatural resilience. Effect: Subtract 1 from wound rolls for combat attacks that target your general.",
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Chaos Lord"
+          },
+          "ability": {
+            "name": "Mark of Nurgle",
+            "description": "The Father of Plagues has blessed your general with unnatural resilience. Effect: Subtract 1 from wound rolls for combat attacks that target your general.",
+            "timing": "Passive",
+            "frequency": "N/A",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Mark of Slaanesh",
+      "type": "Artefact of Power",
+      "timing": "Passive",
+      "frequency": "N/A",
+      "description": "Your general is bound to the Dark Prince, who, for the price of their soul, gifts them inhuman grace and martial skill. Effect: Your general has Strike-first.",
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Chaos Lord"
+          },
+          "ability": {
+            "name": "Mark of Slaanesh",
+            "description": "Your general is bound to the Dark Prince, who, for the price of their soul, gifts them inhuman grace and martial skill. Effect: Your general has Strike-first.",
+            "timing": "Passive",
+            "frequency": "N/A",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    }
+  ],
+  "units": [
+    {
+      "name": "Chaos Lord",
+      "backgroundPosition": 50,
+      "stats": { "move": "5\"", "health": 6, "control": 2, "save": "3+" },
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        { "name": "Reaperblade", "attacks": 5, "hit": "3+", "wound": "3+", "rend": 1, "damage": 2, "abilities": [{ "name": "Crit (Mortal)", "description": "If you roll a Critical Hit when attacking with this weapon, that attack inflicts mortal damage on the target equal to the weapon’s Damage characteristic, instead of the normal damage." }] }
+      ],
+      "abilities": [
+        {
+          "name": "Favoured of the Pantheon",
+          "type": "Ability",
+          "timing": "Your Hero Phase",
+          "frequency": "N/A",
+          "description": "The gods watch this warlord’s deeds particularly closely. Effect: Roll a dice. On a 4+, you can roll on the Eye of the Gods table for this unit."
+        },
+        {
+          "name": "Iron-willed Champion",
+          "type": "Ability",
+          "timing": "Any Combat Phase",
+          "frequency": "N/A",
+          "description": "Chaos demands that their warriors give no quarter. Declare: Pick a friendly unit wholly within 12\" of this unit to be the target and roll a dice. You cannot pick this unit. Effect: On a 2+, add 1 to hit rolls for attacks made by the target unit this phase."
+        }
+      ],
+      "keywords": ["HERO", "INFANTRY"]
+    },
+    {
+      "name": "Chaos Chariot",
+      "backgroundPosition": 50,
+      "stats": { "move": "10\"", "health": 7, "control": 2, "save": "4+" },
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        { "name": "Chaos War-flail", "attacks": 6, "hit": "3+", "wound": "3+", "rend": "-", "damage": 1 },
+        { "name": "Driver’s Lashing Whip", "attacks": 2, "hit": "4+", "wound": "4+", "rend": "-", "damage": 1 },
+        { "name": "Warhorses’ Trampling Hooves", "attacks": 4, "hit": "5+", "wound": "3+", "rend": "-", "damage": 1, "abilities": [{ "name": "Companion", "description": "Unless otherwise specified, attacks made by this weapon cannot get an improvement to their hit, wound or weapon characteristics." }] }
+      ],
+      "abilities": [
+        {
+          "name": "Swift Death",
+          "type": "Ability",
+          "timing": "Your Charge Phase",
+          "frequency": "N/A",
+          "description": "Chaos Chariots are at their most deadly on the charge, causing devastation with their bladed wheels and hurtling mass. Declare: If this unit charged this phase, pick an enemy unit within 1\" of it to be the target and roll a dice. Effect: On a 2+, inflict D3 mortal damage on the target."
+        }
+      ],
+      "keywords": ["WAR MACHINE"]
+    },
+    {
+      "name": "Chaos Warriors",
+      "backgroundPosition": 50,
+      "stats": { "move": "5\"", "health": 2, "control": 1, "save": "3+" },
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        { "name": "Rune-etched Halberd", "attacks": 2, "hit": "3+", "wound": "3+", "rend": 1, "damage": 1 }
+      ],
+      "abilities": [
+        {
+          "name": "Bringers of Desolation",
+          "type": "Ability",
+          "timing": "Passive",
+          "frequency": "N/A",
+          "description": "Paragons of the Dark Gods, Chaos Warriors cut a swathe through the enemy lines, leaving nothing but blood and ruin in their wake. Effect: Add 1 to wound rolls for combat attacks made by this unit that target an enemy unit that is contesting an objective you do not control."
+        }
+      ],
+      "keywords": ["INFANTRY"]
+    },
+    {
+      "name": "Chaos Knights",
+      "backgroundPosition": 50,
+      "stats": { "move": "10\"", "health": 4, "control": 1, "save": "3+" },
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        { "name": "Cursed Lance", "attacks": 3, "hit": "3+", "wound": "3+", "rend": 1, "damage": 1, "abilities": [{ "name": "Charge (+1 Damage)", "description": "Add 1 to the Damage characteristic of this weapon if this unit charged this turn." }] },
+        { "name": "Chaos Steed’s Trampling Hooves", "attacks": 2, "hit": "5+", "wound": "3+", "rend": "-", "damage": 1, "abilities": [{ "name": "Companion", "description": "Unless otherwise specified, attacks made by this weapon cannot get an improvement to their hit, wound or weapon characteristics." }] }
+      ],
+      "abilities": [
+        {
+          "name": "Impaling Charge",
+          "type": "Ability",
+          "timing": "Passive",
+          "frequency": "N/A",
+          "description": "A charging Chaos Knight is capable of spitting several enemies at once with the point of their enchanted polearm. Effect: Add 1 to the Rend characteristic of this unit’s Cursed Lances if it charged in the same turn."
+        }
+      ],
+      "keywords": ["CAVALRY"]
+    }
+  ]
+}

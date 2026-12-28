@@ -1,0 +1,237 @@
+{
+  "factionName": "Gloomspite Gitz",
+  "factionId": "gloomspite-gitz",
+  "spearheadName": "Snarlpack Huntaz",
+  "spearheadId": "snarlpack-huntaz",
+  "lore": "<h2>Snarlpack Huntaz</h2><p>Gitmobs are always on the hunt, whether it is for prey, territory or Frazzlegit himself. When claiming new lands for their pack, a Snarlboss will ride out ahead alongside a hand-picked scouting party known as Snarlpack Huntaz. These are often grots who have survived more than two or three battles with only a few chunks bitten off, or else riders who have yet not tried to shove a blade into their Snarlboss’s back. They strike out at high speed in a chaotic flurry of fangs, claws and spears, ready to savage all who dare oppose them.</p><p>Accompanying their Snarlboss are the grot’s loyal Wolfgit Retinue, most ferocious of their pack’s riders and adept at protecting their leader with sun-charged spear and bow. Following behind come the giant wolves of the Snarlpack Cavalry, each bearing two bickering grots with great lances pointed forward on the thrust. These riders hit hard and fast, able to square up to larger foes that lone grot riders would struggle to manage. A savvy Snarlboss will also protect his rear and flanks with a few Sunsteala Wheelas, perfect for hitting fast and precisely – and for retreating just as quickly, should things go awry.</p>",
+  "spearheadComposition": [
+    "General: 1 Snarlboss",
+    "Units:",
+    "2 Wolfgit Retinue",
+    "3 Snarlpack Cavalry",
+    "3 Snarlpack Cavalry",
+    "1 Sunsteala Wheela",
+    "1 Sunsteala Wheela"
+  ],
+  "armyRules": [
+    {
+      "name": "Fast as Frazzlegit",
+      "type": "Battle Trait",
+      "timing": "Passive",
+      "frequency": "N/A",
+      "description": "The Gitmob packs are always on the move, a speeding melange of howling Snarlfangs and cackling grots. Effect: Friendly units can use Charge abilities even if they used a Retreat ability in the same turn. In addition, no mortal damage is inflicted on friendly units by Retreat abilities."
+    }
+  ],
+  "regimentAbilities": [
+    {
+      "name": "Flankin’ Force",
+      "type": "Regiment Ability",
+      "timing": "Start of First Battle Round",
+      "frequency": "Once Per Battle",
+      "description": "The Snarlboss has sent some of his warriors to sneakily outflank the enemy. Effect: Pick up to 2 friendly units. Remove them from the battlefield and set them up again anywhere on the battlefield more than 6\" from all enemy units.",
+      "usage": {
+        "max_uses": 1,
+        "reset_period": "per_battle"
+      }
+    },
+    {
+      "name": "Frazzleboom",
+      "type": "Regiment Ability",
+      "timing": "Passive",
+      "frequency": "N/A",
+      "description": "When a Sunsteala Wheela is destroyed, the metal shards hammered into it become unstable, burning nearby enemies as the Hyshian energies trapped within them are released. Effect: Each time a friendly War Machine is destroyed, before removing it from play, pick an enemy unit within 3\" of that War Machine and roll a D3. On a 2+, inflict an amount of mortal damage on that unit equal to the roll."
+    }
+  ],
+  "enhancements": [
+    {
+      "name": "Kunnin’ as a Snarlfang",
+      "type": "Artefact of Power",
+      "timing": "Any Combat Phase",
+      "frequency": "Once Per Battle",
+      "description": "This general knows the perfect time for the ladz to stab their enemies in the middle of a fight. Effect: For the rest of the turn, add 1 to the Rend characteristic of melee weapons used by friendly units while they are wholly within 12\" of the bearer.",
+      "usage": {
+        "max_uses": 1,
+        "reset_period": "per_battle"
+      },
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Snarlboss"
+          },
+          "ability": {
+            "name": "Kunnin’ as a Snarlfang",
+            "description": "This general knows the perfect time for the ladz to stab their enemies in the middle of a fight. Effect: For the rest of the turn, add 1 to the Rend characteristic of melee weapons used by friendly units while they are wholly within 12\" of the bearer.",
+            "timing": "Any Combat Phase",
+            "frequency": "Once Per Battle",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Glare of Frazzlegit",
+      "type": "Artefact of Power",
+      "timing": "Any Combat Phase",
+      "frequency": "Once Per Battle",
+      "description": "With a yell, the Snarlboss releases the Hyshian light captured within his jaggedy blade. Declare: Pick an enemy unit in combat with your general to be the target. Effect: Subtract 1 from hit rolls for attacks made by the target for the rest of the turn.",
+      "usage": {
+        "max_uses": 1,
+        "reset_period": "per_battle"
+      },
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Snarlboss"
+          },
+          "ability": {
+            "name": "Glare of Frazzlegit",
+            "description": "With a yell, the Snarlboss releases the Hyshian light captured within his jaggedy blade. Declare: Pick an enemy unit in combat with your general to be the target. Effect: Subtract 1 from hit rolls for attacks made by the target for the rest of the turn.",
+            "timing": "Any Combat Phase",
+            "frequency": "Once Per Battle",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sunsteala Shard",
+      "type": "Artefact of Power",
+      "timing": "Enemy Shooting Phase",
+      "frequency": "Once Per Battle",
+      "description": "This grot holds aloft a sliver of metal that absorbs ambient light, surrounding them in a patch of darkness that is perfect for the Gitmob to hide in. Effect: For the rest of the turn, friendly units cannot be targeted by shooting attacks while they are wholly within 6\" of this unit, unless the attacking unit is in combat with the target unit.",
+      "usage": {
+        "max_uses": 1,
+        "reset_period": "per_battle"
+      },
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Snarlboss"
+          },
+          "ability": {
+            "name": "Sunsteala Shard",
+            "description": "This grot holds aloft a sliver of metal that absorbs ambient light, surrounding them in a patch of darkness that is perfect for the Gitmob to hide in. Effect: For the rest of the turn, friendly units cannot be targeted by shooting attacks while they are wholly within 6\" of this unit, unless the attacking unit is in combat with the target unit.",
+            "timing": "Enemy Shooting Phase",
+            "frequency": "Once Per Battle",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Devious Backstabba",
+      "type": "Artefact of Power",
+      "timing": "End of Any Turn",
+      "frequency": "N/A",
+      "description": "This grot has a scary number of shivs secreted about their body, and they are always ready to stab anyone who they think is too bossy. Declare: Pick an enemy Hero in combat with this unit to be the target. Effect: Roll a D3. On a 2+, inflict an amount of mortal damage on the target equal to the roll.",
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Snarlboss"
+          },
+          "ability": {
+            "name": "Devious Backstabba",
+            "description": "This grot has a scary number of shivs secreted about their body, and they are always ready to stab anyone who they think is too bossy. Declare: Pick an enemy Hero in combat with this unit to be the target. Effect: Roll a D3. On a 2+, inflict an amount of mortal damage on the target equal to the roll.",
+            "timing": "End of Any Turn",
+            "frequency": "N/A",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    }
+  ],
+  "units": [
+    {
+      "name": "Snarlboss",
+      "backgroundPosition": 50,
+      "stats": { "move": "12\"", "health": 5, "control": 2, "save": "5+" },
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        { "name": "Boss Loppa", "attacks": 5, "hit": "4+", "wound": "4+", "rend": 1, "damage": 2 },
+        { "name": "Snarlfang’s Slavering Jaws", "attacks": 2, "hit": "4+", "wound": "3+", "rend": "-", "damage": 2, "abilities": [{ "name": "Companion", "description": "Unless otherwise specified, attacks made by this weapon cannot get an improvement to their hit, wound or weapon characteristics." }] }
+      ],
+      "abilities": [
+        {
+          "name": "Great Snarlin’ Howl",
+          "type": "Ability",
+          "timing": "Your Hero Phase",
+          "frequency": "Once Per Turn (Army)",
+          "description": "The howls of this boss’s Snarlfang Alpha drive its pack into a frenzy. Declare: Pick this unit and another friendly unit within this unit’s combat range to be the targets. Effect: Roll a dice. On a 3+, add 1 to the Rend characteristic and the Attacks characteristic of the targets’ Companion melee weapons for the rest of the turn.",
+          "usage": {
+            "max_uses": 1,
+            "reset_period": "per_turn"
+          }
+        }
+      ],
+      "keywords": ["HERO", "CAVALRY"]
+    },
+    {
+      "name": "Wolfgit Retinue",
+      "backgroundPosition": 50,
+      "stats": { "move": "12\"", "health": 2, "control": 1, "save": "5+" },
+      "rangedWeapons": [
+        { "name": "Grot Bow", "range": "15\"", "attacks": 2, "hit": "4+", "wound": "5+", "rend": "-", "damage": 1 }
+      ],
+      "meleeWeapons": [
+        { "name": "Stabbin’ Stikka", "attacks": 2, "hit": "4+", "wound": "5+", "rend": "-", "damage": 1 },
+        { "name": "Snarlfang’s Slavering Jaws", "attacks": 2, "hit": "4+", "wound": "3+", "rend": "-", "damage": 2, "abilities": [{ "name": "Companion", "description": "Unless otherwise specified, attacks made by this weapon cannot get an improvement to their hit, wound or weapon characteristics." }] }
+      ],
+      "abilities": [
+        {
+          "name": "1 Got Dis, Boss",
+          "type": "Ability",
+          "timing": "Passive",
+          "frequency": "N/A",
+          "description": "Wolfgitz look out for their Snarlboss in battle, if only because it makes knifin’ him later easier once he’s let his guard down. Effect: While a friendly Snarlboss is within this unit’s combat range, both this unit and that Snarlboss have Ward (5+)."
+        }
+      ],
+      "keywords": ["CAVALRY"]
+    },
+    {
+      "name": "Snarlpack Cavalry",
+      "backgroundPosition": 50,
+      "stats": { "move": "12\"", "health": 3, "control": 1, "save": "4+" },
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        { "name": "Pointy Skewas", "attacks": 4, "hit": "4+", "wound": "5+", "rend": "-", "damage": 1, "abilities": [{ "name": "Charge (+1 Damage)", "description": "Add 1 to the Damage characteristic of this weapon if this unit charged this turn." }] },
+        { "name": "Giant Snarlfang’s Jaws", "attacks": 3, "hit": "4+", "wound": "3+", "rend": "-", "damage": 2, "abilities": [{ "name": "Companion", "description": "Unless otherwise specified, attacks made by this weapon cannot get an improvement to their hit, wound or weapon characteristics." }] }
+      ],
+      "abilities": [
+        {
+          "name": "Frazzleburned Scrap",
+          "type": "Ability",
+          "timing": "Passive",
+          "frequency": "N/A",
+          "description": "After the boss, Snarlpack Cavalry often get first dibs on loot, and they have an eye for the scrap and wotsits with the best light-absorbing properties. In battle, they have learned how to unleash these energies from their weapons at just the right moment, dazzling the enemy as their charge hits home. Effect: This unit has Strike-first if it charged in the same turn."
+        }
+      ],
+      "keywords": ["CAVALRY"]
+    },
+    {
+      "name": "Sunsteala Wheelas",
+      "backgroundPosition": 50,
+      "stats": { "move": "12\"", "health": 6, "control": 2, "save": "4+" },
+      "rangedWeapons": [
+        { "name": "Grot Bow", "range": "15\"", "attacks": 2, "hit": "4+", "wound": "5+", "rend": "-", "damage": 1 }
+      ],
+      "meleeWeapons": [
+        { "name": "Wheela Slicers and Stabbin’ Stikka", "attacks": 4, "hit": "4+", "wound": "4+", "rend": "-", "damage": 1 },
+        { "name": "Snarlfangs’ Slavering Jaws", "attacks": 4, "hit": "4+", "wound": "3+", "rend": "-", "damage": 2, "abilities": [{ "name": "Companion", "description": "Unless otherwise specified, attacks made by this weapon cannot get an improvement to their hit, wound or weapon characteristics." }] }
+      ],
+      "abilities": [
+        {
+          "name": "Careening Destruction",
+          "type": "Ability",
+          "timing": "Your Movement Phase",
+          "frequency": "N/A",
+          "description": "Lurching uncontrollably across the battlefield at death-defying speed, Sunsteala Wheelas careen straight through their enemies leaving behind trails of devastation. Effect: This unit can move a distance up to its Move characteristic. It can pass through other models and the combat ranges of enemy units, but it cannot end that move in combat. Then, pick up to 1 enemy Infantry unit that this unit passed across during that move to be the target. Inflict D3 mortal damage on the target. Designer’s Note: This unit can use this ability even if it is in combat."
+        }
+      ],
+      "keywords": ["WAR MACHINE"]
+    }
+  ]
+}

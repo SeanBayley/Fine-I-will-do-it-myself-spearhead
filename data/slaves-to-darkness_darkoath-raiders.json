@@ -1,0 +1,220 @@
+{
+  "factionName": "Slaves to Darkness",
+  "factionId": "slaves-to-darkness",
+  "spearheadName": "Darkoath Raiders",
+  "spearheadId": "darkoath-raiders",
+  "lore": "<h2>Darkoath Raiders</h2><p>The title of Darkoath Warqueen is conferred only upon those women who unite and lead multiple tribes. Yet even rising to such dizzying heights is not enough, for such power is only the first step upon the Path to Glory in the eyes of the Ruinous Powers. Thus, these leaders must continually swear greater oaths and undertake increasingly dangerous acts of violence and conquest. Where discretion is required to gain advantageous territory, a Warqueen will set out with only her most elite and trusted fighters to bring her strategies to fruition. These raiding parties are large enough to take down rival detachments or monstrous fauna whilst remaining quick and agile.</p><p>Canny Warqueens will always include those ferocious fighters known as Savagers within their retinue. Whilst still mortal, these warriors are zealous in their violence and will continue to fight until their last breath. The Godspeakers accompanying them are vital for advising and directing their queen with cryptic prophecies and potent prayers. Accompanying these elites will come the Warqueen’s closest kin: Marauders bedecked in their oathstones and sworn to defend their leader to the last. Whilst most march with the Warqueen on foot, a small number will travel mounted to scout ahead. These Fellriders are crucial for providing ranged cover should foes set upon the raiding party from afar.</p>",
+  "spearheadComposition": [
+    "General: 1 Darkoath Warqueen",
+    "Units:",
+    "10 Darkoath Savagers",
+    "5 Darkoath Fellriders",
+    "10 Darkoath Marauders"
+  ],
+  "armyRules": [
+    {
+      "name": "Oaths of Darkness",
+      "type": "Battle Trait",
+      "timing": "Your Hero Phase",
+      "frequency": "Once Per Turn (Army)",
+      "description": "The Darkoath are roving barbarian raiders who seek to prove their might by swearing oaths of bloodshed and murder to the Dark Gods. Effect: You can reveal 1 battle tactic card in your hand to your opponent. If you do so, that battle tactic card becomes your oath for the rest of the turn. While this battle tactic card is your oath, you can still use the command on it, or attempt to score the battle tactic on it, as normal. If you score the battle tactic on your oath this turn, your oath is fulfilled. Instead of discarding the card, it is placed to one side but you can still use the command on it. Once you do so, the card is discarded as normal. Fulfilled oaths placed to one side in this way do not count towards the 3 battle tactic cards you can have in your hand. If you use the command on your oath before it is scored, it is discarded as normal. At the end of the turn, if the oath is still in your hand and that oath has not been fulfilled, it ceases to be your oath.",
+      "usage": {
+        "max_uses": 1,
+        "reset_period": "per_turn"
+      }
+    }
+  ],
+  "regimentAbilities": [
+    {
+      "name": "Rage of Arkhar",
+      "type": "Regiment Ability",
+      "timing": "Any Combat Phase",
+      "frequency": "Once Per Turn (Army)",
+      "description": "Unholy anger is stoked in the hearts of these warriors, filling them with hate-fuelled stamina. Declare: Pick a friendly unit in combat to be the target. Effect: For the rest of the turn, add 1 to the Attacks and Rend characteristics of the target’s melee weapons. Designer’s Note: This does not affect Companion weapons.",
+      "usage": {
+        "max_uses": 1,
+        "reset_period": "per_turn"
+      }
+    },
+    {
+      "name": "Fearless Invaders",
+      "type": "Regiment Ability",
+      "timing": "Your Movement Phase",
+      "frequency": "Once Per Turn (Army)",
+      "description": "These warriors are skilled raiders, riding into enemy settlements to plunder and pillage before retreating from more organised resistance. Declare: Pick a friendly unit in combat to be the target. Effect: If the target uses a Retreat ability this turn, no mortal damage is inflicted on it and it can still use Charge abilities later in the turn.",
+      "usage": {
+        "max_uses": 1,
+        "reset_period": "per_turn"
+      }
+    }
+  ],
+  "enhancements": [
+    {
+      "name": "Bloodthirsty Blade",
+      "type": "Artefact of Power",
+      "timing": "Passive",
+      "frequency": "N/A",
+      "description": "The runes engraved upon this weapon hungrily absorb the lifeblood of those it bites into. Effect: The Rend characteristic of your general’s Rune-etched Axe is 2.",
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Darkoath Warqueen"
+          },
+          "ability": {
+            "name": "Bloodthirsty Blade",
+            "description": "The runes engraved upon this weapon hungrily absorb the lifeblood of those it bites into. Effect: The Rend characteristic of your general’s Rune-etched Axe is 2.",
+            "timing": "Passive",
+            "frequency": "N/A",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Godshadow Talisman",
+      "type": "Artefact of Power",
+      "timing": "Passive",
+      "frequency": "N/A",
+      "description": "This unassuming amulet subtly alters the bearer’s form so that even the most determined strikes have a chance to harmlessly pass through them. Effect: Your general has Ward (4+).",
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Darkoath Warqueen"
+          },
+          "ability": {
+            "name": "Godshadow Talisman",
+            "description": "This unassuming amulet subtly alters the bearer’s form so that even the most determined strikes have a chance to harmlessly pass through them. Effect: Your general has Ward (4+).",
+            "timing": "Passive",
+            "frequency": "N/A",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Champion of Raids",
+      "type": "Artefact of Power",
+      "timing": "Your Charge Phase",
+      "frequency": "N/A",
+      "description": "This Darkoath Warqueen is renowned for her lightning raids. With speed, momentum and swift violence, her forces surprise and overwhelm those who stand in her way. Declare: Pick another friendly unit wholly within 12\" of your general to be the target. Effect: The target can re-roll charge rolls for the rest of the turn.",
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Darkoath Warqueen"
+          },
+          "ability": {
+            "name": "Champion of Raids",
+            "description": "This Darkoath Warqueen is renowned for her lightning raids. With speed, momentum and swift violence, her forces surprise and overwhelm those who stand in her way. Declare: Pick another friendly unit wholly within 12\" of your general to be the target. Effect: The target can re-roll charge rolls for the rest of the turn.",
+            "timing": "Your Charge Phase",
+            "frequency": "N/A",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Fell Ritualist",
+      "type": "Artefact of Power",
+      "timing": "Passive",
+      "frequency": "N/A",
+      "description": "On the eve of battle, the tribe’s Godspeakers gather to enact a fell ritual to deliver prophecies of the battle to come. Effect: Each time you draw battle tactic cards, if your general is on the battlefield, you can choose to draw 1 additional battle tactic card, then put 1 of your battle tactic cards in your hand back at the bottom of your battle tactic deck.",
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Darkoath Warqueen"
+          },
+          "ability": {
+            "name": "Fell Ritualist",
+            "description": "On the eve of battle, the tribe’s Godspeakers gather to enact a fell ritual to deliver prophecies of the battle to come. Effect: Each time you draw battle tactic cards, if your general is on the battlefield, you can choose to draw 1 additional battle tactic card, then put 1 of your battle tactic cards in your hand back at the bottom of your battle tactic deck.",
+            "timing": "Passive",
+            "frequency": "N/A",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    }
+  ],
+  "units": [
+    {
+      "name": "Darkoath Warqueen",
+      "backgroundPosition": 50,
+      "stats": { "move": "5\"", "health": 5, "control": 2, "save": "5+" },
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        { "name": "Rune-etched Axe", "attacks": 5, "hit": "4+", "wound": "3+", "rend": 1, "damage": 2, "abilities": [{ "name": "Crit (Mortal)", "description": "If you roll a Critical Hit when attacking with this weapon, that attack inflicts mortal damage on the target equal to the weapon’s Damage characteristic, instead of the normal damage." }] }
+      ],
+      "abilities": [
+        {
+          "name": "Oath of Supremacy",
+          "type": "Ability",
+          "timing": "Your Hero Phase",
+          "frequency": "N/A",
+          "description": "By the will of the gods, this warrior leads her barbarous horde into the lands of the enemy, allowing none to oppose them. Declare: Pick a friendly unit wholly within 12\" of your general to be the target. Effect: Until the start of your next turn, add 1 to hit rolls for attacks made by the target."
+        }
+      ],
+      "keywords": ["HERO", "INFANTRY", "WARD (5+)"]
+    },
+    {
+      "name": "Darkoath Savagers",
+      "backgroundPosition": 50,
+      "stats": { "move": "5\"", "health": 1, "control": 1, "save": "5+" },
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        { "name": "Darkoath Weapons", "attacks": 2, "hit": "4+", "wound": "3+", "rend": "-", "damage": 1, "abilities": [{ "name": "Crit (Mortal)", "description": "If you roll a Critical Hit when attacking with this weapon, that attack inflicts mortal damage on the target equal to the weapon’s Damage characteristic, instead of the normal damage." }] }
+      ],
+      "abilities": [
+        {
+          "name": "Visions of Glory",
+          "type": "Ability",
+          "timing": "Your Hero Phase",
+          "frequency": "N/A",
+          "description": "Godspeakers use their powers of divination to scry the future and see what glory awaits their kin. Effect: If this unit includes a Godspeaker, roll 8 dice. For each 4+, until the start of your next turn, you can re-roll 1 hit roll, 1 wound roll, 1 run roll or 1 save roll for this unit."
+        }
+      ],
+      "keywords": ["INFANTRY"]
+    },
+    {
+      "name": "Darkoath Fellriders",
+      "backgroundPosition": 50,
+      "stats": { "move": "12\"", "health": 3, "control": 1, "save": "5+" },
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        { "name": "Fellrider Blades", "attacks": 2, "hit": "4+", "wound": "3+", "rend": "-", "damage": 1, "abilities": [{ "name": "Charge (+1 Damage)", "description": "Add 1 to the Damage characteristic of this weapon if this unit charged this turn." }] },
+        { "name": "Warsteed’s Hooves", "attacks": 2, "hit": "5+", "wound": "3+", "rend": "-", "damage": 1, "abilities": [{ "name": "Companion", "description": "Unless otherwise specified, attacks made by this weapon cannot get an improvement to their hit, wound or weapon characteristics." }] }
+      ],
+      "abilities": [
+        {
+          "name": "Swift Attackers",
+          "type": "Ability",
+          "timing": "Passive",
+          "frequency": "N/A",
+          "description": "As they close in on the enemy at frightening speed, these skilled horsemen are nigh impossible to hit with missile fire. Effect: Subtract 1 from hit rolls for shooting attacks that target this unit."
+        }
+      ],
+      "keywords": ["CAVALRY", "REINFORCEMENTS"]
+    },
+    {
+      "name": "Darkoath Marauders",
+      "backgroundPosition": 50,
+      "stats": { "move": "5\"", "health": 1, "control": 1, "save": "5+" },
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        { "name": "Raider Weapons", "attacks": 2, "hit": "4+", "wound": "3+", "rend": "-", "damage": 1 }
+      ],
+      "abilities": [
+        {
+          "name": "Glorious Death",
+          "type": "Ability",
+          "timing": "Passive",
+          "frequency": "N/A",
+          "description": "Ever keen to earn the favour of their tribe, when the eyes of the fiercest fighters are upon them, these warriors will not go down without a fight. Effect: Each time a model in this unit is slain by a combat attack and that model was in combat with the attacking unit, roll a dice. On a 5+, inflict 1 mortal damage on the attacking unit after the Fight ability has been resolved."
+        }
+      ],
+      "keywords": ["INFANTRY", "REINFORCEMENTS"]
+    }
+  ]
+}

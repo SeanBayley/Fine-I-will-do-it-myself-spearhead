@@ -1,0 +1,242 @@
+{
+  "factionName": "Blades of Khorne",
+  "factionId": "blades-of-khorne",
+  "spearheadName": "Gore Pilgrims",
+  "spearheadId": "gore-pilgrims",
+  "lore": "<h2>Gore Pilgrims</h2><p>The Bloodbound are Khorne’s sacred destroyers. These mortals have not only earned the War God’s mark but also his favour, and they channel it through acts of harrowing close-quarters brutality. Khorne’s warriors claim that his only true temple is the battlefield, his only prayers the screams of the dying, and his only libations the blood of the slain. Some, however, become especially ritualistic in their killing, believing that each life extinguished allows their god to project more of his essence into reality. These warbands are known as Gore Pilgrims and form honour guards for the raving warrior-priests of the Blood God.</p><p>Following the bellowed commands of their Slaughterpriest master, throngs of Bloodreavers charge forwards, heedless of their own lives – for Khorne demands only slaughter as a price for his boons. Blood Warriors drive the foe from their places of security, reconsecrating lands to their raging patron with each enemy they cut down. Amongst many Bloodbound hordes, packs of Mighty Skullcrushers are outsiders, realm-roaming warriors who join a tribe only for immediate carnage. Those who fight with the Gore Pilgrims, however, are the most rabid of true believers – a brass stampede that is first into the fray and the last ones standing when Khorne’s holy work is done.</p><p><em>‘Blood for the Blood God! Skulls for the Skull Throne!’</em> – Battle cry loosed from uncounted throats since time immemorial</p>",
+  "spearheadComposition": [
+    "General: 1 Slaughterpriest",
+    "Units:",
+    "5 Blood Warriors",
+    "5 Blood Warriors",
+    "10 Bloodreavers",
+    "3 Mighty Skullcrushers"
+  ],
+  "armyRules": [
+    {
+      "name": "The Blood Tithe",
+      "type": "Battle Trait",
+      "timing": "Passive",
+      "frequency": "N/A",
+      "description": "Khorne’s warriors receive divine rewards when blood is shed; whether the sacrifice is theirs or that of their foes matters not. Effect: Each time a unit is destroyed during the battle, you receive 1 blood tithe point."
+    },
+    {
+      "name": "Heads Must Roll",
+      "type": "Battle Trait",
+      "timing": "Any Hero Phase",
+      "frequency": "Once Per Turn",
+      "description": "A terrible hunger is awoken in the gore-slick weapons of the Bloodbound. Declare: Spend 3 blood tithe points and pick up to 3 friendly units. Effect: Add 1 to the Rend characteristic of those units’ melee weapons until the start of your next turn.",
+      "usage": {
+        "max_uses": 1,
+        "reset_period": "per_turn"
+      }
+    },
+    {
+      "name": "Murderlust",
+      "type": "Battle Trait",
+      "timing": "Any Hero Phase",
+      "frequency": "Once Per Turn",
+      "description": "All servants of Khorne feel the urge to kill, but when prey is near, the impulse becomes all-consuming. Declare: Spend 1 blood tithe point and pick up to D3 friendly units. Effect: Each of those units can move D6\" (roll for each).",
+      "usage": {
+        "max_uses": 1,
+        "reset_period": "per_turn"
+      }
+    }
+  ],
+  "regimentAbilities": [
+    {
+      "name": "Favoured of Khorne",
+      "type": "Regiment Ability",
+      "timing": "Start of Your Turn",
+      "frequency": "Once Per Turn",
+      "description": "These blood-marked warriors are the victors of many battles and court the favour of their patron. Effect: Roll a dice. On a 2+, you receive 1 blood tithe point.",
+      "usage": {
+        "max_uses": 1,
+        "reset_period": "per_turn"
+      }
+    },
+    {
+      "name": "Blood-woken Runes",
+      "type": "Regiment Ability",
+      "timing": "Passive",
+      "frequency": "N/A",
+      "description": "Fell runes of resilience are carved into the armour of these warriors, needing only the touch of a foe’s blood to be empowered. Effect: Friendly units have Ward (5+) if they have used a Fight ability in the same phase."
+    }
+  ],
+  "enhancements": [
+    {
+      "name": "Resanguination",
+      "type": "Artefact of Power",
+      "timing": "Your Hero Phase",
+      "frequency": "N/A",
+      "description": "The Slaughterpriest calls upon Khorne’s favour to sear the wounds of an ally so that they can continue to shed the blood of the enemy. Declare: Pick a visible friendly unit wholly within 16\" of your general, then make a chanting roll of D6. Effect: On a 3+, Heal (D3) that unit.",
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Slaughterpriest"
+          },
+          "ability": {
+            "name": "Resanguination",
+            "description": "The Slaughterpriest calls upon Khorne’s favour to sear the wounds of an ally so that they can continue to shed the blood of the enemy. Declare: Pick a visible friendly unit wholly within 16\" of your general, then make a chanting roll of D6. Effect: On a 3+, Heal (D3) that unit.",
+            "timing": "Your Hero Phase",
+            "frequency": "N/A",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    },
+    {
+      "name": "The Crimson Plate",
+      "type": "Artefact of Power",
+      "timing": "Passive",
+      "frequency": "N/A",
+      "description": "This ancient armour bestows Khorne’s protection upon its wearer, provided it is burnished daily with the blood of champions. Effect: Your general has Ward (5+).",
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Slaughterpriest"
+          },
+          "ability": {
+            "name": "The Crimson Plate",
+            "description": "This ancient armour bestows Khorne’s protection upon its wearer, provided it is burnished daily with the blood of champions. Effect: Your general has Ward (5+).",
+            "timing": "Passive",
+            "frequency": "N/A",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Headhunter",
+      "type": "Artefact of Power",
+      "timing": "Any Combat Phase",
+      "frequency": "N/A",
+      "description": "Even Khorne’s priests will seek out the worthiest of foes against which to test their martial prowess. Declare: Pick an enemy Hero in combat with your general. Effect: Your general has Strike-first this phase, but all attacks made by them this phase must target that enemy Hero.",
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Slaughterpriest"
+          },
+          "ability": {
+            "name": "Headhunter",
+            "description": "Even Khorne’s priests will seek out the worthiest of foes against which to test their martial prowess. Declare: Pick an enemy Hero in combat with your general. Effect: Your general has Strike-first this phase, but all attacks made by them this phase must target that enemy Hero.",
+            "timing": "Any Combat Phase",
+            "frequency": "N/A",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Unholy Flames",
+      "type": "Artefact of Power",
+      "timing": "Your Hero Phase",
+      "frequency": "N/A",
+      "description": "The priest imbues the blades of their allies with daemonic fire, so that they may claim skulls with horrific ease. Declare: Pick a visible friendly unit wholly within 16\" of your general, then make a chanting roll of D6. Effect: On a 4+, add 1 to the Rend characteristic of that unit’s melee weapons until the start of your next turn.",
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Slaughterpriest"
+          },
+          "ability": {
+            "name": "Unholy Flames",
+            "description": "The priest imbues the blades of their allies with daemonic fire, so that they may claim skulls with horrific ease. Declare: Pick a visible friendly unit wholly within 16\" of your general, then make a chanting roll of D6. Effect: On a 4+, add 1 to the Rend characteristic of that unit’s melee weapons until the start of your next turn.",
+            "timing": "Your Hero Phase",
+            "frequency": "N/A",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    }
+  ],
+  "units": [
+    {
+      "name": "Slaughterpriest",
+      "backgroundPosition": 50,
+      "stats": { "move": "5\"", "health": 6, "control": 2, "save": "5+" },
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        { "name": "Hackblade and Wrath-hammer", "attacks": 4, "hit": "3+", "wound": "3+", "rend": 1, "damage": 2, "abilities": [] }
+      ],
+      "abilities": [
+        {
+          "name": "Blood Boil",
+          "type": "Ability",
+          "timing": "Your Hero Phase",
+          "frequency": "N/A",
+          "description": "Spitting ritualistic words of wrath into the air, the Slaughterpriest turns the blood coursing through the veins of the enemy red-hot, burning them from the inside out. Declare: Pick a visible enemy unit within 16\" of this unit to be the target, then make a chanting roll of D6. Effect: On a 4+, inflict D3 mortal damage on the target."
+        },
+        {
+          "name": "Blood Sacrifice",
+          "type": "Ability",
+          "timing": "Your Hero Phase",
+          "frequency": "N/A",
+          "description": "The Slaughterpriest answers their god’s call for blood by sacrificing one of their own. Declare: Pick a friendly unit within this unit’s combat range to be the target. Effect: Roll a dice. On a 2+, inflict D3 mortal damage on the target and you gain 1 blood tithe point."
+        }
+      ],
+      "keywords": ["HERO", "PRIEST", "INFANTRY"]
+    },
+    {
+      "name": "Mighty Skullcrushers",
+      "backgroundPosition": 50,
+      "stats": { "move": "8\"", "health": 5, "control": 2, "save": "2+" },
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        { "name": "Bloodglaive", "attacks": 3, "hit": "3+", "wound": "3+", "rend": 1, "damage": 1, "abilities": [{ "name": "Charge (+1 Damage)", "description": "Add 1 to the Damage characteristic of this weapon if this unit charged this turn." }] },
+        { "name": "Juggernaut’s Brazen Hooves", "attacks": 2, "hit": "4+", "wound": "3+", "rend": 1, "damage": "D3", "abilities": [{ "name": "Companion", "description": "Unless otherwise specified, attacks made by this weapon cannot get an improvement to their hit, wound or weapon characteristics." }] }
+      ],
+      "abilities": [
+        {
+          "name": "Brass Stampede",
+          "type": "Ability",
+          "timing": "Your Charge Phase",
+          "frequency": "N/A",
+          "description": "Nothing can stop the thunderous onset of Khorne’s juggernauts once they have scented the blood of the foe. Declare: If this unit charged this phase, pick an enemy unit within 1\" of it to be the target, then roll a dice. Effect: On a 2+, inflict 1 mortal damage on the target."
+        }
+      ],
+      "keywords": ["CAVALRY"]
+    },
+    {
+      "name": "Blood Warriors",
+      "backgroundPosition": 50,
+      "stats": { "move": "5\"", "health": 2, "control": 1, "save": "3+" },
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        { "name": "Goreaxe and Gorefist", "attacks": 3, "hit": "4+", "wound": "3+", "rend": 1, "damage": 1, "abilities": [] }
+      ],
+      "abilities": [
+        {
+          "name": "No Respite",
+          "type": "Ability",
+          "timing": "Passive",
+          "frequency": "N/A",
+          "description": "Dying as they lived, Blood Warriors devote even their final moments to killing. Effect: Each time a model in this unit is slain, you can pick an enemy unit in combat with this unit and roll a dice. On a 4+, inflict 1 mortal damage on that enemy unit."
+        }
+      ],
+      "keywords": ["INFANTRY"]
+    },
+    {
+      "name": "Bloodreavers",
+      "backgroundPosition": 50,
+      "stats": { "move": "5\"", "health": 1, "control": 1, "save": "6+" },
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        { "name": "Reaver Blades", "attacks": 2, "hit": "4+", "wound": "3+", "rend": "-", "damage": 1, "abilities": [] }
+      ],
+      "abilities": [
+        {
+          "name": "Frenzied Devotion",
+          "type": "Ability",
+          "timing": "End of Any Turn",
+          "frequency": "N/A",
+          "description": "When fighting in the presence of their leaders, these warriors fight until the bitter end. Effect: If this unit is within 8\" of your general, you can return D3 slain models to this unit."
+        }
+      ],
+      "keywords": ["INFANTRY"]
+    }
+  ]
+}

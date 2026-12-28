@@ -1,0 +1,205 @@
+{
+  "factionName": "Fyreslayers",
+  "factionId": "fyreslayers",
+  "spearheadName": "Saga Axeband",
+  "spearheadId": "saga-axeband",
+  "lore": "<h2>Saga Axeband</h2><p>All Fyreslayers long for their name to echo forever in the heroic legends of their lodge, remembered as a byword for martial skill and boldness. Saga Axebands are wandering groups of Berzerkers in search of such glory. They are guided on their journey by a Battlesmith who bears witness to their deeds and who will one day honour the worthiest in the Hall of Fyre, thus preserving their tale for all time.</p><p>There is little subtlety to an Axeband’s war-making. These doughty duardin scorn danger and lack the patience to let battle come to them. Vulkite Berzerkers have a tendency to charge head-first at whatever threat presents itself, relying upon their natural hardiness and the god-given power stamped into their flesh to keep them alive while they carve their foes into smoking chunks of meat. As the fighting rages, the Axeband’s Battlesmith bellows tales of long-dead heroes that died in a manner befitting true offspring of Grimnir. In so doing, they incite their companions to ever more magnificent deeds, setting their runes ablaze with fervour. A band of Hearthguard Berzerkers forms an honour guard around the Battlesmith, their two-handed weapons lopping off the heads of any foe not cut down by their ward.</p>",
+  "spearheadComposition": [
+    "General: 1 Battlesmith",
+    "Units:",
+    "5 Hearthguard Berzerkers",
+    "5 Vulkite Berzerkers",
+    "5 Vulkite Berzerkers",
+    "5 Vulkite Berzerkers",
+    "5 Vulkite Berzerkers"
+  ],
+  "armyRules": [
+    {
+      "name": "Awaken the Runes",
+      "type": "Battle Trait",
+      "timing": "Start of Your Turn",
+      "frequency": "Once Per Battle Round",
+      "description": "In battle, a Fyreslayer’s ur-gold runes are awakened, filling them with the blazing power of Grimnir. Declare: Pick 1 of the ur-gold runes on the right, then make an activation roll of D6. Each ur-gold rune can only be activated once per battle. Effect: On a 1-5, the rune’s standard effect applies. On a 6, the rune’s enhanced effect applies as well. The effects last until the start of your next turn. Rune of Fury – Standard: Add 1 to hit rolls for combat attacks made by friendly units. Enhanced: In addition, add 1 to the Attacks characteristic of your units’ melee weapons. Rune of Searing Heat – Standard: Add 1 to the Rend characteristic of your units’ melee weapons. Enhanced: In addition, add 1 to the Damage characteristic of your units’ melee weapons. Rune of Fiery Determination – Standard: Your units have Ward (5+). Enhanced: In addition, add 1 to save rolls for friendly units. Rune of Relentless Zeal – Standard: Add 2\" to the Move characteristic of your units. Enhanced: In addition, add 2 to charge rolls for your units."
+    }
+  ],
+  "regimentAbilities": [
+    {
+      "name": "Magmic Tunnels",
+      "type": "Regiment Ability",
+      "timing": "Start of the First Battle Round",
+      "frequency": "Once Per Battle Round",
+      "description": "Tunnels carved by runic magic enable a band of Fyreslayers to attack from an unseen quarter. Effect: Pick up to 2 friendly units. Remove them from the battlefield and set them up again anywhere on the battlefield more than 6\" from all enemy units."
+    },
+    {
+      "name": "Fyresteel Throwing Axes",
+      "type": "Regiment Ability",
+      "timing": "Your Shooting Phase",
+      "frequency": "Once Per Turn (Army)",
+      "description": "These sidearms are deadly when hurled at close range. Declare: Pick any number of friendly units that are not in combat and are within 10\" of any enemy units. Effect: For each of those units, pick a visible enemy unit within 10\" of it and roll a dice. On a 4+, inflict D3 mortal damage on that enemy unit.",
+      "usage": {
+        "max_uses": 1,
+        "reset_period": "per_turn"
+      }
+    }
+  ],
+  "enhancements": [
+    {
+      "name": "Too Stubborn to Die",
+      "type": "Artefact of Power",
+      "timing": "Start of Any Turn",
+      "frequency": "N/A",
+      "description": "Long in the beard, your general shrugs off wounds that would fell a lesser duardin. Effect: Heal (D3) your general.",
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Battlesmith"
+          },
+          "ability": {
+            "name": "Too Stubborn to Die",
+            "description": "Long in the beard, your general shrugs off wounds that would fell a lesser duardin. Effect: Heal (D3) your general.",
+            "timing": "Start of Any Turn",
+            "frequency": "N/A",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Spirit of Grimnir",
+      "type": "Artefact of Power",
+      "timing": "Passive",
+      "frequency": "N/A",
+      "description": "The very presence of your general sets ur-gold ablaze. Effect: You can re-roll activation rolls you make for the 'Ur-gold Runes' ability (see Battle Traits).",
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Battlesmith"
+          },
+          "ability": {
+            "name": "Spirit of Grimnir",
+            "description": "The very presence of your general sets ur-gold ablaze. Effect: You can re-roll activation rolls you make for the 'Ur-gold Runes' ability (see Battle Traits).",
+            "timing": "Passive",
+            "frequency": "N/A",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Horn of Grimnir",
+      "type": "Artefact of Power",
+      "timing": "Your Hero Phase",
+      "frequency": "N/A",
+      "description": "Inlaid with powerful runes of ur-gold, a blast from this horn inspires those bloody and bruised to continue the fight. Declare: Pick your general to use this ability if they are not in combat. Effect: Roll a dice for each friendly unit on the battlefield that has any slain models. On a 3+, you can return 1 slain model to that unit.",
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Battlesmith"
+          },
+          "ability": {
+            "name": "Horn of Grimnir",
+            "description": "Inlaid with powerful runes of ur-gold, a blast from this horn inspires those bloody and bruised to continue the fight. Declare: Pick your general to use this ability if they are not in combat. Effect: Roll a dice for each friendly unit on the battlefield that has any slain models. On a 3+, you can return 1 slain model to that unit.",
+            "timing": "Your Hero Phase",
+            "frequency": "N/A",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Powerful Presence",
+      "type": "Artefact of Power",
+      "timing": "Passive",
+      "frequency": "N/A",
+      "description": "With a roaring voice and mighty displays of strength, your general is an imposing figure upon the battlefield. Effect: Add 3 to your general’s control score.",
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Battlesmith"
+          },
+          "ability": {
+            "name": "Powerful Presence",
+            "description": "With a roaring voice and mighty displays of strength, your general is an imposing figure upon the battlefield. Effect: Add 3 to your general’s control score.",
+            "timing": "Passive",
+            "frequency": "N/A",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    }
+  ],
+  "units": [
+    {
+      "name": "Battlesmith",
+      "backgroundPosition": 50,
+      "stats": { "move": "4\"", "health": 5, "control": 5, "save": "5+" },
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        { "name": "Ancestral Battle-axe", "attacks": 5, "hit": "3+", "wound": "3+", "rend": 1, "damage": 2 }
+      ],
+      "abilities": [
+        {
+          "name": "Icon of Grimnir",
+          "type": "Ability",
+          "timing": "Passive",
+          "frequency": "N/A",
+          "description": "The Battlesmith raises his icon of Grimnir, inspiring his allies so that they fight until the bitter end. Effect: Add 1 to save rolls for friendly units while they are wholly within 12\" of this unit."
+        },
+        {
+          "name": "Plant the Icon",
+          "type": "Ability",
+          "timing": "Any Hero Phase",
+          "frequency": "Once Per Battle",
+          "description": "The Battlesmith slams the pommel of his icon into the earth, setting the ur-gold runes of nearby allies ablaze. Effect: For the rest of the turn, friendly units have Ward (5+) while they are wholly within 12\" of this unit.",
+          "usage": {
+            "max_uses": 1,
+            "reset_period": "per_battle"
+          }
+        }
+      ],
+      "keywords": ["HERO", "INFANTRY", "WARD (6+)"]
+    },
+    {
+      "name": "Hearthguard Berzerkers",
+      "backgroundPosition": 50,
+      "stats": { "move": "4\"", "health": 2, "control": 1, "save": "6+" },
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        { "name": "Flamestrike Poleaxe", "attacks": 2, "hit": "3+", "wound": "3+", "rend": 1, "damage": 2, "abilities": [{ "name": "Crit (Mortal)", "description": "If you roll a Critical Hit when attacking with this weapon, that attack inflicts mortal damage on the target equal to the weapon's Damage characteristic, instead of the normal damage." }] }
+      ],
+      "abilities": [
+        {
+          "name": "Duty Unto Death",
+          "type": "Ability",
+          "timing": "Passive",
+          "frequency": "N/A",
+          "description": "Hearthguard Berzerkers are sworn to protect their lodge and its masters until their dying breath. Effect: While your general is wholly within this unit’s combat range, both this unit and your general have Ward (5+)."
+        }
+      ],
+      "keywords": ["INFANTRY", "WARD (6+)"]
+    },
+    {
+      "name": "Vulkite Berzerkers",
+      "backgroundPosition": 50,
+      "stats": { "move": "4\"", "health": 2, "control": 1, "save": "6+" },
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        { "name": "Fyresteel Handaxes", "attacks": 2, "hit": "4+", "wound": "3+", "rend": 1, "damage": 1, "abilities": [{ "name": "Anti-charge (+1 Rend)", "description": "Add 1 to the Rend characteristic of this weapon for attacks that target a unit that charged this turn." }] }
+      ],
+      "abilities": [
+        {
+          "name": "Whirlwind of Destruction",
+          "type": "Ability",
+          "timing": "Passive",
+          "frequency": "N/A",
+          "description": "With the light of Grimnir burning in their eyes, these impetuous warriors hurl themselves into the fray. Effect: Add 1 to the Attacks characteristic of this unit’s melee weapons if it charged in the same turn."
+        }
+      ],
+      "keywords": ["INFANTRY", "WARD (6+)"]
+    }
+  ]
+}

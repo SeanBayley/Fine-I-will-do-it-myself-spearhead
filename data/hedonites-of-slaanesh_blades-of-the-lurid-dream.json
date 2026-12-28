@@ -1,0 +1,220 @@
+{
+  "factionName": "Hedonites of Slaanesh",
+  "factionId": "hedonites-of-slaanesh",
+  "spearheadName": "Blades of the Lurid Dream",
+  "spearheadId": "blades-of-the-lurid-dream",
+  "lore": "<h2>Blades of the Lurid Dream</h2><p>Slaanesh, the loathsome yet beguiling Dark Prince of the Ruinous Powers, excels in ensnaring mortals. He whispers that they might slake their most salacious desires, if only they should enter into his service. For many who endure existences of privation and drudgery, it is an offer too tempting to resist. Reality becomes a phantasmagoric paradise of revelry to these Sybarites, every torment theirs to inflict and have inflicted upon them. Many form warbands who seek to inhabit this blissful dream-state for eternity – and drag more noble souls down into the depths of their depravity.</p><p>It is the Shardspeakers who direct these packs of murderous libertines and who channel the power of the Dark Prince like a powerful intoxicant. Through clouds of incense dart Blissbarb Archers, whose arrows are smeared with poisons that distort the senses. Only then do the elite of the Sybarites move in for the kill. Disdainful laughter echoes as Slickblade Seekers sprint forwards to slice off heads, herding surviving prey towards their doom. That doom is delivered by the Slaangor Fiendbloods. The arrival of these trilling beast-kin is the breaking point for the foe; some weep in terror, some cry out in joy and try desperately to embrace them. All are ripped asunder, their dream turning to a gruesome nightmare in their agonised final moments.</p>",
+  "spearheadComposition": [
+    "General: 1 Shardspeaker of Slaanesh",
+    "Units:",
+    "5 Blissbarb Archers with 1 Blissbrew Homonculus",
+    "5 Blissbarb Archers",
+    "5 Slickblade Seekers",
+    "3 Slaangor Fiendbloods"
+  ],
+  "armyRules": [
+    {
+      "name": "Temptations of Slaanesh",
+      "type": "Battle Trait",
+      "timing": "Passive",
+      "frequency": "N/A",
+      "description": "Wherever the Hedonites of Slaanesh roam, reality is unmade. Those who stand against them are assailed by titillating phantasms and mind-bending illusions until they become slaves to their own base urges. Effect: You receive 6 temptation dice at the start of the battle round. Each time your opponent makes a failed hit roll, a failed wound roll or a failed save roll, you can offer them a temptation dice. If they accept your offer, that roll is replaced with a 6. Rolls replaced in this way cannot be re-rolled or modified. Each time your opponent accepts your offer of a temptation dice, you gain D6 depravity points. Each time your opponent rejects your offer of a temptation dice, inflict D3 mortal damage on the unit for which the roll was made. You cannot offer your opponent a temptation dice for the same enemy unit more than once per phase. At the end of the battle round, all remaining temptation dice are lost. All friendly units gain passive abilities from the table below based on the number of depravity points you have. These abilities are cumulative. 12+ DP: Tantalising Torment: This unit can use a Run ability and still use Charge abilities later in the turn. 18+ DP: Sadistic Spite: This unit’s melee weapons have Crit (Mortal). 24+ DP: Oblivious Indulgence: This unit has Ward (5+)."
+    }
+  ],
+  "regimentAbilities": [
+    {
+      "name": "Unparalleled Speed",
+      "type": "Regiment Ability",
+      "timing": "Any Combat Phase",
+      "frequency": "Once Per Battle",
+      "description": "They say the first blow struck is the sweetest… Declare: Pick a friendly unit to use this ability. Effect: That unit has Strike-first this phase.",
+      "usage": {
+        "max_uses": 1,
+        "reset_period": "per_battle"
+      }
+    },
+    {
+      "name": "Locus of Diversion",
+      "type": "Regiment Ability",
+      "timing": "Your Movement Phase",
+      "frequency": "N/A",
+      "description": "These warriors release perfumed mists that fill the foes’ minds with everything but the matter at hand. Declare: Pick a friendly unit to use this ability. Effect: For the rest of the turn, that unit can use a Retreat ability and still use Shoot and/or Charge abilities later in the turn."
+    }
+  ],
+  "enhancements": [
+    {
+      "name": "Sceptre of Domination",
+      "type": "Artefact of Power",
+      "timing": "Any Combat Phase",
+      "frequency": "N/A",
+      "description": "The staff carried by this Shardspeaker contains magic that can seduce the minds of their foes. Declare: Roll a dice for each enemy unit in combat with your general. Effect: On a 5+, the unit being rolled for has Strike-last this phase.",
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Shardspeaker of Slaanesh"
+          },
+          "ability": {
+            "name": "Sceptre of Domination",
+            "description": "The staff carried by this Shardspeaker contains magic that can seduce the minds of their foes. Declare: Roll a dice for each enemy unit in combat with your general. Effect: On a 5+, the unit being rolled for has Strike-last this phase.",
+            "timing": "Any Combat Phase",
+            "frequency": "N/A",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Twisted Mirror",
+      "type": "Artefact of Power",
+      "timing": "Your Shooting Phase",
+      "frequency": "Once Per Turn",
+      "description": "A Twisted Mirror tests the spirit of any who gaze into it, immobilising those who fall victim to its illusions. Declare: Pick an enemy unit within 9\" of your general and roll a dice. Effect: On a 4+, subtract 1 from save rolls for that unit until the start of your next turn.",
+      "usage": {
+        "max_uses": 1,
+        "reset_period": "per_turn"
+      },
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Shardspeaker of Slaanesh"
+          },
+          "ability": {
+            "name": "Twisted Mirror",
+            "description": "A Twisted Mirror tests the spirit of any who gaze into it, immobilising those who fall victim to its illusions. Declare: Pick an enemy unit within 9\" of your general and roll a dice. Effect: On a 4+, subtract 1 from save rolls for that unit until the start of your next turn.",
+            "timing": "Your Shooting Phase",
+            "frequency": "Once Per Turn",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Cacophonic Choir",
+      "type": "Artefact of Power",
+      "timing": "Your Hero Phase",
+      "frequency": "N/A",
+      "description": "The Shardspeaker summons a sanity-shattering symphony of sound. Declare: Make a casting roll of 2D6. Effect: On a 6+, make a cacophony roll of D6. Inflict D3 mortal damage on each enemy unit (roll for each) within 6\" of your general that has a Control characteristic less than the cacophony roll.",
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Shardspeaker of Slaanesh"
+          },
+          "ability": {
+            "name": "Cacophonic Choir",
+            "description": "The Shardspeaker summons a sanity-shattering symphony of sound. Declare: Make a casting roll of 2D6. Effect: On a 6+, make a cacophony roll of D6. Inflict D3 mortal damage on each enemy unit (roll for each) within 6\" of your general that has a Control characteristic less than the cacophony roll.",
+            "timing": "Your Hero Phase",
+            "frequency": "N/A",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Pendant of Slaanesh",
+      "type": "Artefact of Power",
+      "timing": "Your Hero Phase",
+      "frequency": "N/A",
+      "description": "This pendant burrows through the Shardspeaker’s rich fabrics and scarred chest before nestling next to their heart, invigorating them with sublime energy whenever they feel pain. Effect: Heal (D3) your general.",
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Shardspeaker of Slaanesh"
+          },
+          "ability": {
+            "name": "Pendant of Slaanesh",
+            "description": "This pendant burrows through the Shardspeaker’s rich fabrics and scarred chest before nestling next to their heart, invigorating them with sublime energy whenever they feel pain. Effect: Heal (D3) your general.",
+            "timing": "Your Hero Phase",
+            "frequency": "N/A",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    }
+  ],
+  "units": [
+    {
+      "name": "Shardspeaker of Slaanesh",
+      "backgroundPosition": 50,
+      "stats": { "move": "6\"", "health": 5, "control": 2, "save": "5+" },
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        { "name": "Haze Staff", "attacks": 3, "hit": "3+", "wound": "4+", "rend": 1, "damage": "D3" }
+      ],
+      "abilities": [
+        {
+          "name": "Vision of Damnation",
+          "type": "Ability",
+          "timing": "Your Hero Phase",
+          "frequency": "N/A",
+          "description": "The sorcerer conjures a vision of excess so intense that reality itself shimmers and distorts. Declare: Make a casting roll of 2D6. Effect: On a 6+, roll 6 dice. For each 4+, you receive 1 depravity point."
+        }
+      ],
+      "keywords": ["HERO", "WIZARD", "INFANTRY"]
+    },
+    {
+      "name": "Slickblade Seekers",
+      "backgroundPosition": 50,
+      "stats": { "move": "12\"", "health": 4, "control": 1, "save": "5+" },
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        { "name": "Slickblade Glaive", "attacks": 3, "hit": "3+", "wound": "4+", "rend": 1, "damage": 1, "abilities": [{ "name": "Charge (+1 Damage)", "description": "Add 1 to the Damage characteristic of this weapon if this unit charged this turn." }] },
+        { "name": "Exalted Steed’s Poisoned Tongue", "attacks": 3, "hit": "3+", "wound": "4+", "rend": "-", "damage": 1, "abilities": [{ "name": "Companion", "description": "Unless otherwise specified, attacks made by this weapon cannot get an improvement to their hit, wound or weapon characteristics." }] }
+      ],
+      "abilities": [
+        {
+          "name": "Unrivalled Velocity",
+          "type": "Ability",
+          "timing": "Passive",
+          "frequency": "N/A",
+          "description": "Slickblade Seekers are obsessed with high-speed kills, tearing towards the foe with relentless haste. Effect: You can re-roll charge rolls for this unit."
+        }
+      ],
+      "keywords": ["CAVALRY", "REINFORCEMENTS"]
+    },
+    {
+      "name": "Slaangor Fiendbloods",
+      "backgroundPosition": 50,
+      "stats": { "move": "6\"", "health": 3, "control": 1, "save": "5+" },
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        { "name": "Razor-sharp Claws", "attacks": 4, "hit": "4+", "wound": "3+", "rend": 1, "damage": 2 },
+        { "name": "Razor-sharp Claw and Gilded Weapon", "attacks": 5, "hit": "4+", "wound": "3+", "rend": 1, "damage": 2 }
+      ],
+      "abilities": [
+        {
+          "name": "Slaughter at Any Cost",
+          "type": "Ability",
+          "timing": "Enemy Shooting Phase",
+          "frequency": "N/A",
+          "description": "When stirred by the excesses of battle, Fiendbloods waste no time in hunting down their victims. Declare: This unit can use this ability if any damage points were allocated to it this turn. Effect: This unit can use the 'Normal Move' ability as if it were your movement phase."
+        }
+      ],
+      "keywords": ["INFANTRY", "REINFORCEMENTS"]
+    },
+    {
+      "name": "Blissbarb Archers",
+      "backgroundPosition": 50,
+      "stats": { "move": "6\"", "health": 1, "control": 1, "save": "6+" },
+      "rangedWeapons": [
+        { "name": "Blissbarb Bow", "range": "18\"", "attacks": 2, "hit": "3+", "wound": "4+", "rend": 1, "damage": 1 }
+      ],
+      "meleeWeapons": [
+        { "name": "Sybarite Blade", "attacks": 1, "hit": "3+", "wound": "4+", "rend": "-", "damage": 1 }
+      ],
+      "abilities": [
+        {
+          "name": "Light-footed Killers",
+          "type": "Ability",
+          "timing": "Passive",
+          "frequency": "N/A",
+          "description": "Blissbarb Archers can deliver pinpoint shots even while cavorting wildly across the battlefield. Effect: This unit can use Shoot abilities even if it used a Run ability in the same turn."
+        }
+      ],
+      "keywords": ["INFANTRY", "REINFORCEMENTS"]
+    }
+  ]
+}

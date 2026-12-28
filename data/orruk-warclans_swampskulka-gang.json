@@ -1,0 +1,253 @@
+{
+  "factionName": "Orruk Warclans",
+  "factionId": "orruk-warclans",
+  "spearheadName": "Swampskulka Gang",
+  "spearheadId": "swampskulka-gang",
+  "lore": "<h2>Swampskulka Gang</h2><p>As far as Kruleboyz are concerned, fighting fair is an idiotic concept. Swampskulka Gangs exemplify the cruelly underhanded approach to warfare so beloved of these orruks, for their entire purpose is to leave the enemy agonised, hobbled and helpless. Under the wily guidance of a Killaboss, they stalk their victims through the wilds of the realms for days, waiting for the perfect moment to launch a murderous ambush.</p><p>The first the Kruleboyz’ chosen quarry knows of their fate is when dozens of barbed missiles come whistling out of the murk to sink into their flesh, as chortling Boltboyz relish their victims’ shocked horror. Anything that looks big enough to cause the orruks serious bother is dealt with by an oversized harpoon hurled by a Beast-skewer Killbow. As the enemy reels in the face of this deadly hail, the Killaboss charges into their midst atop his Great Gnashtoof mount, seeking gory trophies to prove his kunnin’. Following closely behind come lanky orruk warriors, led by a Murknob brandishing a foul-smelling and loudly bellowing Belcha-banna. These Gutrippaz stomp forwards to fall upon the stricken foe, spilling intestines and poking out eyes with their venom-dripping weapons – while keeping a few prisoners alive to torment at their leisure, of course.</p>",
+  "spearheadComposition": [
+    "General: 1 Killaboss on Great Gnashtoof",
+    "Units:",
+    "1 Murknob with Belcha-banna",
+    "3 Man-skewer Boltboyz",
+    "5 Gutrippaz",
+    "5 Gutrippaz",
+    "1 Beast-skewer Killbow"
+  ],
+  "armyRules": [
+    {
+      "name": "Kruleboyz Waaagh!",
+      "type": "Battle Trait",
+      "timing": "Any Combat Phase",
+      "frequency": "Once Per Battle",
+      "description": "In typically Morky fashion, Kruleboyz wait until they have the enemy surrounded before calling a Waaagh! – and when they do, the enemy’s fate is usually sealed. Declare: Pick your general to use this ability, then pick another friendly unit wholly within 12\" of them to be the target. Effect: Your general and the target have Strike-first this phase.",
+      "usage": {
+        "max_uses": 1,
+        "reset_period": "per_battle"
+      }
+    }
+  ],
+  "regimentAbilities": [
+    {
+      "name": "Noisy Racket",
+      "type": "Regiment Ability",
+      "timing": "Passive",
+      "frequency": "N/A",
+      "description": "On the eve of battle, the Kruleboyz make sure the enemy receives no respite as their war drums and rattle-skulls ring out into the night. Effect: Subtract 1 from wound rolls for attacks made by enemy units in the first battle round."
+    },
+    {
+      "name": "Covered in Mud",
+      "type": "Regiment Ability",
+      "timing": "Start of First Battle Round",
+      "frequency": "Once Per Turn (Army)",
+      "description": "After some ‘hard finkin’’, a group of orruks decides to slather themselves in muck so they can sneak up on the unwitting enemy. Declare: Pick a friendly unit to use this ability. Effect: In this battle, that unit is not visible to enemy models that are more than 12\" away from it.",
+      "usage": {
+        "max_uses": 1,
+        "reset_period": "per_turn"
+      }
+    }
+  ],
+  "enhancements": [
+    {
+      "name": "Egomaniak",
+      "type": "Artefact of Power",
+      "timing": "Passive",
+      "frequency": "N/A",
+      "description": "This self-important boss is willing to use anyone to protect his own hide. Effect: If any other friendly units are within your general’s combat range, before you allocate a damage point to your general, roll a dice. On a 4+, you must allocate that damage point to one of those units instead.",
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Killaboss on Great Gnashtoof"
+          },
+          "ability": {
+            "name": "Egomaniak",
+            "description": "This self-important boss is willing to use anyone to protect his own hide. Effect: If any other friendly units are within your general’s combat range, before you allocate a damage point to your general, roll a dice. On a 4+, you must allocate that damage point to one of those units instead.",
+            "timing": "Passive",
+            "frequency": "N/A",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Mork’s Eye Pebble",
+      "type": "Artefact of Power",
+      "timing": "Enemy Movement Phase",
+      "frequency": "Once Per Battle",
+      "description": "When rubbed, this dark-grey rock produces a swirling bank of thick fog that protects the bearer and their allies from harm. Effect: In the next shooting phase, friendly units have Ward (5+) while they are wholly within 12\" of your general.",
+      "usage": {
+        "max_uses": 1,
+        "reset_period": "per_battle"
+      },
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Killaboss on Great Gnashtoof"
+          },
+          "ability": {
+            "name": "Mork’s Eye Pebble",
+            "description": "When rubbed, this dark-grey rock produces a swirling bank of thick fog that protects the bearer and their allies from harm. Effect: In the next shooting phase, friendly units have Ward (5+) while they are wholly within 12\" of your general.",
+            "timing": "Enemy Movement Phase",
+            "frequency": "Once Per Battle",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Kunnin’ Plan",
+      "type": "Artefact of Power",
+      "timing": "Your Hero Phase",
+      "frequency": "Once Per Turn",
+      "description": "This devious Killaboss likes to feign retreat to draw their prey into a deadly trap. Declare: Pick a friendly unit wholly within 12\" of your general. Effect: If that unit uses a Retreat ability this turn, no mortal damage is inflicted on it and it can still use Shoot and/or Charge abilities later in the turn.",
+      "usage": {
+        "max_uses": 1,
+        "reset_period": "per_turn"
+      },
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Killaboss on Great Gnashtoof"
+          },
+          "ability": {
+            "name": "Kunnin’ Plan",
+            "description": "This devious Killaboss likes to feign retreat to draw their prey into a deadly trap. Declare: Pick a friendly unit wholly within 12\" of your general. Effect: If that unit uses a Retreat ability this turn, no mortal damage is inflicted on it and it can still use Shoot and/or Charge abilities later in the turn.",
+            "timing": "Your Hero Phase",
+            "frequency": "Once Per Turn",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Eye-Biter Ash",
+      "type": "Artefact of Power",
+      "timing": "Any Combat Phase",
+      "frequency": "Once Per Battle",
+      "description": "Stored in a heat-proof pouch, this strange ash never stops smouldering. The bearer can cast it at a foe, creating a cloud of blistering ash that blinds the targets and causes them terrible pain. Declare: Pick an enemy unit in combat with your general and roll a dice. Effect: On a 1-4, subtract 1 from hit rolls for attacks made by that unit for the rest of the phase. On a 5+, subtract 1 from hit rolls for attacks made by that unit for the rest of the battle.",
+      "usage": {
+        "max_uses": 1,
+        "reset_period": "per_battle"
+      },
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Killaboss on Great Gnashtoof"
+          },
+          "ability": {
+            "name": "Eye-Biter Ash",
+            "description": "Stored in a heat-proof pouch, this strange ash never stops smouldering. The bearer can cast it at a foe, creating a cloud of blistering ash that blinds the targets and causes them terrible pain. Declare: Pick an enemy unit in combat with your general and roll a dice. Effect: On a 1-4, subtract 1 from hit rolls for attacks made by that unit for the rest of the phase. On a 5+, subtract 1 from hit rolls for attacks made by that unit for the rest of the battle.",
+            "timing": "Any Combat Phase",
+            "frequency": "Once Per Battle",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    }
+  ],
+  "units": [
+    {
+      "name": "Killaboss on Great Gnashtoof",
+      "backgroundPosition": 50,
+      "stats": { "move": "10\"", "health": 10, "control": 2, "save": "3+" },
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        { "name": "Jagged Boss-stikka", "attacks": 4, "hit": "3+", "wound": "3+", "rend": 1, "damage": 2, "abilities": [{ "name": "Crit (Mortal)", "description": "If you roll a Critical Hit when attacking with this weapon, that attack inflicts mortal damage on the target equal to the weapon’s Damage characteristic, instead of the normal damage." }] },
+        { "name": "Gnashtoof’s Bone-crushing Fangs", "attacks": 5, "hit": "4+", "wound": "3+", "rend": 1, "damage": 2, "abilities": [{ "name": "Companion", "description": "Unless otherwise specified, attacks made by this weapon cannot get an improvement to their hit, wound or weapon characteristics." }] }
+      ],
+      "abilities": [
+        {
+          "name": "All Part of Da Plan",
+          "type": "Ability",
+          "timing": "Your Hero Phase",
+          "frequency": "N/A",
+          "description": "Kruleboyz tend to be very impressed by a Killaboss’s kunnin’ feats – so long as the boss has a plan, they are willing to face down even the most unlikely odds. Declare: Pick a friendly unit wholly within 9\" of this unit to be the target. You cannot pick this unit. Effect: Add 3 to the target’s control score until the start of your next turn."
+        }
+      ],
+      "keywords": ["HERO", "CAVALRY"]
+    },
+    {
+      "name": "Beast-skewer Killbow",
+      "backgroundPosition": 50,
+      "stats": { "move": "5\"", "health": 5, "control": 2, "save": "5+" },
+      "rangedWeapons": [
+        { "name": "Beast-skewer Bolts", "range": "24\"", "attacks": 2, "hit": "4+", "wound": "2+", "rend": 2, "damage": "D6", "abilities": [{ "name": "Crit (Auto-wound)", "description": "If the roll to hit is a critical hit, the target is automatically wounded." }] }
+      ],
+      "meleeWeapons": [
+        { "name": "Jaggedy Blades", "attacks": 2, "hit": "4+", "wound": "3+", "rend": "-", "damage": 1, "abilities": [{ "name": "Crit (Mortal)", "description": "If you roll a Critical Hit when attacking with this weapon, that attack inflicts mortal damage on the target equal to the weapon’s Damage characteristic, instead of the normal damage." }] }
+      ],
+      "abilities": [
+        {
+          "name": "Skewered",
+          "type": "Ability",
+          "timing": "Passive",
+          "frequency": "N/A",
+          "description": "Beast-skewer bolts are designed to inflict horrendous wounds on monstrous quarry. Effect: The Damage characteristic of this unit’s Beast-skewer Bolts is 6 instead of D6 if the target is a Monster."
+        }
+      ],
+      "keywords": ["WAR MACHINE"]
+    },
+    {
+      "name": "Murknob with Belcha-banna",
+      "backgroundPosition": 50,
+      "stats": { "move": "5\"", "health": 6, "control": 5, "save": "4+" },
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        { "name": "Murknob Cleaver", "attacks": 4, "hit": "4+", "wound": "3+", "rend": 1, "damage": 2, "abilities": [{ "name": "Crit (Mortal)", "description": "If you roll a Critical Hit when attacking with this weapon, that attack inflicts mortal damage on the target equal to the weapon’s Damage characteristic, instead of the normal damage." }] }
+      ],
+      "abilities": [
+        {
+          "name": "Breath of the Mire-drakes",
+          "type": "Ability",
+          "timing": "Any Combat Phase",
+          "frequency": "N/A",
+          "description": "Belcha-bannas are typically built around the severed tongue of a mire-drake, creatures so vile that even after death, their remains belch forth clouds of soul-shrivelling gas. Declare: Roll a dice for each enemy unit in combat with this unit. Effect: On a 1, nothing happens. On a 2-5, inflict 1 mortal damage on that enemy unit. On a 6, inflict D3 mortal damage on that unit."
+        }
+      ],
+      "keywords": ["HERO", "INFANTRY"]
+    },
+    {
+      "name": "Gutrippaz",
+      "backgroundPosition": 50,
+      "stats": { "move": "5\"", "health": 2, "control": 1, "save": "5+" },
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        { "name": "Wicked Hacka", "attacks": 2, "hit": "4+", "wound": "3+", "rend": "-", "damage": 1, "abilities": [{ "name": "Crit (Mortal)", "description": "If you roll a Critical Hit when attacking with this weapon, that attack inflicts mortal damage on the target equal to the weapon’s Damage characteristic, instead of the normal damage." }] }
+      ],
+      "abilities": [
+        {
+          "name": "Scare Taktikz",
+          "type": "Ability",
+          "timing": "Any Combat Phase",
+          "frequency": "N/A",
+          "description": "Gutrippaz use all manner of means to unnerve and intimidate their foes. Effect: Roll a dice. On a 3+, subtract 1 from hit rolls for attacks that target this unit this phase. This ability has no effect on attacks made by Heroes."
+        }
+      ],
+      "keywords": ["INFANTRY"]
+    },
+    {
+      "name": "Man-skewer Boltboyz",
+      "backgroundPosition": 50,
+      "stats": { "move": "5\"", "health": 2, "control": 1, "save": "5+" },
+      "rangedWeapons": [
+        { "name": "Man-skewer Crossbow", "range": "18\"", "attacks": 2, "hit": "4+", "wound": "3+", "rend": 1, "damage": 2, "abilities": [{ "name": "Crit (Auto-wound)", "description": "If the roll to hit is a critical hit, the target is automatically wounded." }] }
+      ],
+      "meleeWeapons": [
+        { "name": "Jaggedy Blade", "attacks": 1, "hit": "4+", "wound": "3+", "rend": "-", "damage": 1, "abilities": [{ "name": "Crit (Mortal)", "description": "If you roll a Critical Hit when attacking with this weapon, that attack inflicts mortal damage on the target equal to the weapon’s Damage characteristic, instead of the normal damage." }] }
+      ],
+      "abilities": [
+        {
+          "name": "Pick ’em Off",
+          "type": "Ability",
+          "timing": "Passive",
+          "frequency": "N/A",
+          "description": "Boltboyz prefer to remain stationary to fire carefully aimed shots. Effect: Add 1 to hit rolls for this unit’s shooting attacks if it has not used a Move ability this turn."
+        }
+      ],
+      "keywords": ["INFANTRY"]
+    }
+  ]
+}

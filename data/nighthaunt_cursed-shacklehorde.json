@@ -1,0 +1,412 @@
+{
+  "factionName": "Nighthaunt",
+  "factionId": "nighthaunt",
+  "spearheadName": "Cursed Shacklehorde",
+  "spearheadId": "cursed-shacklehorde",
+  "lore": "<h2>Cursed Shacklehorde</h2><p>When the Nighthaunt mass for war, they coalesce around places of death, preceded by the reek of the grave and the wailing of the condemned. Upon sensing the living, they descend in a frenzied and fast-moving horde. Blades pass through their incorporeal forms and arrows fail to find purchase. Horror swiftly follows as the gheists close in, eager to swell their spectral ranks. Cursed Shacklehordes are despatched specifically for this purpose, impelled to capture souls to drag to the lightless gaols of the underworlds.</p><p>Shacklehordes are summoned around their Spirit Torment, a baleful entity who is attended by a pair of Chainghasts. Lingering on the periphery of battle, this unholy triumvirate empowers the horde before drifting in with chains and ghastflails swinging. The brutal enforcers of the host are the Bladegheists, who slay their victims in frenzied gyres. Any who withstand their crazed rampages are dealt with by the shredding limbs of the Dreadscythe Harridans. The shrieking cries of these fell maidens shatter the resolve of any survivors, before the swift-moving Dreadblade Harrows sweep in on their ethereal steeds to seal the fate of those who would resist the dead.</p><p><em>‘Do you hear it? The call of the grave? Heed the rattle of chains, the scrape of cold iron, and know it presages your demise.’</em> – Rathek Lasp, the Grimshackle Ghast</p>",
+  "spearheadComposition": [
+    "General: 1 Spirit Torment",
+    "Units:",
+    "2 Chainghasts",
+    "5 Bladegheist Revenants",
+    "5 Bladegheist Revenants",
+    "5 Dreadscythe Harridans",
+    "5 Dreadscythe Harridans",
+    "2 Dreadblade Harrows"
+  ],
+  "armyRules": [
+    {
+      "name": "Spectral Procession",
+      "type": "Battle Trait",
+      "timing": "Passive",
+      "frequency": "N/A",
+      "description": "1 of your Bladegheist Revenants units and 1 of your Dreadscythe Harridans units start the battle in reserve. From the second battle round onwards, you can use the following ability."
+    },
+    {
+      "name": "Cackling Arrival",
+      "type": "Battle Trait",
+      "timing": "Your Movement Phase",
+      "frequency": "Once Per Turn (Army)",
+      "description": "Whether diving from the skies or rising suddenly from the very ground, a host of gheists catches the foe unaware. Declare: Pick 1 of your units in reserve. Effect: Set up that unit anywhere on the battlefield more than 6\" from all enemy units.",
+      "usage": {
+        "max_uses": 1,
+        "reset_period": "per_turn"
+      }
+    },
+    {
+      "name": "Ethereal",
+      "type": "Battle Trait",
+      "timing": "Passive",
+      "frequency": "N/A",
+      "description": "Nighthaunt spirits can rarely be harmed by blows delivered by those caught in the grip of a spiritual terror. Effect: Ignore negative modifiers to save rolls for friendly units."
+    }
+  ],
+  "regimentAbilities": [
+    {
+      "name": "Discorporate",
+      "type": "Regiment Ability",
+      "timing": "Any Hero Phase",
+      "frequency": "Once Per Turn (Army)",
+      "description": "If given the order, the Nighthaunt can flicker between the realms of the living and dead. Declare: Pick a friendly unit to be the target. Effect: Roll a dice. On a 3+, add 1 to save rolls for the target for the rest of the turn.",
+      "usage": {
+        "max_uses": 1,
+        "reset_period": "per_turn"
+      }
+    },
+    {
+      "name": "Mounting Dread",
+      "type": "Regiment Ability",
+      "timing": "End of Any Turn",
+      "frequency": "Once Per Turn (Army)",
+      "description": "The wails and shrieks of the Nighthaunt are a continuous assault on the courage of those who face them in battle. Declare: Pick a friendly unit to be the target. Effect: Roll a dice. On a 2+, subtract the current battle round number from the control scores of enemy units while they are in combat with the target.",
+      "usage": {
+        "max_uses": 1,
+        "reset_period": "per_turn"
+      }
+    }
+  ],
+  "enhancements": [
+    {
+      "name": "Unholy Visage",
+      "type": "Artefact of Power",
+      "timing": "Your Hero Phase",
+      "frequency": "N/A",
+      "description": "Even the mightiest feel a glimmer of fear in the face of this creature’s unutterably foul appearance. Declare: Pick a visible enemy unit within 6\" of your general to be the target. Effect: Roll a dice. On a 3+, the target must immediately use a Retreat ability as if it were the enemy movement phase.",
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Spirit Torment"
+          },
+          "ability": {
+            "name": "Unholy Visage",
+            "description": "Even the mightiest feel a glimmer of fear in the face of this creature’s unutterably foul appearance. Declare: Pick a visible enemy unit within 6\" of your general to be the target. Effect: Roll a dice. On a 3+, the target must immediately use a Retreat ability as if it were the enemy movement phase.",
+            "timing": "Your Hero Phase",
+            "frequency": "N/A",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Tales of Horror",
+      "type": "Artefact of Power",
+      "timing": "Any Combat Phase",
+      "frequency": "Once Per Battle",
+      "description": "Desertions are all too common when battling this spectral terror. Declare: Pick an enemy Infantry or Cavalry unit within 6\" of your general to be the target. Effect: For the rest of the battle, if the target is replaced using the 'Call for Reinforcements' ability, halve the number of models in the replacement unit, rounding up.",
+      "usage": {
+        "max_uses": 1,
+        "reset_period": "per_battle"
+      },
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Spirit Torment"
+          },
+          "ability": {
+            "name": "Tales of Horror",
+            "description": "Desertions are all too common when battling this spectral terror. Declare: Pick an enemy Infantry or Cavalry unit within 6\" of your general to be the target. Effect: For the rest of the battle, if the target is replaced using the 'Call for Reinforcements' ability, halve the number of models in the replacement unit, rounding up.",
+            "timing": "Any Combat Phase",
+            "frequency": "Once Per Battle",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Deathly Possessor",
+      "type": "Artefact of Power",
+      "timing": "Any Combat Phase",
+      "frequency": "N/A",
+      "description": "In a flash of balefire, the Nighthaunt vanishes. An instant later, a nearby foe’s eyes glow with spectral power and they lash out at their allies, cackling in a voice not their own. Declare: Pick an enemy Hero within 12\" of your general to be the target, then pick another enemy unit within the target’s combat range to be the victim. Effect: Roll a D3. On a 2+, pick one: • Inflict mortal damage on the target equal to the roll. • Inflict mortal damage on the victim equal to the roll.",
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Spirit Torment"
+          },
+          "ability": {
+            "name": "Deathly Possessor",
+            "description": "In a flash of balefire, the Nighthaunt vanishes. An instant later, a nearby foe’s eyes glow with spectral power and they lash out at their allies, cackling in a voice not their own. Declare: Pick an enemy Hero within 12\" of your general to be the target, then pick another enemy unit within the target’s combat range to be the victim. Effect: Roll a D3. On a 2+, pick one: • Inflict mortal damage on the target equal to the roll. • Inflict mortal damage on the victim equal to the roll.",
+            "timing": "Any Combat Phase",
+            "frequency": "N/A",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Spectral Howl",
+      "type": "Artefact of Power",
+      "timing": "Any Hero Phase",
+      "frequency": "Once Per Battle",
+      "description": "A soul-shattering howl pierces the din of battle, rooting the enemy in place. Declare: Pick an enemy unit within 12\" of your general to be the target. Effect: For the rest of the turn, subtract 1 from the number of dice rolled when making charge rolls for the target, to a minimum of 1.",
+      "usage": {
+        "max_uses": 1,
+        "reset_period": "per_battle"
+      },
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Spirit Torment"
+          },
+          "ability": {
+            "name": "Spectral Howl",
+            "description": "A soul-shattering howl pierces the din of battle, rooting the enemy in place. Declare: Pick an enemy unit within 12\" of your general to be the target. Effect: For the rest of the turn, subtract 1 from the number of dice rolled when making charge rolls for the target, to a minimum of 1.",
+            "timing": "Any Hero Phase",
+            "frequency": "Once Per Battle",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    }
+  ],
+  "units": [
+    {
+      "name": "Spirit Torment",
+      "backgroundPosition": 50,
+      "stats": {
+        "move": "8\"",
+        "health": 5,
+        "control": 2,
+        "save": "5+"
+      },
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        {
+          "name": "Shacklegheist Chains",
+          "attacks": 5,
+          "hit": "4+",
+          "wound": "3+",
+          "rend": 1,
+          "damage": 2,
+          "abilities": [
+            {
+              "name": "Crit (Auto-wound)",
+              "description": "If the roll to hit is a critical hit, the target is automatically wounded."
+            }
+          ]
+        }
+      ],
+      "abilities": [
+        {
+          "name": "Captured Soul Energy",
+          "type": "Ability",
+          "timing": "Your Hero Phase",
+          "frequency": "N/A",
+          "description": "The Spirit Torment of a Cursed Shacklehorde uses the souls captured in their padlock to imbue their minions with deathly might. Declare: Pick a friendly unit wholly within 12\" of this unit to be the target. Effect: Roll a dice. On a 3+, add 1 to wound rolls for the target’s combat attacks for the rest of the turn."
+        }
+      ],
+      "keywords": [
+        "HERO",
+        "INFANTRY",
+        "FLY",
+        "WARD (5+)"
+      ]
+    },
+    {
+      "name": "Chainghasts",
+      "backgroundPosition": 50,
+      "stats": {
+        "move": "8\"",
+        "health": 3,
+        "control": 2,
+        "save": "6+"
+      },
+      "rangedWeapons": [
+        {
+          "name": "Ghastflails",
+          "range": "12\"",
+          "attacks": 2,
+          "hit": "4+",
+          "wound": "3+",
+          "rend": 2,
+          "damage": 1,
+          "abilities": [
+            {
+              "name": "Crit (Auto-wound)",
+              "description": "If the roll to hit is a critical hit, the target is automatically wounded."
+            }
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "name": "Ghastflails",
+          "attacks": 2,
+          "hit": "4+",
+          "wound": "3+",
+          "rend": 2,
+          "damage": 1,
+          "abilities": [
+            {
+              "name": "Crit (Auto-wound)",
+              "description": "If the roll to hit is a critical hit, the target is automatically wounded."
+            }
+          ]
+        }
+      ],
+      "abilities": [
+        {
+          "name": "Another Link in the Chain",
+          "type": "Ability",
+          "timing": "Your Combat Phase",
+          "frequency": "N/A",
+          "description": "Chainghasts act as conduits for Spirit Torments, ensuring all nearby Nighthaunt are invigorated by deathly energies. Effect: Roll a dice. Add 1 to the roll if this unit is wholly within 12\" of any friendly Spirit Torments. On a 3+, for the rest of the turn, add 1 to hit rolls for combat attacks made by friendly units while they are wholly within 12\" of this unit."
+        }
+      ],
+      "keywords": [
+        "INFANTRY",
+        "FLY",
+        "WARD (5+)"
+      ]
+    },
+    {
+      "name": "Bladegheist Revenants",
+      "backgroundPosition": 50,
+      "stats": {
+        "move": "8\"",
+        "health": 2,
+        "control": 1,
+        "save": "6+"
+      },
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        {
+          "name": "Tomb Greatblade",
+          "attacks": 2,
+          "hit": "3+",
+          "wound": "3+",
+          "rend": 1,
+          "damage": 1,
+          "abilities": [
+            {
+              "name": "Crit (Auto-wound)",
+              "description": "If the roll to hit is a critical hit, the target is automatically wounded."
+            }
+          ]
+        }
+      ],
+      "abilities": [
+        {
+          "name": "Thrashing Desperation",
+          "type": "Ability",
+          "timing": "Passive",
+          "frequency": "N/A",
+          "description": "Only the bravest and most determined of charges can get within striking range of the veritable wall of thrashing blades that are the Bladegheist Revenants. Effect: While this unit contests an objective you control, enemy units cannot end a charge move within ½\" of this unit unless the unmodified charge roll was 5 or more."
+        }
+      ],
+      "keywords": [
+        "INFANTRY",
+        "FLY",
+        "WARD (5+)"
+      ]
+    },
+    {
+      "name": "Dreadscythe Harridans",
+      "backgroundPosition": 50,
+      "stats": {
+        "move": "8\"",
+        "health": 2,
+        "control": 1,
+        "save": "6+"
+      },
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        {
+          "name": "Scythed Limbs",
+          "attacks": 3,
+          "hit": "4+",
+          "wound": "4+",
+          "rend": 1,
+          "damage": 1,
+          "abilities": [
+            {
+              "name": "Crit (Auto-wound)",
+              "description": "If the roll to hit is a critical hit, the target is automatically wounded."
+            }
+          ]
+        }
+      ],
+      "abilities": [
+        {
+          "name": "Harrowing Shrieks",
+          "type": "Ability",
+          "timing": "Passive",
+          "frequency": "N/A",
+          "description": "The chilling cries of the Dreadscythe Harridans drive all hope from the hearts of their foes. Effect: Enemy units cannot be healed or have slain models returned to them while they are in combat with this unit."
+        }
+      ],
+      "keywords": [
+        "INFANTRY",
+        "FLY",
+        "WARD (5+)"
+      ]
+    },
+    {
+      "name": "Dreadblade Harrows",
+      "backgroundPosition": 50,
+      "stats": {
+        "move": "12\"",
+        "health": 3,
+        "control": 1,
+        "save": "6+"
+      },
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        {
+          "name": "Dreadblade",
+          "attacks": 4,
+          "hit": "4+",
+          "wound": "3+",
+          "rend": 1,
+          "damage": 2,
+          "abilities": [
+            {
+              "name": "Crit (Auto-wound)",
+              "description": "If the roll to hit is a critical hit, the target is automatically wounded."
+            }
+          ]
+        },
+        {
+          "name": "Ethereal Steed’s Ghostly Hooves and Teeth",
+          "attacks": 3,
+          "hit": "5+",
+          "wound": "3+",
+          "rend": "-",
+          "damage": 1,
+          "abilities": [
+            {
+              "name": "Crit (Auto-wound)",
+              "description": "If the roll to hit is a critical hit, the target is automatically wounded."
+            },
+            {
+              "name": "Companion",
+              "description": "Unless otherwise specified, attacks made by this weapon cannot get an improvement to their hit, wound or weapon characteristics."
+            }
+          ]
+        }
+      ],
+      "abilities": [
+        {
+          "name": "Phantasmal Discorporation",
+          "type": "Ability",
+          "timing": "Your Movement Phase",
+          "frequency": "Once Per Battle",
+          "description": "Dreadblade Harrows are able to disappear in a spectral mist. Effect: Remove this unit from the battlefield and set it up again on the battlefield more than 6\" from all enemy units.",
+          "usage": {
+            "max_uses": 1,
+            "reset_period": "per_battle"
+          }
+        }
+      ],
+      "keywords": [
+        "CAVALRY",
+        "FLY",
+        "WARD (5+)"
+      ]
+    }
+  ]
+}
