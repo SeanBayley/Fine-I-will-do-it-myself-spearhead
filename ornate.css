@@ -1,0 +1,329 @@
+/* Ornate fantasy artwork (images/ui/*.svg).
+   Every piece is a CSS mask painted with the current faction colour, so it
+   follows the theme automatically. Load this file after the other stylesheets. */
+
+/* --- Icons --- */
+.ui-icon {
+    display: inline-block;
+    flex: none;
+    width: 2rem;
+    height: 2rem;
+    background-color: var(--primary-color);
+    -webkit-mask: var(--ui-icon) center / contain no-repeat;
+    mask: var(--ui-icon) center / contain no-repeat;
+}
+
+.ui-icon-helm { --ui-icon: url('images/ui/icon-helm.svg'); }
+.ui-icon-trophy { --ui-icon: url('images/ui/icon-trophy.svg'); }
+.ui-icon-crown { --ui-icon: url('images/ui/icon-crown.svg'); }
+
+.score-section h3 .ui-icon {
+    width: 1.35rem;
+    height: 1.35rem;
+    margin-right: 0.45rem;
+    vertical-align: -0.25rem;
+}
+
+#game-over-modal .ui-icon,
+#match-game-over-modal .ui-icon {
+    display: block;
+    width: 4rem;
+    height: 4rem;
+    margin: 0 auto 0.75rem;
+}
+
+/* --- Divider under page titles --- */
+.app-title::after {
+    content: '';
+    display: block;
+    width: min(22rem, 80%);
+    aspect-ratio: 683 / 73;
+    margin: 0.6rem auto 0;
+    background-color: var(--primary-color);
+    -webkit-mask: url('images/ui/divider.svg') center / contain no-repeat;
+    mask: url('images/ui/divider.svg') center / contain no-repeat;
+}
+
+/* --- Buttons and faction cards: fixed end caps, stretched middle --- */
+.faction-card,
+.start-game-btn,
+.next-phase-btn,
+.turn-order-btn,
+.view-all-cards-btn,
+.spearhead-option {
+    position: relative;
+    border-color: transparent;
+    border-radius: 0.9rem;
+}
+
+.faction-card:hover,
+.faction-card.selected,
+.start-game-btn:hover,
+.next-phase-btn:hover,
+.turn-order-btn:hover,
+.view-all-cards-btn:hover,
+.spearhead-option:hover {
+    border-color: transparent;
+}
+
+.faction-card::after,
+.continue-button::after,
+.start-game-btn::after,
+.next-phase-btn::after,
+.turn-order-btn::after,
+.view-all-cards-btn::after,
+.spearhead-option::after {
+    --cap: 2.4rem;
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-color: color-mix(in srgb, var(--primary-color) 80%, white);
+    -webkit-mask:
+        url('images/ui/button-left.svg') left / var(--cap) 100% no-repeat,
+        url('images/ui/button-right.svg') right / var(--cap) 100% no-repeat,
+        url('images/ui/button-mid.svg') center / calc(100% - 2 * var(--cap) + 3px) 100% no-repeat;
+    mask:
+        url('images/ui/button-left.svg') left / var(--cap) 100% no-repeat,
+        url('images/ui/button-right.svg') right / var(--cap) 100% no-repeat,
+        url('images/ui/button-mid.svg') center / calc(100% - 2 * var(--cap) + 3px) 100% no-repeat;
+}
+
+/* Solid fills hide the artwork, so these use a dark tint of the faction colour */
+.turn-order-btn,
+.turn-order-btn:hover,
+.view-all-cards-btn,
+.view-all-cards-btn:hover,
+.continue-button,
+.continue-button:not(:disabled):hover {
+    background: rgba(var(--primary-color-rgb), 0.14) linear-gradient(rgba(20, 20, 20, 0.75), rgba(20, 20, 20, 0.75));
+    color: var(--text-color);
+}
+
+.turn-order-btn:hover,
+.view-all-cards-btn:hover,
+.continue-button:not(:disabled):hover {
+    background: rgba(var(--primary-color-rgb), 0.35) linear-gradient(rgba(20, 20, 20, 0.55), rgba(20, 20, 20, 0.55));
+}
+
+.continue-button {
+    min-width: 14rem;
+    border-radius: 0.9rem;
+}
+
+/* This button floats over the page, so its fill has to be solid */
+.continue-button,
+.continue-button:not(:disabled):hover {
+    background: color-mix(in srgb, var(--primary-color) 10%, #161616);
+}
+
+.continue-button:not(:disabled):hover {
+    background: color-mix(in srgb, var(--primary-color) 24%, #161616);
+}
+
+.spearhead-option {
+    padding-left: 2.4rem;
+    padding-right: 2.4rem;
+}
+
+/* --- Panels: fixed corners, stretched edges --- */
+.unit-card,
+.turn-order-selection,
+#phase-rules-column,
+.spearhead-modal-content,
+.lore-modal-content {
+    position: relative;
+    border-color: transparent;
+    border-radius: 0.5rem;
+}
+
+.unit-card:hover {
+    border-color: transparent;
+}
+
+/* Keep the collapse arrow clear of the corner artwork */
+details.unit-card > summary.unit-summary::before {
+    top: 1.6rem;
+    left: 1.6rem;
+}
+
+/* The frame replaces the old accent bar */
+.turn-order-selection::before {
+    content: none;
+}
+
+.unit-card::after,
+.turn-order-selection::after,
+#phase-rules-column::after,
+.spearhead-modal-content::after,
+.lore-modal-content::after {
+    --corner: 4rem;
+    --edge: calc(100% - 2 * var(--corner) + 3px);
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    pointer-events: none;
+    background-color: color-mix(in srgb, var(--primary-color) 80%, white);
+    -webkit-mask:
+        url('images/ui/frame-tl.svg') left top / var(--corner) var(--corner) no-repeat,
+        url('images/ui/frame-tr.svg') right top / var(--corner) var(--corner) no-repeat,
+        url('images/ui/frame-bl.svg') left bottom / var(--corner) var(--corner) no-repeat,
+        url('images/ui/frame-br.svg') right bottom / var(--corner) var(--corner) no-repeat,
+        url('images/ui/frame-t.svg') center top / var(--edge) var(--corner) no-repeat,
+        url('images/ui/frame-b.svg') center bottom / var(--edge) var(--corner) no-repeat,
+        url('images/ui/frame-l.svg') left center / var(--corner) var(--edge) no-repeat,
+        url('images/ui/frame-r.svg') right center / var(--corner) var(--edge) no-repeat;
+    mask:
+        url('images/ui/frame-tl.svg') left top / var(--corner) var(--corner) no-repeat,
+        url('images/ui/frame-tr.svg') right top / var(--corner) var(--corner) no-repeat,
+        url('images/ui/frame-bl.svg') left bottom / var(--corner) var(--corner) no-repeat,
+        url('images/ui/frame-br.svg') right bottom / var(--corner) var(--corner) no-repeat,
+        url('images/ui/frame-t.svg') center top / var(--edge) var(--corner) no-repeat,
+        url('images/ui/frame-b.svg') center bottom / var(--edge) var(--corner) no-repeat,
+        url('images/ui/frame-l.svg') left center / var(--corner) var(--edge) no-repeat,
+        url('images/ui/frame-r.svg') right center / var(--corner) var(--edge) no-repeat;
+}
+
+/* --- Battle tactic cards in the "All Cards" library --- */
+.library-card-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    aspect-ratio: 119 / 191;
+    /* keeps text inside the frame's arch and side rails */
+    padding: 26% 15% 17%;
+    border-color: transparent;
+    border-radius: 0.4rem;
+}
+
+.library-card-item:hover {
+    border-color: transparent;
+}
+
+.library-card-item::after {
+    content: '';
+    position: absolute;
+    inset: 0.4rem;
+    pointer-events: none;
+    background-color: color-mix(in srgb, var(--primary-color) 80%, white);
+    -webkit-mask: url('images/ui/card-frame.svg') center / 100% 100% no-repeat;
+    mask: url('images/ui/card-frame.svg') center / 100% 100% no-repeat;
+}
+
+.library-card-item .library-card-header {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+/* --- Twist cards: rune strips and eyes --- */
+.solo-twist-slot,
+.match-twist-slot {
+    position: relative;
+    padding: 1.2rem 2.4rem;
+    border-color: transparent;
+    border-radius: 0.4rem;
+}
+
+.solo-twist-slot::after,
+.match-twist-slot::after {
+    --cap: 1.6rem;
+    --mid: 2.35rem;
+    --rim: 0.9rem;
+    --line: calc(50% - var(--cap) - var(--mid) / 2 + 3px);
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-color: color-mix(in srgb, var(--primary-color) 80%, white);
+    -webkit-mask:
+        url('images/ui/rune-tl.svg') left top / var(--cap) var(--rim) no-repeat,
+        url('images/ui/rune-tr.svg') right top / var(--cap) var(--rim) no-repeat,
+        url('images/ui/rune-t-eye.svg') center top / var(--mid) var(--rim) no-repeat,
+        url('images/ui/rune-t-line.svg') left var(--cap) top 0 / var(--line) var(--rim) no-repeat,
+        url('images/ui/rune-t-line.svg') right var(--cap) top 0 / var(--line) var(--rim) no-repeat,
+        url('images/ui/rune-bl.svg') left bottom / var(--cap) var(--rim) no-repeat,
+        url('images/ui/rune-br.svg') right bottom / var(--cap) var(--rim) no-repeat,
+        url('images/ui/rune-b-eye.svg') center bottom / var(--mid) var(--rim) no-repeat,
+        url('images/ui/rune-b-line.svg') left var(--cap) bottom 0 / var(--line) var(--rim) no-repeat,
+        url('images/ui/rune-b-line.svg') right var(--cap) bottom 0 / var(--line) var(--rim) no-repeat,
+        url('images/ui/rune-l.svg') left center / var(--cap) calc(100% - 2 * var(--rim) + 2px) no-repeat,
+        url('images/ui/rune-r.svg') right center / var(--cap) calc(100% - 2 * var(--rim) + 2px) no-repeat;
+    mask:
+        url('images/ui/rune-tl.svg') left top / var(--cap) var(--rim) no-repeat,
+        url('images/ui/rune-tr.svg') right top / var(--cap) var(--rim) no-repeat,
+        url('images/ui/rune-t-eye.svg') center top / var(--mid) var(--rim) no-repeat,
+        url('images/ui/rune-t-line.svg') left var(--cap) top 0 / var(--line) var(--rim) no-repeat,
+        url('images/ui/rune-t-line.svg') right var(--cap) top 0 / var(--line) var(--rim) no-repeat,
+        url('images/ui/rune-bl.svg') left bottom / var(--cap) var(--rim) no-repeat,
+        url('images/ui/rune-br.svg') right bottom / var(--cap) var(--rim) no-repeat,
+        url('images/ui/rune-b-eye.svg') center bottom / var(--mid) var(--rim) no-repeat,
+        url('images/ui/rune-b-line.svg') left var(--cap) bottom 0 / var(--line) var(--rim) no-repeat,
+        url('images/ui/rune-b-line.svg') right var(--cap) bottom 0 / var(--line) var(--rim) no-repeat,
+        url('images/ui/rune-l.svg') left center / var(--cap) calc(100% - 2 * var(--rim) + 2px) no-repeat,
+        url('images/ui/rune-r.svg') right center / var(--cap) calc(100% - 2 * var(--rim) + 2px) no-repeat;
+}
+
+/* Twists are amber on the match board, whichever faction is active */
+.match-twist-slot::after {
+    background-color: #fbbf24;
+}
+
+/* --- Phase Rules heading --- */
+#phase-rules-column h2 {
+    border-bottom: 0;
+    padding-bottom: 0;
+}
+
+#phase-rules-column h2::after {
+    content: '';
+    display: block;
+    aspect-ratio: 965 / 61;
+    margin-top: 0.5rem;
+    background-color: var(--primary-color);
+    -webkit-mask: url('images/ui/divider-rune.svg') center / contain no-repeat;
+    mask: url('images/ui/divider-rune.svg') center / contain no-repeat;
+}
+
+/* --- Versus screen: emblem for factions that have no art yet --- */
+.versus-art-placeholder {
+    width: min(22rem, 100%);
+    max-width: 100%;
+    aspect-ratio: 639 / 617;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: var(--vs-color);
+    filter: drop-shadow(0 0 18px rgba(var(--vs-color-rgb), 0.45));
+    -webkit-mask: url('images/ui/rune-emblem.svg') center / contain no-repeat;
+    mask: url('images/ui/rune-emblem.svg') center / contain no-repeat;
+}
+
+.versus-art-placeholder > * {
+    display: none;
+}
+
+/* --- Faint rune circle behind every page --- */
+body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-color: rgba(var(--primary-color-rgb), 0.07);
+    -webkit-mask: url('images/ui/rune-circle.svg') center / auto min(90vh, 90vw) no-repeat;
+    mask: url('images/ui/rune-circle.svg') center / auto min(90vh, 90vw) no-repeat;
+}
+
+/* Long unit names wrap instead of running into the collapse arrow */
+details.unit-card .unit-header h3 {
+    padding-inline: 1.5rem;
+}
+
+/* Keep the full-size image link clear of the corner artwork */
+.unit-image-link {
+    top: 1.3rem;
+    right: 1.3rem;
+}
