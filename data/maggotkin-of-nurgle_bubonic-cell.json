@@ -1,0 +1,243 @@
+{
+  "factionName": "Maggotkin of Nurgle",
+  "factionId": "maggotkin-of-nurgle",
+  "spearheadName": "Bubonic Cell",
+  "spearheadId": "bubonic-cell",
+  "lore": "<h2>Bubonic Cell</h2><p>In exchange for his bountiful gifts, Papa Nurgle asks very little of his followers. He wishes only that they venture out into the realms and propagate his virulent Garden. All Maggotkin readily take up this task, but few do so with as much gusto and abandon as the Bubonic Cells.</p><p>Led by a Rotbringer Sorcerer, a Bubonic Cell will travel far and wide to bring contagion and decay to lands untouched by disease. Particularly ebullient and mischievous daemons are included in this foul assemblage, wrenched from the depths of the Grandfather’s domain through defiling rituals. These unnatural creatures are bound to the sorcerer who summons them and will gleefully infest any territory, no matter how remote. Mortal cultists are often drawn to these diseased hordes, warriors of the Rotmire Creed hoping to glean some pestilential knowledge to enhance the potency of their poisons. Inhospitable swamps are especially favoured; the daemons do so relish splashing around and spreading their innate filth, whilst the cultists see these mires as places soon to become their natural habitat.</p>",
+  "spearheadComposition": [
+    "General: 1 Rotbringer Sorcerer",
+    "Units:",
+    "3 Nurglings",
+    "3 Nurglings",
+    "1 Beast of Nurgle",
+    "10 Rotmire Creed"
+  ],
+  "armyRules": [
+    {
+      "name": "Numberless Pests",
+      "type": "Battle Trait",
+      "timing": "Passive",
+      "frequency": "N/A",
+      "description": "The Nurglites are obscured by flies. Effect: Subtract 1 from hit rolls for attacks that target friendly units."
+    },
+    {
+      "name": "Plague of Misery",
+      "type": "Battle Trait",
+      "timing": "Passive",
+      "frequency": "N/A",
+      "description": "A pall of despair covers the battlefield. Effect: While enemy units are within 6\" of any friendly units, they cannot use abilities that heal or return slain models to a unit."
+    },
+    {
+      "name": "Nauseous Revulsion",
+      "type": "Battle Trait",
+      "timing": "Passive",
+      "frequency": "N/A",
+      "description": "These revolting warriors are too hideous to gaze upon for too long. Effect: Subtract 1 from charge rolls for enemy units."
+    },
+    {
+      "name": "Burgeoning Filth",
+      "type": "Battle Trait",
+      "timing": "Passive",
+      "frequency": "N/A",
+      "description": "Nurgle’s followers grow bolder as their infestations multiply. Effect: Subtract 3 from the control scores of enemy units while they are in combat with any friendly units."
+    }
+  ],
+  "regimentAbilities": [
+    {
+      "name": "Corruption of the Land",
+      "type": "Regiment Ability",
+      "timing": "End of Your Turn",
+      "frequency": "Once Per Turn (Army)",
+      "description": "The mere presence of Nurgle’s followers sees the land defiled. Declare: Pick a terrain feature, then roll a dice for each enemy unit within 3\" of that terrain feature. Effect: On a 4+, inflict D3 mortal damage on that enemy unit.",
+      "usage": {
+        "max_uses": 1,
+        "reset_period": "per_turn"
+      }
+    },
+    {
+      "name": "Putrefied Ground",
+      "type": "Regiment Ability",
+      "timing": "Enemy Hero Phase",
+      "frequency": "Once Per Battle",
+      "description": "The earth bubbles and liquefies beneath the enemy’s feet. Effect: For the rest of the turn: • Subtract 1 from the Move characteristic of enemy units. • Subtract 1 from run rolls for enemy units.",
+      "usage": {
+        "max_uses": 1,
+        "reset_period": "per_battle"
+      }
+    }
+  ],
+  "enhancements": [
+    {
+      "name": "Unnatural Vitality",
+      "type": "Artefact of Power",
+      "timing": "Passive",
+      "frequency": "N/A",
+      "description": "Disease may have ravaged this mage’s form, but somehow they never seem to succumb to it. Effect: Your general has Ward (4+).",
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Rotbringer Sorcerer"
+          },
+          "ability": {
+            "name": "Unnatural Vitality",
+            "description": "Disease may have ravaged this mage’s form, but somehow they never seem to succumb to it. Effect: Your general has Ward (4+).",
+            "timing": "Passive",
+            "frequency": "N/A",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Subcutaneous Suppuration",
+      "type": "Artefact of Power",
+      "timing": "Passive",
+      "frequency": "N/A",
+      "description": "The sheer abundance of pus beneath the sorcerer’s skin acts as another layer of armour. Effect: Subtract 1 from wound rolls for attacks that target your general.",
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Rotbringer Sorcerer"
+          },
+          "ability": {
+            "name": "Subcutaneous Suppuration",
+            "description": "The sheer abundance of pus beneath the sorcerer’s skin acts as another layer of armour. Effect: Subtract 1 from wound rolls for attacks that target your general.",
+            "timing": "Passive",
+            "frequency": "N/A",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Gaseous Emanation",
+      "type": "Artefact of Power",
+      "timing": "Any Combat Phase",
+      "frequency": "Once Per Battle",
+      "description": "The sorcerer releases a vile cloud of gas that chokes their enemies. Declare: Pick an enemy unit within your general’s combat range to be the target. Effect: The target has Strike-last for the rest of the turn.",
+      "usage": {
+        "max_uses": 1,
+        "reset_period": "per_battle"
+      },
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Rotbringer Sorcerer"
+          },
+          "ability": {
+            "name": "Gaseous Emanation",
+            "description": "The sorcerer releases a vile cloud of gas that chokes their enemies. Declare: Pick an enemy unit within your general’s combat range to be the target. Effect: The target has Strike-last for the rest of the turn.",
+            "timing": "Any Combat Phase",
+            "frequency": "Once Per Battle",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Overripe Death’s Heads",
+      "type": "Artefact of Power",
+      "timing": "Your Shooting Phase",
+      "frequency": "N/A",
+      "description": "After carefully weighing a death’s head in their palm, the bearer hurls it at a nearby foe. Declare: If your general is not in combat, pick a visible enemy unit within 7\" of them to be the target. Effect: Roll a dice. On a 4+, inflict 1 mortal damage on the target.",
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Rotbringer Sorcerer"
+          },
+          "ability": {
+            "name": "Overripe Death’s Heads",
+            "description": "After carefully weighing a death’s head in their palm, the bearer hurls it at a nearby foe. Declare: If your general is not in combat, pick a visible enemy unit within 7\" of them to be the target. Effect: Roll a dice. On a 4+, inflict 1 mortal damage on the target.",
+            "timing": "Your Shooting Phase",
+            "frequency": "N/A",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    }
+  ],
+  "units": [
+    {
+      "name": "Rotbringer Sorcerer",
+      "backgroundPosition": 50,
+      "stats": { "move": "4\"", "health": 6, "control": 2, "save": "5+" },
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        { "name": "Rotwood Staff", "attacks": 3, "hit": "4+", "wound": "3+", "rend": 1, "damage": "D3" }
+      ],
+      "abilities": [
+        {
+          "name": "Fleshy Abundance",
+          "type": "Ability",
+          "timing": "Your Hero Phase",
+          "frequency": "N/A",
+          "description": "The sorcerer generously bestows a growth spurt of the most repulsive kind upon their allies, causing their bodies to bloat with great wobbling mounds of grey-green fat. Declare: Pick a friendly unit wholly within 12\" of this unit to be the target, then make a casting roll of 2D6. Effect: On a 6+, subtract 1 from wound rolls for attacks that target that friendly unit until the start of your next turn."
+        }
+      ],
+      "keywords": ["HERO", "WIZARD", "INFANTRY", "WARD (6+)"]
+    },
+    {
+      "name": "Nurglings",
+      "backgroundPosition": 50,
+      "stats": { "move": "4\"", "health": 4, "control": 1, "save": "6+" },
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        { "name": "Tiny Razor-Sharp Teeth", "attacks": 5, "hit": "5+", "wound": "5+", "rend": "-", "damage": 1, "abilities": [{ "name": "Crit (Auto-wound)", "description": "If the roll to hit is a critical hit, the target is automatically wounded." }] }
+      ],
+      "abilities": [
+        {
+          "name": "Endless Swarm",
+          "type": "Ability",
+          "timing": "End of Any Turn",
+          "frequency": "N/A",
+          "description": "The presence of Nurglings in the realms continuously draws more of their number from the Grandfather’s Garden, making their swarms extremely hard to eradicate. Effect: Heal (D3) this unit."
+        }
+      ],
+      "keywords": ["BEAST", "WARD (5+)"]
+    },
+    {
+      "name": "Beast of Nurgle",
+      "backgroundPosition": 50,
+      "stats": { "move": "7\"", "health": 8, "control": 1, "save": "5+" },
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        { "name": "Filthy Claws and Slobbering Maw", "attacks": 5, "hit": "4+", "wound": "3+", "rend": 1, "damage": "D3", "abilities": [{ "name": "Companion", "description": "Unless otherwise specified, attacks made by this weapon cannot get an improvement to their hit, wound or weapon characteristics." }] }
+      ],
+      "abilities": [
+        {
+          "name": "Attention Seekers",
+          "type": "Ability",
+          "timing": "Any Charge Phase",
+          "frequency": "N/A",
+          "description": "Beasts of Nurgle seek out playmates with an enthusiasm that is rarely reciprocated by the horrified source of their fascination. Declare: If this unit charged this phase, pick an enemy unit in combat with it to be the target. Effect: Roll a D3. On a 2+, inflict an amount of mortal damage on the target equal to the roll."
+        }
+      ],
+      "keywords": ["BEAST", "WARD (5+)"]
+    },
+    {
+      "name": "Rotmire Creed",
+      "backgroundPosition": 50,
+      "stats": { "move": "5\"", "health": 1, "control": 1, "save": "6+" },
+      "rangedWeapons": [
+        { "name": "Contagion Blowpipes", "range": "12\"", "attacks": 2, "hit": "4+", "wound": "3+", "rend": "-", "damage": 1, "abilities": [{ "name": "Crit (Auto-wound)", "description": "If the roll to hit is a critical hit, the target is automatically wounded." }] }
+      ],
+      "meleeWeapons": [
+        { "name": "Bilewood Weapons", "attacks": 2, "hit": "4+", "wound": "4+", "rend": "-", "damage": 1 }
+      ],
+      "abilities": [
+        {
+          "name": "Bilewood Stilts",
+          "type": "Ability",
+          "timing": "Passive",
+          "frequency": "N/A",
+          "description": "Rotmire Creed use their stilts to cover ground more quickly. Effect: No mortal damage is inflicted on this unit when it uses Retreat abilities."
+        }
+      ],
+      "keywords": ["INFANTRY", "WARD (6+)", "REINFORCEMENTS"]
+    }
+  ]
+}

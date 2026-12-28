@@ -1,0 +1,245 @@
+{
+  "factionName": "Ogor Mawtribes",
+  "factionId": "ogor-mawtribes",
+  "spearheadName": "Tyrant’s Bellow",
+  "spearheadId": "tyrants-bellow",
+  "lore": "<h2>Tyrant’s Bellow</h2><p>When an ogor Tyrant wishes to make himself heard, he speaks through his tribe’s most devastating weapon: an ancient great-cannon known as an Ironblaster. Ogors have a special love for blackpowder artillery pieces, for not only do they make a most satisfying roar when fired, but each volley blasts enemies into smoking gobbets of flesh – half-cooked and ready for eating. To own even a single Ironblaster is a mark of great prestige amongst the mawtribes, and Tyrants protect their assets on the battlefield by surrounding them with a retinue of their toughest fighters, known as a Tyrant’s Bellow.</p><p>When prey is sighted, Mournfang Riders charge off to engage. They harry their targets with gunshot and hacking blows, driving them out into the open. It is then that the guns of the Tyrant’s Bellow open up en masse – not just the Ironblaster itself but also the cannons wielded by the Leadbelchers, lit tapers dangling from their slavering lips. This storm of metal and fire reduces almost everything in its path to charred carrion, much to the amused delight of the Tyrant. Belly rumbling eagerly, the oversized warlord then advances at the head of his favoured Gluttons, hacking into pieces those foes that still stand and selecting the choicest cuts of scorched meat for himself.</p>",
+  "spearheadComposition": [
+    "General: 1 Tyrant",
+    "Units:",
+    "2 Mournfang Pack",
+    "3 Ogor Gluttons",
+    "3 Ogor Gluttons",
+    "4 Leadbelchers",
+    "1 Ironblaster"
+  ],
+  "armyRules": [
+    {
+      "name": "Bellowing Arrival",
+      "type": "Battle Trait",
+      "timing": "Your Movement Phase",
+      "frequency": "N/A",
+      "description": "A mighty roar echoes across the battlefield as more hungry ogors join the fray. Effect: Set up this unit anywhere on the battlefield, within 1\" of a battlefield edge and more than 6\" from all enemy units."
+    }
+  ],
+  "regimentAbilities": [
+    {
+      "name": "Pulverising Girth",
+      "type": "Regiment Ability",
+      "timing": "Any Charge Phase",
+      "frequency": "Once Per Phase",
+      "description": "There are few armies in the Mortal Realms that can withstand the charge of ravenous ogors. Declare: Pick any number of friendly units that charged this phase. Effect: For each of those units, pick an enemy unit in combat with it and roll a dice. On a 4+, inflict 1 mortal damage on that enemy unit."
+    },
+    {
+      "name": "Bred for Toughness",
+      "type": "Regiment Ability",
+      "timing": "Passive",
+      "frequency": "N/A",
+      "description": "Ogors choose only the toughest and most thick-skinned beasts to carry them into battle. Effect: Add 1 to the Health characteristic of your Ironblaster and your Mournfang Pack unit."
+    }
+  ],
+  "enhancements": [
+    {
+      "name": "Longstrider",
+      "type": "Artefact of Power",
+      "timing": "Passive",
+      "frequency": "N/A",
+      "description": "This warrior is said to be capable of running down a sprinting rhinox. Effect: Your general has a Move characteristic of 8\" instead of 6\".",
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Tyrant"
+          },
+          "ability": {
+            "name": "Longstrider",
+            "description": "This warrior is said to be capable of running down a sprinting rhinox. Effect: Your general has a Move characteristic of 8\" instead of 6\".",
+            "timing": "Passive",
+            "frequency": "N/A",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Flask of Stonehorn Blood",
+      "type": "Artefact of Power",
+      "timing": "Reaction: Opponent declared an Attack ability and targeted your general",
+      "frequency": "Once Per Battle",
+      "description": "This icy-blue liquid imbues the one who drinks it with the toughness of a Stonehorn. Effect: Your general has Ward (3+) this phase.",
+      "usage": {
+        "max_uses": 1,
+        "reset_period": "per_battle"
+      },
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Tyrant"
+          },
+          "ability": {
+            "name": "Flask of Stonehorn Blood",
+            "description": "This icy-blue liquid imbues the one who drinks it with the toughness of a Stonehorn. Effect: Your general has Ward (3+) this phase.",
+            "timing": "Reaction: Opponent declared an Attack ability and targeted your general",
+            "frequency": "Once Per Battle",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Booming Roar",
+      "type": "Artefact of Power",
+      "timing": "Any Combat Phase",
+      "frequency": "N/A",
+      "description": "Relishing the fight, your general roars a challenge to the enemy that makes the very earth beneath their feet tremble. Effect: Roll a dice. On a 4+, subtract 1 from hit rolls for attacks made by enemy units this phase while they are within 9\" of your general.",
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Tyrant"
+          },
+          "ability": {
+            "name": "Booming Roar",
+            "description": "Relishing the fight, your general roars a challenge to the enemy that makes the very earth beneath their feet tremble. Effect: Roll a dice. On a 4+, subtract 1 from hit rolls for attacks made by enemy units this phase while they are within 9\" of your general.",
+            "timing": "Any Combat Phase",
+            "frequency": "N/A",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Blubbergrub",
+      "type": "Artefact of Power",
+      "timing": "Any Movement Phase",
+      "frequency": "Once Per Battle",
+      "description": "These filthy and disturbingly large maggots are a favourite of the big beasties of the mawtribes. Declare: Pick either your Ironblaster or your Mournfang Pack unit if it is within your general’s combat range. Effect: Heal (D6) that unit.",
+      "usage": {
+        "max_uses": 1,
+        "reset_period": "per_battle"
+      },
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Tyrant"
+          },
+          "ability": {
+            "name": "Blubbergrub",
+            "description": "These filthy and disturbingly large maggots are a favourite of the big beasties of the mawtribes. Declare: Pick either your Ironblaster or your Mournfang Pack unit if it is within your general’s combat range. Effect: Heal (D6) that unit.",
+            "timing": "Any Movement Phase",
+            "frequency": "Once Per Battle",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    }
+  ],
+  "units": [
+    {
+      "name": "Tyrant",
+      "backgroundPosition": 50,
+      "stats": { "move": "6\"", "health": 8, "control": 5, "save": "4+" },
+      "rangedWeapons": [
+        { "name": "Ogor Pistols", "range": "10\"", "attacks": 2, "hit": "4+", "wound": "3+", "rend": 1, "damage": "D3", "abilities": [{ "name": "Shoot in Combat", "description": "This weapon can be used to shoot even while this unit is in combat." }] }
+      ],
+      "meleeWeapons": [
+        { "name": "Thundermace", "attacks": 3, "hit": "4+", "wound": "2+", "rend": 2, "damage": 3 },
+        { "name": "Beastskewer Glaive", "attacks": 2, "hit": "4+", "wound": "2+", "rend": 1, "damage": 2, "abilities": [{ "name": "Anti-Monster (+1 Rend)", "description": "Add 1 to the Rend characteristic of this weapon for attacks that target a MONSTER unit." }] }
+      ],
+      "abilities": [
+        {
+          "name": "Bully of the First Degree",
+          "type": "Ability",
+          "timing": "Your Hero Phase",
+          "frequency": "N/A",
+          "description": "Tyrants use abrupt violence to help them maintain an iron rule over their warglutt. Declare: Pick a friendly unit wholly within 12\" of this unit to be the target. You cannot pick this unit. Effect: Add 3 to the control score of the target until the start of your next turn."
+        }
+      ],
+      "keywords": ["HERO", "INFANTRY"]
+    },
+    {
+      "name": "Ironblaster",
+      "backgroundPosition": 50,
+      "stats": { "move": "9\"", "health": 9, "control": 2, "save": "4+" },
+      "rangedWeapons": [
+        { "name": "Ironblaster Cannon", "range": "18\"", "attacks": 2, "hit": "4+", "wound": "2+", "rend": 2, "damage": "D3+3" }
+      ],
+      "meleeWeapons": [
+        { "name": "Clubber", "attacks": 2, "hit": "4+", "wound": "2+", "rend": "-", "damage": 2 },
+        { "name": "Rhinox’s Sharp Horns", "attacks": 2, "hit": "4+", "wound": "2+", "rend": 1, "damage": "D3", "abilities": [{ "name": "Companion", "description": "Unless otherwise specified, attacks made by this weapon cannot get an improvement to their hit, wound or weapon characteristics." }] }
+      ],
+      "abilities": [
+        {
+          "name": "Rhinox Charge",
+          "type": "Ability",
+          "timing": "Passive",
+          "frequency": "N/A",
+          "description": "A rhinox’s double-horned skull can inflict considerable damage when the beast charges into the foe. Effect: The Damage characteristic of this unit’s Rhinox’s Sharp Horns is 3 if it charged in the same turn."
+        }
+      ],
+      "keywords": ["WAR MACHINE"]
+    },
+    {
+      "name": "Leadbelchers",
+      "backgroundPosition": 50,
+      "stats": { "move": "6\"", "health": 4, "control": 2, "save": "5+" },
+      "rangedWeapons": [
+        { "name": "Leadbelcher Gun", "range": "15\"", "attacks": "D3", "hit": "4+", "wound": "3+", "rend": 1, "damage": 1 }
+      ],
+      "meleeWeapons": [
+        { "name": "Bludgeoning Blow", "attacks": 2, "hit": "4+", "wound": "2+", "rend": "-", "damage": 2 }
+      ],
+      "abilities": [
+        {
+          "name": "Firing from the Belly",
+          "type": "Ability",
+          "timing": "Passive",
+          "frequency": "N/A",
+          "description": "An ogor’s sturdy frame easily absorbs the recoil of even cannon-sized weapons. Effect: Add 1 to hit rolls for this unit’s shooting attacks if it has not used a Move ability this turn."
+        }
+      ],
+      "keywords": ["INFANTRY"]
+    },
+    {
+      "name": "Ogor Gluttons",
+      "backgroundPosition": 50,
+      "stats": { "move": "6\"", "health": 4, "control": 2, "save": "5+" },
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        { "name": "Ogor Weapons", "attacks": 4, "hit": "4+", "wound": "2+", "rend": 1, "damage": 2 }
+      ],
+      "abilities": [
+        {
+          "name": "Driven by Hunger",
+          "type": "Ability",
+          "timing": "Passive",
+          "frequency": "N/A",
+          "description": "Gutbusters cannot wait to meet and eat the enemy. Effect: Add 1 to charge rolls for this unit."
+        }
+      ],
+      "keywords": ["INFANTRY"]
+    },
+    {
+      "name": "Mournfang Pack",
+      "backgroundPosition": 50,
+      "stats": { "move": "9\"", "health": 6, "control": 2, "save": "4+" },
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        { "name": "Culling Clubs and Hackers", "attacks": 3, "hit": "4+", "wound": "2+", "rend": 1, "damage": 2 },
+        { "name": "Mournfang’s Tusks", "attacks": 4, "hit": "4+", "wound": "2+", "rend": 1, "damage": 2, "abilities": [{ "name": "Companion", "description": "Unless otherwise specified, attacks made by this weapon cannot get an improvement to their hit, wound or weapon characteristics." }] }
+      ],
+      "abilities": [
+        {
+          "name": "Linebreakers",
+          "type": "Ability",
+          "timing": "Passive",
+          "frequency": "N/A",
+          "description": "The thick hides of Mournfangs protect them from incoming missile fire as they charge headlong into the enemy’s battleline. Effect: Subtract 1 from wound rolls for shooting attacks that target this unit."
+        }
+      ],
+      "keywords": ["CAVALRY"]
+    }
+  ]
+}

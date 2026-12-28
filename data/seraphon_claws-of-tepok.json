@@ -1,0 +1,258 @@
+{
+  "factionName": "Seraphon",
+  "factionId": "seraphon",
+  "spearheadName": "Claws of Tepok",
+  "spearheadId": "claws-of-tepok",
+  "lore": "<h2>Claws of Tepok</h2><p>The battlefield darkens as a flock of winged reptilian beasts fills the sky. Drawn by the stench of blot toads released earlier by skink scouts, these flights of Terradon and Ripperdactyl Riders swoop down and pick apart the enemy piece by piece. Bringing down one of these aerial braves will do little to help win the battle, as more and more will continue to descend, supported by skinks that dart around the flanks and pepper their targets with envenomed projectiles.</p><p>The path to victory with this Spearhead army requires precision. You must beseech Tepok to grant you knowledge of the enemy’s future actions to outmanoeuvre your opponent. Move your blot toads into the key locations on the battlefield and prepare to unleash a deadly assault from above.</p><p>The Claws of Tepok seek to honour the Great Coatl by always staying one step ahead of the foe. Fortunately, the skinks and their winged mounts possess more than enough speed and cunning to do just that.</p><p><em>‘Death comes on silent wings. Kill quickly, and leave no warmblood alive to warn their kin.’ – T’ik’to, Skink Starseer</em></p>",
+  "spearheadComposition": [
+    "General: 1 Skink Starseer",
+    "Units:",
+    "3 Terradon Riders",
+    "3 Ripperdactyl Riders",
+    "6 Skinks",
+    "6 Skinks"
+  ],
+  "armyRules": [
+    {
+      "name": "Dispersed Formations",
+      "type": "Battle Trait",
+      "timing": "Passive",
+      "frequency": "N/A",
+      "description": "Effect: Friendly Terradon Riders and Ripperdactyl Riders units have a coherency range of 2\"."
+    },
+    {
+      "name": "Blot Toad",
+      "type": "Battle Trait",
+      "timing": "Deployment Phase",
+      "frequency": "Once Per Battle (Army)",
+      "description": "When a Ripperdactyl flock takes flight, the Seraphon will seed creatures known as blot toads across the battlefield. These loathsome amphibians emit a pervasive stink that is unpalatable to all cold-blooded creatures – especially Ripperdactyls. Effect: Place a friendly Blot Toad marker anywhere wholly within friendly territory. Then, place a friendly Blot Toad marker anywhere within enemy territory more than 6\" from all enemy units. Models (friendly and enemy) can move through Blot Toad markers but cannot end a move on them, and they cannot be moved other than by using the ‘Harmless Hopping’ ability. Blot Toad markers cannot be placed on models or terrain.",
+      "usage": {
+        "max_uses": 1,
+        "reset_period": "per_battle"
+      }
+    },
+    {
+      "name": "Harmless Hopping",
+      "type": "Battle Trait",
+      "timing": "Any Hero Phase",
+      "frequency": "Once Per Turn (Army)",
+      "description": "Largely ignored (save for its smell), a blot toad goes for a little wander. Declare: Pick a friendly Blot Toad marker to be the target. Effect: Pick a point on the battlefield within D6\" of the target. Remove the target from the battlefield and place it so that its base is touching that point.",
+      "usage": {
+        "max_uses": 1,
+        "reset_period": "per_turn"
+      }
+    },
+    {
+      "name": "Circling Flocks",
+      "type": "Battle Trait",
+      "timing": "Any Hero Phase",
+      "frequency": "Once Per Turn (Army)",
+      "description": "The Terradons and Ripperdactyls descend on the battlefield in waves. If one is brought down, more are soon to follow. Declare: Pick a friendly Terradon Riders or Ripperdactyl Riders unit to be the target. Effect: Return D3 slain models to the target unit. Then, remove the target from the battlefield and set it up again wholly within 6\" of a battlefield edge and more than 6\" from all enemy units.",
+      "usage": {
+        "max_uses": 1,
+        "reset_period": "per_turn"
+      }
+    }
+  ],
+  "regimentAbilities": [
+    {
+      "name": "Toad Stink",
+      "type": "Regiment Ability",
+      "timing": "Passive",
+      "frequency": "N/A",
+      "description": "Blot toads have a formidable scent that is hard to stomach for even rugged veterans. Effect: Subtract 3 from the control scores of enemy units while they are within 1\" of a friendly Blot Toad marker."
+    },
+    {
+      "name": "Toad Bait",
+      "type": "Regiment Ability",
+      "timing": "Reaction: You declared the ‘Harmless Hopping’ ability",
+      "frequency": "Once Per Battle (Army)",
+      "description": "The skinks of this host carry a variety of bait that can be slung to lure blot toads. Effect: You can pick a point on the battlefield within 6\" of the target instead of D6\".",
+      "usage": {
+        "max_uses": 1,
+        "reset_period": "per_battle"
+      }
+    }
+  ],
+  "enhancements": [
+    {
+      "name": "Shield of Tepok",
+      "type": "Artefact of Power",
+      "timing": "Passive",
+      "frequency": "N/A",
+      "description": "This Starseer’s throne projects an aura that redirects enemy missile fire. Effect: If the unmodified hit roll for a shooting attack that targets a friendly unit wholly within 6\" of your general is 1-4, the attack fails and the attack sequence ends.",
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Skink Starseer"
+          },
+          "ability": {
+            "name": "Shield of Tepok",
+            "description": "This Starseer’s throne projects an aura that redirects enemy missile fire. Effect: If the unmodified hit roll for a shooting attack that targets a friendly unit wholly within 6\" of your general is 1-4, the attack fails and the attack sequence ends.",
+            "timing": "Passive",
+            "frequency": "N/A",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Swift Prognostication",
+      "type": "Artefact of Power",
+      "timing": "Deployment Phase",
+      "frequency": "Once Per Battle",
+      "description": "Just before the battle, this Starseer scried the enemy’s exact position, allowing their forces to seize the initiative. Effect: Each friendly Infantry unit can use the ‘Normal Move’ ability as if it were your movement phase.",
+      "usage": {
+        "max_uses": 1,
+        "reset_period": "per_battle"
+      },
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Skink Starseer"
+          },
+          "ability": {
+            "name": "Swift Prognostication",
+            "description": "Just before the battle, this Starseer scried the enemy’s exact position, allowing their forces to seize the initiative. Effect: Each friendly Infantry unit can use the ‘Normal Move’ ability as if it were your movement phase.",
+            "timing": "Deployment Phase",
+            "frequency": "Once Per Battle",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Wrath of Xapati",
+      "type": "Artefact of Power",
+      "timing": "Your Hero Phase",
+      "frequency": "N/A",
+      "description": "The Starseer calls upon this feared Old One to awaken a vicious frenzy in Seraphon who smell freshly spilled blood. Declare: Pick a visible friendly unit wholly within 12\" of your general to be the target, then make a chanting roll of 2D6. Effect: On a 4+, for the rest of the turn, add 1 to the Damage characteristic of the target’s melee weapons while it is within 6\" of any damaged enemy units.",
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Skink Starseer"
+          },
+          "ability": {
+            "name": "Wrath of Xapati",
+            "description": "The Starseer calls upon this feared Old One to awaken a vicious frenzy in Seraphon who smell freshly spilled blood. Declare: Pick a visible friendly unit wholly within 12\" of your general to be the target, then make a chanting roll of 2D6. Effect: On a 4+, for the rest of the turn, add 1 to the Damage characteristic of the target’s melee weapons while it is within 6\" of any damaged enemy units.",
+            "timing": "Your Hero Phase",
+            "frequency": "N/A",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Fury of the Flock",
+      "type": "Artefact of Power",
+      "timing": "Any Combat Phase",
+      "frequency": "N/A",
+      "description": "Gazing into the eyes of a nearby blot toad, the Starseer allows themselves to fall into the same frenzy that takes over the Ripperdactyls. Declare: Pick a friendly Blot Toad marker within 3\" of your general to be the target. Effect: Remove the target from the battlefield. Set the Attacks characteristic of this unit’s Astromancer’s Staff to 2D6 for the rest of the turn.",
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Skink Starseer"
+          },
+          "ability": {
+            "name": "Fury of the Flock",
+            "description": "Gazing into the eyes of a nearby blot toad, the Starseer allows themselves to fall into the same frenzy that takes over the Ripperdactyls. Declare: Pick a friendly Blot Toad marker within 3\" of your general to be the target. Effect: Remove the target from the battlefield. Set the Attacks characteristic of this unit’s Astromancer’s Staff to 2D6 for the rest of the turn.",
+            "timing": "Any Combat Phase",
+            "frequency": "N/A",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    }
+  ],
+  "units": [
+    {
+      "name": "Skink Starseer",
+      "backgroundPosition": 50,
+      "stats": { "move": "5\"", "health": 6, "control": 2, "save": "4+" },
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        { "name": "Astromancer’s Staff", "attacks": 3, "hit": "4+", "wound": "4+", "rend": 1, "damage": "D3" }
+      ],
+      "abilities": [
+        {
+          "name": "Marked for Doom",
+          "type": "Ability",
+          "timing": "Your Hero Phase",
+          "frequency": "N/A",
+          "description": "The Starseer surrounds chosen enemies with a soft glow that is clearly visible from the skies, highlighting them as targets for the boulders carried by circling Terradon Riders. Strangely, blot toads affected by the Starseer’s magic emit a vibrant luminescence, making them effective bombardment markers. Declare: Pick up to 3 visible enemy units within 12\" of this unit to be the targets, then make a chanting roll of D6. Effect: On a 3+, roll 3 dice for each target. Add 1 to each roll if the target is within 3\" of any friendly Blot Toad markers. For each 4+, inflict 1 mortal damage on the target."
+        }
+      ],
+      "keywords": ["HERO", "PRIEST", "INFANTRY", "FLY"]
+    },
+    {
+      "name": "Terradon Riders",
+      "backgroundPosition": 50,
+      "stats": { "move": "14\"", "health": 3, "control": 1, "save": "5+" },
+      "rangedWeapons": [
+        { "name": "Javelins or Sunleech Bolas", "range": "10\"", "attacks": 3, "hit": "4+", "wound": "5+", "rend": "-", "damage": 1, "abilities": [{ "name": "Crit (Auto-wound)", "description": "If the roll to hit is a critical hit, the target is automatically wounded." }] }
+      ],
+      "meleeWeapons": [
+        { "name": "Terradon’s Beak", "attacks": 3, "hit": "4+", "wound": "3+", "rend": 1, "damage": 1, "abilities": [{ "name": "Companion", "description": "Unless otherwise specified, attacks made by this weapon cannot get an improvement to their hit, wound or weapon characteristics." }] }
+      ],
+      "abilities": [
+        {
+          "name": "Swooping Assault",
+          "type": "Ability",
+          "timing": "End of Your Turn",
+          "frequency": "N/A",
+          "description": "Terradon Riders circle high in the sky before diving down in daring attack runs. Such is their speed and agility that the enemy find it difficult to pin them in combat. Effect: This unit can use the ‘Retreat’ ability as if it were your movement phase. No mortal damage is inflicted on this unit as part of that ability."
+        }
+      ],
+      "keywords": ["CAVALRY", "FLY", "REINFORCEMENTS"]
+    },
+    {
+      "name": "Ripperdactyl Riders",
+      "backgroundPosition": 50,
+      "stats": { "move": "14\"", "health": 3, "control": 1, "save": "5+" },
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        { "name": "Moonstone Warspear", "attacks": 2, "hit": "4+", "wound": "4+", "rend": "-", "damage": 1, "abilities": [{ "name": "Charge (+1 Damage)", "description": "Add 1 to the Damage characteristic of this weapon if this unit charged this turn." }] },
+        { "name": "Ripperdactyl’s Jaws and Talons", "attacks": 3, "hit": "4+", "wound": "3+", "rend": 1, "damage": 1, "abilities": [{ "name": "Anti-Cavalry (+1 Rend)", "description": "Add 1 to the Rend characteristic of this weapon for attacks that target a CAVALRY unit." }, { "name": "Companion", "description": "Unless otherwise specified, attacks made by this weapon cannot get an improvement to their hit, wound or weapon characteristics." }] }
+      ],
+      "abilities": [
+        {
+          "name": "Toad Rage",
+          "type": "Ability",
+          "timing": "Passive",
+          "frequency": "N/A",
+          "description": "Blot toads have a taste for Ripperdactyl eggs, and their pungent smell sends the winged creatures into an instinctive frenzy. Effect: Add 1 to the Rend and Attacks characteristics of this unit’s Ripperdactyl’s Jaws while it is within 3\" of any friendly Blot Toad markers."
+        }
+      ],
+      "keywords": ["CAVALRY", "FLY", "REINFORCEMENTS"]
+    },
+    {
+      "name": "Skinks",
+      "backgroundPosition": 50,
+      "stats": { "move": "8\"", "health": 1, "control": 1, "save": "6+" },
+      "rangedWeapons": [
+        { "name": "Javelin or Boltspitter", "range": "12\"", "attacks": 2, "hit": "4+", "wound": "4+", "rend": "-", "damage": 1, "abilities": [{ "name": "Shoot in Combat", "description": "This weapon can be used to shoot even while this unit is in combat." }] }
+      ],
+      "meleeWeapons": [
+        { "name": "Moonstone Dagger or Club", "attacks": 2, "hit": "4+", "wound": "5+", "rend": "-", "damage": 1 }
+      ],
+      "abilities": [
+        {
+          "name": "Peppered with Hallucinogens",
+          "type": "Ability",
+          "timing": "Any Combat Phase",
+          "frequency": "Once Per Turn (Army)",
+          "description": "The skinks coat the tips of their javelins and darts with fast-acting toxins that cause the enemy to hallucinate and see the diminutive Seraphon as creatures from nightmare. Declare: Pick a non-MONSTER enemy unit in combat with this unit to be the target. Effect: For the rest of the turn, subtract 1 from hit rolls for the target’s attacks while it is in combat with this unit.",
+          "usage": {
+            "max_uses": 1,
+            "reset_period": "per_turn"
+          }
+        }
+      ],
+      "keywords": ["INFANTRY", "REINFORCEMENTS"]
+    }
+  ]
+}

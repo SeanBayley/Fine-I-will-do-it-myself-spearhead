@@ -1,0 +1,178 @@
+{
+  "factionName": "Sons of Behemat",
+  "factionId": "sons-of-behemat",
+  "spearheadName": "Stone Lobbas",
+  "spearheadId": "stone-lobbas",
+  "lore": "<h2>Stone Lobbas</h2><p>Gargants are creatures who are easily bored. This is not very good news for anyone nearby, since a bored gargant is a violent gargant – well, even more violent than normal. What is even worse, though, is when several bored gargants get together in one place. Sometimes ransacking an outpost or kicking over a convoy just isn’t enough; they need something more directly competitive to amuse themselves with. It is as a result of this selfish search for diversion that mobs of Stone Lobbas end up stomping the lands.</p><p>Stone Lobbas are exactly what the name implies: groups of gargants who, at least for the moment, have decided to entertain themselves by picking up heavy boulders or other bits of debris and chucking them at things. The target might be a castle wall, an ancient shrine or, their favourite, a huddle of pipsqueaks – little cheers up a gargant more than listening to the resulting splat of meat and snap of bones. There’s always one gargant who proves better at this sort of game than the rest, however, and this ’Boulder Basher’ quite literally gets to call the shots. The more the gargants compete to show off their skills, the worse the ensuing destruction…</p>",
+  "spearheadComposition": [
+    "General: 1 Rock-hurler",
+    "Units:",
+    "1 Rock-hurler",
+    "1 Rock-hurler"
+  ],
+  "armyRules": [
+    {
+      "name": "Boulder Basher",
+      "type": "Battle Trait",
+      "timing": "Passive",
+      "frequency": "N/A",
+      "description": "Mobs of Stone Lobbas are led by demanding, and uncannily accurate, gargants known as Boulder Bashers. Add the Hero keyword to your general’s warscroll and remove the Reinforcements keyword."
+    },
+    {
+      "name": "Bowled Over",
+      "type": "Battle Trait",
+      "timing": "Your Shooting Phase",
+      "frequency": "N/A",
+      "description": "Some gargants love sending the enemy flying with a well-punted rock. Declare: Pick an enemy unit that was allocated any damage points by a friendly unit’s shooting attacks this turn to be the target. Effect: Roll a dice. On a 3+, until the start of your next turn, each time your opponent makes a charge roll for the target, they must change the highest D6 to match the lowest D6."
+    },
+    {
+      "name": "Close One Eye!",
+      "type": "Battle Trait",
+      "timing": "Your Hero Phase",
+      "frequency": "N/A",
+      "description": "The Boulder Basher bellows at one of their mates to take better aim. Declare: Pick your general to use this ability, then pick another friendly unit wholly within 12\" of them to be the target. Effect: Add 1 to hit rolls for the target’s shooting attacks for the rest of the turn."
+    }
+  ],
+  "regimentAbilities": [
+    {
+      "name": "Surly Sorts",
+      "type": "Regiment Ability",
+      "timing": "Any Combat Phase",
+      "frequency": "Once Per Battle",
+      "description": "Usually forced to stay back and chuck rocks, these grumpy gargants are spoiling for a brawl. Declare: Pick a friendly unit in combat to be the target. Effect: Add 1 to the Attacks characteristic of the target’s melee weapons for the rest of the turn.",
+      "usage": {
+        "max_uses": 1,
+        "reset_period": "per_battle"
+      }
+    },
+    {
+      "name": "Greedy and Grabby",
+      "type": "Regiment Ability",
+      "timing": "Passive",
+      "frequency": "N/A",
+      "description": "Gargants love loot, but these gargants really, really love loot. Effect: Add 5 to the control scores of friendly units."
+    }
+  ],
+  "enhancements": [
+    {
+      "name": "’Ard ’Ead",
+      "type": "Artefact of Power",
+      "timing": "Any Combat Phase",
+      "frequency": "Once Per Battle",
+      "description": "This gargant has a forehead like a slab of stone. Though stone is more likely to break… Effect: Add 1 to hit rolls for combat attacks made with your general’s ’Eadbutt for the rest of the turn.",
+      "usage": {
+        "max_uses": 1,
+        "reset_period": "per_battle"
+      },
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Rock-hurler"
+          },
+          "ability": {
+            "name": "’Ard ’Ead",
+            "description": "This gargant has a forehead like a slab of stone. Though stone is more likely to break… Effect: Add 1 to hit rolls for combat attacks made with your general’s ’Eadbutt for the rest of the turn.",
+            "timing": "Any Combat Phase",
+            "frequency": "Once Per Battle",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Lucky Rock",
+      "type": "Artefact of Power",
+      "timing": "Your Shooting Phase",
+      "frequency": "Once Per Battle",
+      "description": "This gargant has their favourite rock, which they lovingly retrieve after every battle. Effect: Add 1 to the Attacks characteristic of your general’s Hurlin’ Rocks for the rest of the turn.",
+      "usage": {
+        "max_uses": 1,
+        "reset_period": "per_battle"
+      },
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Rock-hurler"
+          },
+          "ability": {
+            "name": "Lucky Rock",
+            "description": "This gargant has their favourite rock, which they lovingly retrieve after every battle. Effect: Add 1 to the Attacks characteristic of your general’s Hurlin’ Rocks for the rest of the turn.",
+            "timing": "Your Shooting Phase",
+            "frequency": "Once Per Battle",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Humongous Strides",
+      "type": "Artefact of Power",
+      "timing": "Passive",
+      "frequency": "N/A",
+      "description": "This gargant positively bounds across the battlefield, their extreme step length helping them close with the enemy in double-quick time. Effect: Add 1 to charge rolls for your general.",
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Rock-hurler"
+          },
+          "ability": {
+            "name": "Humongous Strides",
+            "description": "This gargant positively bounds across the battlefield, their extreme step length helping them close with the enemy in double-quick time. Effect: Add 1 to charge rolls for your general.",
+            "timing": "Passive",
+            "frequency": "N/A",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Hungry Gobbler",
+      "type": "Artefact of Power",
+      "timing": "End of Any Turn",
+      "frequency": "N/A",
+      "description": "This gargant wolfs down the smashed corpses or mashed-but-still-living bodies of anyone they can get their huge hands on. Effect: If any enemy models were slain by your general’s combat attacks this turn, Heal (D3) your general.",
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Rock-hurler"
+          },
+          "ability": {
+            "name": "Hungry Gobbler",
+            "description": "This gargant wolfs down the smashed corpses or mashed-but-still-living bodies of anyone they can get their huge hands on. Effect: If any enemy models were slain by your general’s combat attacks this turn, Heal (D3) your general.",
+            "timing": "End of Any Turn",
+            "frequency": "N/A",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    }
+  ],
+  "units": [
+    {
+      "name": "Rock-hurler",
+      "backgroundPosition": 50,
+      "stats": { "move": "8\"", "health": 12, "control": 5, "save": "5+" },
+      "rangedWeapons": [
+        { "name": "Hurlin’ Rocks", "range": "12\"", "attacks": 3, "hit": "4+", "wound": "2+", "rend": 1, "damage": "D3" }
+      ],
+      "meleeWeapons": [
+        { "name": "Massive Club and Rocks", "attacks": 4, "hit": "4+", "wound": "2+", "rend": 1, "damage": 2 },
+        { "name": "’Eadbutt", "attacks": 1, "hit": "4+", "wound": "2+", "rend": 2, "damage": 3 }
+      ],
+      "abilities": [
+        {
+          "name": "Drop, Toss or Roll",
+          "type": "Ability",
+          "timing": "Your Shooting Phase",
+          "frequency": "N/A",
+          "description": "These gargants have learnt that if you hurl your rock in specific ways, more enemies go ‘squish’ – and it’s funnier to boot. Effect: Pick 1 of the following effects to apply to this unit for the rest of the turn. You cannot pick the same effect to apply to any other friendly units this turn. Drop: This unit’s ranged weapons have Shoot in Combat. Toss: Add 6\" to the Range characteristic of this unit’s ranged weapons. Roll: Add 1 to hit rolls for this unit’s shooting attacks."
+        }
+      ],
+      "keywords": ["MONSTER", "REINFORCEMENTS"]
+    }
+  ]
+}

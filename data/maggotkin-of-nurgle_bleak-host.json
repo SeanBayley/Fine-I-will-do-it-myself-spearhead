@@ -1,0 +1,230 @@
+{
+  "factionName": "Maggotkin of Nurgle",
+  "factionId": "maggotkin-of-nurgle",
+  "spearheadName": "Bleak Host",
+  "spearheadId": "bleak-host",
+  "lore": "<h2>Bleak Host</h2><p>The Plague God’s Bleak Hosts travel the length and breadth of the realms, ensuring his servants are spreading his virulent blessings. Under the strict command of their daemonic leader, known as a Spoilpox Scrivener, they shamble into battle to overwhelm their foes, couched in clouds of flies and the stench of decay. The tang of despair drives the swing of their weapons and widens their rictus grins ever further.</p><p>Though the Spoilpox Scrivener is a harsh taskmaster, the tactics they employ are wickedly effective. Pusgoyle Blightlords are sent ahead to break enemy lines, scything through formations of foot soldiers as their Rot Flies drive diseased stingers and fangs into any that dare approach. By the time these bloated behemoths are forced back, it is too late to stymie the shuffling waves of Plaguebearers. Each daemon is nightmare vision of what awaits the victims of Nurgle’s Rot, surrounded by swarms of insects and brandishing a sword ridden with supernaturally virulent diseases. Alongside them march the Blightkings, mortals swollen with the Grandfather’s blessings. Each can withstand tremendous punishment to their corpulent forms whilst swinging weapons with enough strength to crush their foes utterly. The Spoilpox Scrivener hangs back to direct the heaving masses, but woe betide those who draw near, for they are struck down by the tallymaster’s distended maw.</p><p><em>‘Seven strikes for seven foes. Bless them with disease and woes.’</em></p><p>– Spoilpox Scrivener Bloscus the Bloodless</p>",
+  "spearheadComposition": [
+    "General: 1 Spoilpox Scrivener",
+    "Units:",
+    "1 Pusgoyle Blightlord",
+    "1 Pusgoyle Blightlord",
+    "5 Putrid Blightkings",
+    "5 Plaguebearers",
+    "5 Plaguebearers"
+  ],
+  "armyRules": [
+    {
+      "name": "Daemonic Summoning",
+      "type": "Battle Trait",
+      "timing": "Your Movement Phase",
+      "frequency": "N/A",
+      "description": "The scions of Nurgle enter the battlefield through rifts torn in reality. Effect: Set up this unit anywhere on the battlefield more than 6\" from all enemy units."
+    },
+    {
+      "name": "Diseased",
+      "type": "Battle Trait",
+      "timing": "Passive",
+      "frequency": "N/A",
+      "description": "Each of the Maggotkin is a walking vector of diseases that ravage both body and spirit. Effect: Each time an attack made by a friendly model scores a critical hit, you receive 1 disease point, to a maximum of 7."
+    },
+    {
+      "name": "Nurgle’s Embrace",
+      "type": "Battle Trait",
+      "timing": "End of Any Turn",
+      "frequency": "N/A",
+      "description": "The Grandfather’s generosity proves overwhelming for many... Effect: Spend any number of your disease points. For each disease point you spend, pick an enemy unit that is in combat with any of your units and roll a dice. On a 5+, inflict 1 mortal damage on that unit (you can pick the same enemy unit more than once)."
+    }
+  ],
+  "regimentAbilities": [
+    {
+      "name": "Locus of Fecundity",
+      "type": "Regiment Ability",
+      "timing": "Your Hero Phase",
+      "frequency": "Once Per Phase",
+      "description": "Nurgle bestows a blessing of bountiful regrowth upon his children. Declare: Pick a friendly unit. Effect: Heal (D3) that unit."
+    },
+    {
+      "name": "Infested with Wonders",
+      "type": "Regiment Ability",
+      "timing": "Passive",
+      "frequency": "N/A",
+      "description": "These foul warriors invite the most horrific and repulsive diseases into their flesh, and they cannot wait to share them. Effect: Each time a friendly model is slain, before it is removed from play, you can pick an enemy unit within 1\" of it and roll a dice. On a 4+, inflict 1 mortal damage on that unit."
+    }
+  ],
+  "enhancements": [
+    {
+      "name": "Summoner of Plaguebearers",
+      "type": "Artefact of Power",
+      "timing": "End of Any Turn",
+      "frequency": "N/A",
+      "description": "Channelling a link to the Realm of Chaos, the Spoilpox Scrivener brings forth more minions. Declare: Pick a friendly Plaguebearers unit wholly within 14\" of your general. Effect: Return 1 slain model to that unit.",
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Spoilpox Scrivener"
+          },
+          "ability": {
+            "name": "Summoner of Plaguebearers",
+            "description": "Channelling a link to the Realm of Chaos, the Spoilpox Scrivener brings forth more minions. Declare: Pick a friendly Plaguebearers unit wholly within 14\" of your general. Effect: Return 1 slain model to that unit.",
+            "timing": "End of Any Turn",
+            "frequency": "N/A",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Gardener of Nurgle",
+      "type": "Artefact of Power",
+      "timing": "Your Movement Phase",
+      "frequency": "N/A",
+      "description": "This daemon seeks to expand the borders of Nurgle’s Garden. Declare: If your general is contesting an objective not contested by any enemy models, roll a dice. Effect: On a 3+, that objective is considered by you to be desecrated. Friendly units have Ward (4+) while they are contesting a desecrated objective. If your opponent gains control of a desecrated objective, it is no longer desecrated.",
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Spoilpox Scrivener"
+          },
+          "ability": {
+            "name": "Gardener of Nurgle",
+            "description": "This daemon seeks to expand the borders of Nurgle’s Garden. Declare: If your general is contesting an objective not contested by any enemy models, roll a dice. Effect: On a 3+, that objective is considered by you to be desecrated. Friendly units have Ward (4+) while they are contesting a desecrated objective. If your opponent gains control of a desecrated objective, it is no longer desecrated.",
+            "timing": "Your Movement Phase",
+            "frequency": "N/A",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Pestilent Breath",
+      "type": "Artefact of Power",
+      "timing": "Your Shooting Phase",
+      "frequency": "N/A",
+      "description": "This Spoilpox Scrivener has breath so foul that it can stun a full-grown rhinox. Declare: Pick an enemy unit within 7\" of your general and roll a dice for each model in that unit. Effect: For each 5+, inflict 1 mortal damage on that unit.",
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Spoilpox Scrivener"
+          },
+          "ability": {
+            "name": "Pestilent Breath",
+            "description": "This Spoilpox Scrivener has breath so foul that it can stun a full-grown rhinox. Declare: Pick an enemy unit within 7\" of your general and roll a dice for each model in that unit. Effect: For each 5+, inflict 1 mortal damage on that unit.",
+            "timing": "Your Shooting Phase",
+            "frequency": "N/A",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Gift of Febrile Frenzy",
+      "type": "Artefact of Power",
+      "timing": "Any Combat Phase",
+      "frequency": "Once Per Battle",
+      "description": "A reeking miasma rises around the daemon Herald that drives nearby followers into a wild delirium. Effect: Until the end of the phase, add 1 to the Attacks characteristic of melee weapons used by friendly units while they are wholly within 7\" of your general.",
+      "usage": {
+        "max_uses": 1,
+        "reset_period": "per_battle"
+      },
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Spoilpox Scrivener"
+          },
+          "ability": {
+            "name": "Gift of Febrile Frenzy",
+            "description": "A reeking miasma rises around the daemon Herald that drives nearby followers into a wild delirium. Effect: Until the end of the phase, add 1 to the Attacks characteristic of melee weapons used by friendly units while they are wholly within 7\" of your general.",
+            "timing": "Any Combat Phase",
+            "frequency": "Once Per Battle",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    }
+  ],
+  "units": [
+    {
+      "name": "Spoilpox Scrivener",
+      "backgroundPosition": 50,
+      "stats": { "move": "4\"", "health": 5, "control": 2, "save": "5+" },
+      "rangedWeapons": [
+        { "name": "Disgusting Sneezes", "range": "7\"", "attacks": "D6", "hit": "2+", "wound": "4+", "rend": "-", "damage": 1, "abilities": [{ "name": "Shoot in Combat", "description": "This weapon can be used to shoot even while this unit is in combat." }] }
+      ],
+      "meleeWeapons": [
+        { "name": "Distended Maw", "attacks": 3, "hit": "4+", "wound": "3+", "rend": 1, "damage": 2 }
+      ],
+      "abilities": [
+        {
+          "name": "Keep Counting, I’m Watching You",
+          "type": "Ability",
+          "timing": "Your Hero Phase",
+          "frequency": "N/A",
+          "description": "Spoilpox Scriveners are responsible for making sure that the Plaguebearers of the tallybands do not shirk their duties. Declare: Pick a friendly Plaguebearers unit wholly within 14\" of this unit to be the target. Effect: Pick 1 of the following. The effect lasts until the start of your next turn. Tally of Blows: Add 1 to the Attacks characteristic of the target unit’s melee weapons. Recorded Stamina: Add 1 to save rolls for the target unit."
+        }
+      ],
+      "keywords": ["HERO", "INFANTRY", "WARD (5+)"]
+    },
+    {
+      "name": "Pusgoyle Blightlord",
+      "backgroundPosition": 50,
+      "stats": { "move": "8\"", "health": 8, "control": 2, "save": "4+" },
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        { "name": "Blighted Scythe", "attacks": 3, "hit": "3+", "wound": "3+", "rend": 2, "damage": 1 },
+        { "name": "Rot Fly’s Mouthparts and Sting", "attacks": 6, "hit": "4+", "wound": "2+", "rend": "-", "damage": 1, "abilities": [{ "name": "Companion", "description": "Unless otherwise specified, attacks made by this weapon cannot get an improvement to their hit, wound or weapon characteristics." }] }
+      ],
+      "abilities": [
+        {
+          "name": "Wrack and Ruin",
+          "type": "Ability",
+          "timing": "Any Charge Phase",
+          "frequency": "N/A",
+          "description": "Mortal Maggotkin who ride Rot Flies act as brutal linebreakers, using their sheer bulk to smash enemy formations asunder. Declare: If this unit charged this phase, pick an enemy unit within 1\" of it to be the target and roll a dice. Effect: On a 2+, inflict D3 mortal damage on the target."
+        }
+      ],
+      "keywords": ["CAVALRY", "FLY", "WARD (5+)"]
+    },
+    {
+      "name": "Putrid Blightkings",
+      "backgroundPosition": 50,
+      "stats": { "move": "4\"", "health": 3, "control": 1, "save": "3+" },
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        { "name": "Blighted Weapon", "attacks": 4, "hit": "3+", "wound": "3+", "rend": 1, "damage": 1 }
+      ],
+      "abilities": [
+        {
+          "name": "Relentless Attackers",
+          "type": "Ability",
+          "timing": "End of Any Turn",
+          "frequency": "N/A",
+          "description": "Blightkings grind through the battlelines of lesser foes, shattering their morale and hacking down the stunned survivors with contemptuous ease. Declare: Pick an enemy Infantry unit in combat with this unit to be the target and roll a dice for each model in this unit that is within the target unit’s combat range. Effect: For each roll that exceeds the target’s Health characteristic, inflict 1 mortal damage on it."
+        }
+      ],
+      "keywords": ["INFANTRY", "WARD (5+)"]
+    },
+    {
+      "name": "Plaguebearers",
+      "backgroundPosition": 50,
+      "stats": { "move": "4\"", "health": 2, "control": 1, "save": "6+" },
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        { "name": "Plaguesword", "attacks": 1, "hit": "4+", "wound": "3+", "rend": "-", "damage": 1, "abilities": [{ "name": "Crit (Mortal)", "description": "If you roll a Critical Hit when attacking with this weapon, that attack inflicts mortal damage on the target equal to the weapon’s Damage characteristic, instead of the normal damage." }] }
+      ],
+      "abilities": [
+        {
+          "name": "Cloud of Flies",
+          "type": "Ability",
+          "timing": "Passive",
+          "frequency": "N/A",
+          "description": "Plaguebearer tallybands are surrounded at all times by blinding swarms of daemon-flies. Effect: Subtract 1 from hit rolls for shooting attacks that target this unit."
+        }
+      ],
+      "keywords": ["INFANTRY", "WARD (5+)"]
+    }
+  ]
+}

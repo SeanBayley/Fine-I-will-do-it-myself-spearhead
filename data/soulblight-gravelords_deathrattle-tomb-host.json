@@ -1,0 +1,239 @@
+{
+  "factionName": "Soulblight Gravelords",
+  "factionId": "soulblight-gravelords",
+  "spearheadName": "Deathrattle Tomb Host",
+  "spearheadId": "deathrattle-tomb-host",
+  "lore": "<h2>Deathrattle Tomb Host</h2><p>The dead march upon the lands of the living, and they will not stop until all resistance has been crushed beneath their timeworn boots. Rank after rank of fleshless spearmen and tomb champions advance under the baleful gaze of their Wight King master, each of them driven by a soulless imperative to conquer and kill.</p><p>The military might of the barrow kingdoms is exemplified by the Deathrattle Tomb Hosts. These armies are raised when a Wight King’s entire barrow kingdom is emptied for war, its undead citizenry taking up blades and spears at the unspoken command of their eternal overlord. Deathrattle Skeletons are many in number, so flushed with necromantic energy that even when shattered by an axe or hammer they can reconstitute. Broken bones knit together and skulls reattach as these passionless killing machines rise once more, and their horrified foes find themselves helplessly embroiled in a battle of attrition they cannot win. These doomed souls are easy prey for units of elite Barrow Guard and the heavy cavalry known as Barrow Knights, who charge into their exposed flanks to sow terror and death.</p>",
+  "spearheadComposition": [
+    "General: 1 Wight King",
+    "Units:",
+    "10 Barrow Guard",
+    "5 Barrow Knights",
+    "10 Deathrattle Skeletons",
+    "10 Deathrattle Skeletons"
+  ],
+  "armyRules": [
+    {
+      "name": "The Unquiet Dead",
+      "type": "Battle Trait",
+      "timing": "Passive",
+      "frequency": "N/A",
+      "description": "Animated by necromancy, the undead rise from their graves, balefire eyes blazing with dark purpose. One of your Deathrattle Skeletons units is not set up during the deployment phase. Instead, from the third battle round onwards, it can use the following ability:"
+    },
+    {
+      "name": "The Rising Dead",
+      "type": "Battle Trait",
+      "timing": "Your Movement Phase",
+      "frequency": "Once Per Battle (Army)",
+      "description": "Clawing their way through the soil and rock, more undead warriors join the fight. Effect: Set up this unit anywhere on the battlefield wholly within 3\" of a battlefield edge and more than 6\" from all enemy units.",
+      "usage": {
+        "max_uses": 1,
+        "reset_period": "per_battle"
+      }
+    },
+    {
+      "name": "Aura of Antiquity",
+      "type": "Battle Trait",
+      "timing": "Your Combat Phase",
+      "frequency": "Once Per Turn (Army)",
+      "description": "Prolonged exposure to the necrotic energies that animate these Deathrattle warriors can cause the equipment of their foes to corrode and crumble with unnatural speed. Declare: Pick an enemy unit in combat with any friendly units to be the target. Effect: Roll a dice. On a 3+, subtract 1 from the Rend characteristic of the target’s melee weapons until the start of your next turn.",
+      "usage": {
+        "max_uses": 1,
+        "reset_period": "per_turn"
+      }
+    }
+  ],
+  "regimentAbilities": [
+    {
+      "name": "Overwhelming Hordes",
+      "type": "Regiment Ability",
+      "timing": "Passive",
+      "frequency": "N/A",
+      "description": "The relentless advance of these skeletal undead can overwhelm even the most tenacious resistance. Effect: Add 1 to wound rolls for combat attacks made by friendly non-HERO units that target a unit that has fewer models than the attacking unit."
+    },
+    {
+      "name": "Deathmarch",
+      "type": "Regiment Ability",
+      "timing": "Your Hero Phase",
+      "frequency": "Once Per Turn (Army)",
+      "description": "With rusted armour clattering, the skeletons advance in eerie lockstep, unburdened by pain or doubt. Declare: Pick a friendly non-HERO unit that is not in combat to be the target. Effect: For the rest of the turn, add 1\" to the target’s Move characteristic and add 3 to its control score.",
+      "usage": {
+        "max_uses": 1,
+        "reset_period": "per_turn"
+      }
+    }
+  ],
+  "enhancements": [
+    {
+      "name": "Shyishan Blade",
+      "type": "Artefact of Power",
+      "timing": "Passive",
+      "frequency": "N/A",
+      "description": "Sorcerous shadows dance across the deadly sharp edge of this obsidian sword. Effect: The Rend characteristic of your general’s Baleful Tomb Blade is 2.",
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Wight King"
+          },
+          "ability": {
+            "name": "Shyishan Blade",
+            "description": "Sorcerous shadows dance across the deadly sharp edge of this obsidian sword. Effect: The Rend characteristic of your general’s Baleful Tomb Blade is 2.",
+            "timing": "Passive",
+            "frequency": "N/A",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Stolen Animus",
+      "type": "Artefact of Power",
+      "timing": "Passive",
+      "frequency": "N/A",
+      "description": "This Wight King draws their unholy vitality from spilling blood in great measure. Effect: Each time your general scores a critical hit, Heal (2) your general after the Attack ability has been resolved.",
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Wight King"
+          },
+          "ability": {
+            "name": "Stolen Animus",
+            "description": "This Wight King draws their unholy vitality from spilling blood in great measure. Effect: Each time your general scores a critical hit, Heal (2) your general after the Attack ability has been resolved.",
+            "timing": "Passive",
+            "frequency": "N/A",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Propelled by Hate",
+      "type": "Artefact of Power",
+      "timing": "Your Charge Phase",
+      "frequency": "N/A",
+      "description": "This warrior’s insatiable urge to slaughter the enemies of Nagash drives their deathless soldiers forward with sudden haste. Declare: Pick another friendly unit wholly within 12\" of your general to be the target. Effect: You can re-roll charge rolls for the target for the rest of the turn.",
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Wight King"
+          },
+          "ability": {
+            "name": "Propelled by Hate",
+            "description": "This warrior’s insatiable urge to slaughter the enemies of Nagash drives their deathless soldiers forward with sudden haste. Declare: Pick another friendly unit wholly within 12\" of your general to be the target. Effect: You can re-roll charge rolls for the target for the rest of the turn.",
+            "timing": "Your Charge Phase",
+            "frequency": "N/A",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Soul-Drain Pendant",
+      "type": "Artefact of Power",
+      "timing": "Any Combat Phase",
+      "frequency": "Once Per Battle",
+      "description": "When the cursed words of awakening are uttered, this amethyst pendant saps the vigour of the living. Declare: Pick an enemy unit in combat with your general to be the target. Effect: Roll a dice. On a 2+, the target has Strike-last for the rest of the turn.",
+      "usage": {
+        "max_uses": 1,
+        "reset_period": "per_battle"
+      },
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Wight King"
+          },
+          "ability": {
+            "name": "Soul-Drain Pendant",
+            "description": "When the cursed words of awakening are uttered, this amethyst pendant saps the vigour of the living. Declare: Pick an enemy unit in combat with your general to be the target. Effect: Roll a dice. On a 2+, the target has Strike-last for the rest of the turn.",
+            "timing": "Any Combat Phase",
+            "frequency": "Once Per Battle",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    }
+  ],
+  "units": [
+    {
+      "name": "Wight King",
+      "backgroundPosition": 50,
+      "stats": { "move": "4\"", "health": 5, "control": 2, "save": "3+" },
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        { "name": "Baleful Tomb Blade", "attacks": 5, "hit": "4+", "wound": "3+", "rend": 1, "damage": 2, "abilities": [{ "name": "Crit (Mortal)", "description": "If you roll a Critical Hit when attacking with this weapon, that attack inflicts mortal damage on the target equal to the weapon's Damage characteristic, instead of the normal damage." }] }
+      ],
+      "abilities": [
+        {
+          "name": "King of Shambling Bones",
+          "type": "Ability",
+          "timing": "Your Hero Phase",
+          "frequency": "N/A",
+          "description": "In the presence of their sovereign, the footsoldiers of the Deathrattle kingdoms assume a sliver of their former warlike vigour. Declare: Pick a friendly Deathrattle unit wholly within 12\" of this unit to be the target. Effect: Roll a dice. On a 2+, add 1 to hit rolls for combat attacks made by the target for the rest of the turn."
+        }
+      ],
+      "keywords": ["HERO", "INFANTRY", "WARD (6+)"]
+    },
+    {
+      "name": "Barrow Guard",
+      "backgroundPosition": 50,
+      "stats": { "move": "4\"", "health": 1, "control": 1, "save": "4+" },
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        { "name": "Wight Blade", "attacks": 2, "hit": "4+", "wound": "3+", "rend": 1, "damage": 1, "abilities": [{ "name": "Crit (Mortal)", "description": "If you roll a Critical Hit when attacking with this weapon, that attack inflicts mortal damage on the target equal to the weapon's Damage characteristic, instead of the normal damage." }] }
+      ],
+      "abilities": [
+        {
+          "name": "Guardians of the King",
+          "type": "Ability",
+          "timing": "Passive",
+          "frequency": "N/A",
+          "description": "The Barrow Guard stand alongside the liege lord to whom they are bound. Effect: While your general is within this unit’s combat range, both this unit and your general have Ward (5+)."
+        }
+      ],
+      "keywords": ["INFANTRY", "WARD (6+)"]
+    },
+    {
+      "name": "Barrow Knights",
+      "backgroundPosition": 50,
+      "stats": { "move": "10\"", "health": 3, "control": 1, "save": "4+" },
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        { "name": "Barrow Lance", "attacks": 2, "hit": "4+", "wound": "3+", "rend": 1, "damage": 1, "abilities": [{ "name": "Crit (Mortal)", "description": "If you roll a Critical Hit when attacking with this weapon, that attack inflicts mortal damage on the target equal to the weapon's Damage characteristic, instead of the normal damage." }, { "name": "Charge (+1 Damage)", "description": "Add 1 to the Damage characteristic of this weapon if this unit charged this turn." }] },
+        { "name": "Skeletal Steed's Hooves and Teeth", "attacks": 2, "hit": "5+", "wound": "3+", "rend": "-", "damage": 1, "abilities": [{ "name": "Companion", "description": "Unless otherwise specified, attacks made by this weapon cannot get an improvement to their hit, wound or weapon characteristics." }] }
+      ],
+      "abilities": [
+        {
+          "name": "Cursed to Rise Once More",
+          "type": "Ability",
+          "timing": "End of Your Turn",
+          "frequency": "N/A",
+          "description": "Necrotic flames wreathe the shattered remains of an undead knight, compelling them to rejoin the battle. Effect: You can return 1 slain model to this unit."
+        }
+      ],
+      "keywords": ["CAVALRY", "WARD (6+)"]
+    },
+    {
+      "name": "Deathrattle Skeletons",
+      "backgroundPosition": 50,
+      "stats": { "move": "4\"", "health": 1, "control": 1, "save": "5+" },
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        { "name": "Ancient Weapon", "attacks": 2, "hit": "4+", "wound": "4+", "rend": "-", "damage": 1 }
+      ],
+      "abilities": [
+        {
+          "name": "Skeleton Legion",
+          "type": "Ability",
+          "timing": "End of Any Turn",
+          "frequency": "N/A",
+          "description": "As necromantic energies blanket the battlefield, long-dead warriors stagger to their feet once more, eye sockets aglow with killing light. Effect: You can return D3 slain models to this unit."
+        }
+      ],
+      "keywords": ["INFANTRY", "WARD (6+)"]
+    }
+  ]
+}

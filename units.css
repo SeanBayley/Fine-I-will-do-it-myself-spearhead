@@ -3099,10 +3099,58 @@ details.phase-section > summary:hover {
     box-shadow: 0 18px 36px rgba(0,0,0,0.45), 0 0 12px rgba(15, 118, 110, 0.3);
 }
 
+.nighthaunt .start-game-btn,
+.nighthaunt .next-phase-btn {
+    background: linear-gradient(135deg, rgba(103, 232, 249, 0.08), rgba(255,255,255,0.03));
+    border: 1px solid rgba(103, 232, 249, 0.35);
+    color: var(--text-color);
+    box-shadow: 0 10px 24px rgba(0,0,0,0.35);
+    transition: transform 180ms ease, box-shadow 200ms ease, border-color 200ms ease;
+}
+
+.nighthaunt .start-game-btn:hover,
+.nighthaunt .next-phase-btn:hover {
+    border-color: rgba(103, 232, 249, 0.7);
+    transform: translateY(-2px);
+    box-shadow: 0 18px 36px rgba(0,0,0,0.45), 0 0 12px rgba(103, 232, 249, 0.3);
+}
+
+.maggotkin-of-nurgle .start-game-btn,
+.maggotkin-of-nurgle .next-phase-btn {
+    background: linear-gradient(135deg, rgba(163, 166, 53, 0.08), rgba(255,255,255,0.03));
+    border: 1px solid rgba(163, 166, 53, 0.35);
+    color: var(--text-color);
+    box-shadow: 0 10px 24px rgba(0,0,0,0.35);
+    transition: transform 180ms ease, box-shadow 200ms ease, border-color 200ms ease;
+}
+
+.maggotkin-of-nurgle .start-game-btn:hover,
+.maggotkin-of-nurgle .next-phase-btn:hover {
+    border-color: rgba(163, 166, 53, 0.7);
+    transform: translateY(-2px);
+    box-shadow: 0 18px 36px rgba(0,0,0,0.45), 0 0 12px rgba(163, 166, 53, 0.3);
+}
+
+.soulblight-gravelords .start-game-btn,
+.soulblight-gravelords .next-phase-btn {
+    background: linear-gradient(135deg, rgba(157, 23, 77, 0.08), rgba(255,255,255,0.03));
+    border: 1px solid rgba(157, 23, 77, 0.35);
+    color: var(--text-color);
+    box-shadow: 0 10px 24px rgba(0,0,0,0.35);
+    transition: transform 180ms ease, box-shadow 200ms ease, border-color 200ms ease;
+}
+
+.soulblight-gravelords .start-game-btn:hover,
+.soulblight-gravelords .next-phase-btn:hover {
+    border-color: rgba(157, 23, 77, 0.7);
+    transform: translateY(-2px);
+    box-shadow: 0 18px 36px rgba(0,0,0,0.45), 0 0 12px rgba(157, 23, 77, 0.3);
+}
+
 .orruk-warclans .start-game-btn,
 .orruk-warclans .next-phase-btn {
-    background: linear-gradient(135deg, rgba(255, 0, 0, 0.08), rgba(255,255,255,0.03));
-    border: 1px solid rgba(255, 0, 0, 0.35);
+    background: linear-gradient(135deg, rgba(132, 204, 22, 0.08), rgba(255,255,255,0.03));
+    border: 1px solid rgba(132, 204, 22, 0.35);
     color: var(--text-color);
     box-shadow: 0 10px 24px rgba(0,0,0,0.35);
     transition: transform 180ms ease, box-shadow 200ms ease, border-color 200ms ease;
@@ -3110,9 +3158,201 @@ details.phase-section > summary:hover {
 
 .orruk-warclans .start-game-btn:hover,
 .orruk-warclans .next-phase-btn:hover {
-    border-color: rgba(255, 0, 0, 0.7);
+    border-color: rgba(132, 204, 22, 0.7);
     transform: translateY(-2px);
-    box-shadow: 0 18px 36px rgba(0,0,0,0.45), 0 0 12px rgba(255, 0, 0, 0.3);
+    box-shadow: 0 18px 36px rgba(0,0,0,0.45), 0 0 12px rgba(132, 204, 22, 0.3);
+}
+
+.ogor-mawtribes .start-game-btn,
+.ogor-mawtribes .next-phase-btn {
+    background: linear-gradient(135deg, rgba(180, 83, 9, 0.08), rgba(255,255,255,0.03));
+    border: 1px solid rgba(180, 83, 9, 0.35);
+    color: var(--text-color);
+    box-shadow: 0 10px 24px rgba(0,0,0,0.35);
+    transition: transform 180ms ease, box-shadow 200ms ease, border-color 200ms ease;
+}
+
+.ogor-mawtribes .start-game-btn:hover,
+.ogor-mawtribes .next-phase-btn:hover {
+    border-color: rgba(180, 83, 9, 0.7);
+    transform: translateY(-2px);
+    box-shadow: 0 18px 36px rgba(0,0,0,0.45), 0 0 12px rgba(180, 83, 9, 0.3);
+}
+
+.blades-of-khorne .start-game-btn,
+.blades-of-khorne .next-phase-btn {
+    background: linear-gradient(135deg, rgba(220, 38, 38, 0.08), rgba(255,255,255,0.03));
+    border: 1px solid rgba(220, 38, 38, 0.35);
+    color: var(--text-color);
+    box-shadow: 0 10px 24px rgba(0,0,0,0.35);
+    transition: transform 180ms ease, box-shadow 200ms ease, border-color 200ms ease;
+}
+
+.blades-of-khorne .start-game-btn:hover,
+.blades-of-khorne .next-phase-btn:hover {
+    border-color: rgba(220, 38, 38, 0.7);
+    transform: translateY(-2px);
+    box-shadow: 0 18px 36px rgba(0,0,0,0.45), 0 0 12px rgba(220, 38, 38, 0.3);
+}
+
+.lumineth-realm-lords .start-game-btn,
+.lumineth-realm-lords .next-phase-btn {
+    background: linear-gradient(135deg, rgba(253, 230, 138, 0.08), rgba(255,255,255,0.03));
+    border: 1px solid rgba(253, 230, 138, 0.35);
+    color: var(--text-color);
+    box-shadow: 0 10px 24px rgba(0,0,0,0.35);
+    transition: transform 180ms ease, box-shadow 200ms ease, border-color 200ms ease;
+}
+
+.lumineth-realm-lords .start-game-btn:hover,
+.lumineth-realm-lords .next-phase-btn:hover {
+    border-color: rgba(253, 230, 138, 0.7);
+    transform: translateY(-2px);
+    box-shadow: 0 18px 36px rgba(0,0,0,0.45), 0 0 12px rgba(253, 230, 138, 0.3);
+}
+
+.flesh-eater-courts .start-game-btn,
+.flesh-eater-courts .next-phase-btn {
+    background: linear-gradient(135deg, rgba(212, 165, 165, 0.08), rgba(255,255,255,0.03));
+    border: 1px solid rgba(212, 165, 165, 0.35);
+    color: var(--text-color);
+    box-shadow: 0 10px 24px rgba(0,0,0,0.35);
+    transition: transform 180ms ease, box-shadow 200ms ease, border-color 200ms ease;
+}
+
+.flesh-eater-courts .start-game-btn:hover,
+.flesh-eater-courts .next-phase-btn:hover {
+    border-color: rgba(212, 165, 165, 0.7);
+    transform: translateY(-2px);
+    box-shadow: 0 18px 36px rgba(0,0,0,0.45), 0 0 12px rgba(212, 165, 165, 0.3);
+}
+
+.slaves-to-darkness .start-game-btn,
+.slaves-to-darkness .next-phase-btn {
+    background: linear-gradient(135deg, rgba(100, 116, 139, 0.08), rgba(255,255,255,0.03));
+    border: 1px solid rgba(100, 116, 139, 0.35);
+    color: var(--text-color);
+    box-shadow: 0 10px 24px rgba(0,0,0,0.35);
+    transition: transform 180ms ease, box-shadow 200ms ease, border-color 200ms ease;
+}
+
+.slaves-to-darkness .start-game-btn:hover,
+.slaves-to-darkness .next-phase-btn:hover {
+    border-color: rgba(100, 116, 139, 0.7);
+    transform: translateY(-2px);
+    box-shadow: 0 18px 36px rgba(0,0,0,0.45), 0 0 12px rgba(100, 116, 139, 0.3);
+}
+
+.kharadron-overlords .start-game-btn,
+.kharadron-overlords .next-phase-btn {
+    background: linear-gradient(135deg, rgba(14, 165, 233, 0.08), rgba(255,255,255,0.03));
+    border: 1px solid rgba(14, 165, 233, 0.35);
+    color: var(--text-color);
+    box-shadow: 0 10px 24px rgba(0,0,0,0.35);
+    transition: transform 180ms ease, box-shadow 200ms ease, border-color 200ms ease;
+}
+
+.kharadron-overlords .start-game-btn:hover,
+.kharadron-overlords .next-phase-btn:hover {
+    border-color: rgba(14, 165, 233, 0.7);
+    transform: translateY(-2px);
+    box-shadow: 0 18px 36px rgba(0,0,0,0.45), 0 0 12px rgba(14, 165, 233, 0.3);
+}
+
+.hedonites-of-slaanesh .start-game-btn,
+.hedonites-of-slaanesh .next-phase-btn {
+    background: linear-gradient(135deg, rgba(217, 70, 239, 0.08), rgba(255,255,255,0.03));
+    border: 1px solid rgba(217, 70, 239, 0.35);
+    color: var(--text-color);
+    box-shadow: 0 10px 24px rgba(0,0,0,0.35);
+    transition: transform 180ms ease, box-shadow 200ms ease, border-color 200ms ease;
+}
+
+.hedonites-of-slaanesh .start-game-btn:hover,
+.hedonites-of-slaanesh .next-phase-btn:hover {
+    border-color: rgba(217, 70, 239, 0.7);
+    transform: translateY(-2px);
+    box-shadow: 0 18px 36px rgba(0,0,0,0.45), 0 0 12px rgba(217, 70, 239, 0.3);
+}
+
+.khazalite-holds .start-game-btn,
+.khazalite-holds .next-phase-btn {
+    background: linear-gradient(135deg, rgba(202, 138, 4, 0.08), rgba(255,255,255,0.03));
+    border: 1px solid rgba(202, 138, 4, 0.35);
+    color: var(--text-color);
+    box-shadow: 0 10px 24px rgba(0,0,0,0.35);
+    transition: transform 180ms ease, box-shadow 200ms ease, border-color 200ms ease;
+}
+
+.khazalite-holds .start-game-btn:hover,
+.khazalite-holds .next-phase-btn:hover {
+    border-color: rgba(202, 138, 4, 0.7);
+    transform: translateY(-2px);
+    box-shadow: 0 18px 36px rgba(0,0,0,0.45), 0 0 12px rgba(202, 138, 4, 0.3);
+}
+
+.sons-of-behemat .start-game-btn,
+.sons-of-behemat .next-phase-btn {
+    background: linear-gradient(135deg, rgba(168, 162, 158, 0.08), rgba(255,255,255,0.03));
+    border: 1px solid rgba(168, 162, 158, 0.35);
+    color: var(--text-color);
+    box-shadow: 0 10px 24px rgba(0,0,0,0.35);
+    transition: transform 180ms ease, box-shadow 200ms ease, border-color 200ms ease;
+}
+
+.sons-of-behemat .start-game-btn:hover,
+.sons-of-behemat .next-phase-btn:hover {
+    border-color: rgba(168, 162, 158, 0.7);
+    transform: translateY(-2px);
+    box-shadow: 0 18px 36px rgba(0,0,0,0.45), 0 0 12px rgba(168, 162, 158, 0.3);
+}
+
+.gloomspite-gitz .start-game-btn,
+.gloomspite-gitz .next-phase-btn {
+    background: linear-gradient(135deg, rgba(234, 179, 8, 0.08), rgba(255,255,255,0.03));
+    border: 1px solid rgba(234, 179, 8, 0.35);
+    color: var(--text-color);
+    box-shadow: 0 10px 24px rgba(0,0,0,0.35);
+    transition: transform 180ms ease, box-shadow 200ms ease, border-color 200ms ease;
+}
+
+.gloomspite-gitz .start-game-btn:hover,
+.gloomspite-gitz .next-phase-btn:hover {
+    border-color: rgba(234, 179, 8, 0.7);
+    transform: translateY(-2px);
+    box-shadow: 0 18px 36px rgba(0,0,0,0.45), 0 0 12px rgba(234, 179, 8, 0.3);
+}
+
+.fyreslayers .start-game-btn,
+.fyreslayers .next-phase-btn {
+    background: linear-gradient(135deg, rgba(249, 115, 22, 0.08), rgba(255,255,255,0.03));
+    border: 1px solid rgba(249, 115, 22, 0.35);
+    color: var(--text-color);
+    box-shadow: 0 10px 24px rgba(0,0,0,0.35);
+    transition: transform 180ms ease, box-shadow 200ms ease, border-color 200ms ease;
+}
+
+.fyreslayers .start-game-btn:hover,
+.fyreslayers .next-phase-btn:hover {
+    border-color: rgba(249, 115, 22, 0.7);
+    transform: translateY(-2px);
+    box-shadow: 0 18px 36px rgba(0,0,0,0.45), 0 0 12px rgba(249, 115, 22, 0.3);
+}
+
+.disciples-of-tzeentch .start-game-btn,
+.disciples-of-tzeentch .next-phase-btn {
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.08), rgba(255,255,255,0.03));
+    border: 1px solid rgba(99, 102, 241, 0.35);
+    color: var(--text-color);
+    box-shadow: 0 10px 24px rgba(0,0,0,0.35);
+    transition: transform 180ms ease, box-shadow 200ms ease, border-color 200ms ease;
+}
+
+.disciples-of-tzeentch .start-game-btn:hover,
+.disciples-of-tzeentch .next-phase-btn:hover {
+    border-color: rgba(99, 102, 241, 0.7);
+    transform: translateY(-2px);
+    box-shadow: 0 18px 36px rgba(0,0,0,0.45), 0 0 12px rgba(99, 102, 241, 0.3);
 }
 
 /* ==========================================================================

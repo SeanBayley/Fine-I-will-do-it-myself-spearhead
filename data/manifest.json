@@ -7,6 +7,10 @@
         {
           "name": "Vigilant Brotherhood",
           "dataFile": "data/stormcast_eternals.json"
+        },
+        {
+          "name": "Yndrasta’s Spearhead",
+          "dataFile": "data/stormcast-eternals_yndrastas-spearhead.json"
         }
       ]
     },
@@ -31,6 +35,14 @@
         {
           "name": "Seraphon Spearhead",
           "dataFile": "data/seraphon.json"
+        },
+        {
+          "name": "Claws of Tepok",
+          "dataFile": "data/seraphon_claws-of-tepok.json"
+        },
+        {
+          "name": "Sunblooded Prowlers",
+          "dataFile": "data/seraphon_sunblooded-prowlers.json"
         }
       ]
     },
@@ -39,8 +51,12 @@
       "factionId": "ossiarch-bonereapers",
       "spearheads": [
         {
-          "name": "Ossiarch Bonereapers Spearhead",
+          "name": "Tithe-Reaper Echelon",
           "dataFile": "data/ossiarch_bonereapers.json"
+        },
+        {
+          "name": "Kavalos Vanguard",
+          "dataFile": "data/ossiarch-bonereapers_kavalos-vanguard.json"
         }
       ]
     },
@@ -51,6 +67,10 @@
         {
           "name": "Bitterbark Copse",
           "dataFile": "data/sylvaneth.json"
+        },
+        {
+          "name": "Spitewing Flight",
+          "dataFile": "data/sylvaneth_spitewing-flight.json"
         }
       ]
     },
@@ -61,6 +81,10 @@
         {
           "name": "Khainite Shadow Coven",
           "dataFile": "data/daughters_of_khaine.json"
+        },
+        {
+          "name": "Heartflayer Troupe",
+          "dataFile": "data/daughters-of-khaine_heartflayer-troupe.json"
         }
       ]
     },
@@ -103,6 +127,230 @@
         {
           "name": "Akhelian Tide Guard",
           "dataFile": "data/idoneth_deepkin.json"
+        },
+        {
+          "name": "Soulraid Hunt",
+          "dataFile": "data/idoneth-deepkin_soulraid-hunt.json"
+        }
+      ]
+    },
+    {
+      "name": "Nighthaunt",
+      "factionId": "nighthaunt",
+      "spearheads": [
+        {
+          "name": "Slasher Host",
+          "dataFile": "data/nighthaunt_slasher-host.json"
+        },
+        {
+          "name": "Cursed Shacklehorde",
+          "dataFile": "data/nighthaunt_cursed-shacklehorde.json"
+        }
+      ]
+    },
+    {
+      "name": "Maggotkin of Nurgle",
+      "factionId": "maggotkin-of-nurgle",
+      "spearheads": [
+        {
+          "name": "Bleak Host",
+          "dataFile": "data/maggotkin-of-nurgle_bleak-host.json"
+        },
+        {
+          "name": "Bubonic Cell",
+          "dataFile": "data/maggotkin-of-nurgle_bubonic-cell.json"
+        }
+      ]
+    },
+    {
+      "name": "Soulblight Gravelords",
+      "factionId": "soulblight-gravelords",
+      "spearheads": [
+        {
+          "name": "Bloodcrave Hunt",
+          "dataFile": "data/soulblight-gravelords_bloodcrave-hunt.json"
+        },
+        {
+          "name": "Deathrattle Tomb Host",
+          "dataFile": "data/soulblight-gravelords_deathrattle-tomb-host.json"
+        }
+      ]
+    },
+    {
+      "name": "Orruk Warclans",
+      "factionId": "orruk-warclans",
+      "spearheads": [
+        {
+          "name": "Ironjawz Bigmob",
+          "dataFile": "data/orruk-warclans_ironjawz-bigmob.json"
+        },
+        {
+          "name": "Swampskulka Gang",
+          "dataFile": "data/orruk-warclans_swampskulka-gang.json"
+        }
+      ]
+    },
+    {
+      "name": "Ogor Mawtribes",
+      "factionId": "ogor-mawtribes",
+      "spearheads": [
+        {
+          "name": "Tyrant’s Bellow",
+          "dataFile": "data/ogor-mawtribes_tyrants-bellow.json"
+        },
+        {
+          "name": "Scrapglutt",
+          "dataFile": "data/ogor-mawtribes_scrapglutt.json"
+        },
+        {
+          "name": "Warglutt Marauders",
+          "dataFile": "data/ogor-mawtribes_warglutt-marauders.json"
+        }
+      ]
+    },
+    {
+      "name": "Blades of Khorne",
+      "factionId": "blades-of-khorne",
+      "spearheads": [
+        {
+          "name": "Fangs of the Blood God",
+          "dataFile": "data/blades-of-khorne_fangs-of-the-blood-god.json"
+        },
+        {
+          "name": "Gore Pilgrims",
+          "dataFile": "data/blades-of-khorne_gore-pilgrims.json"
+        }
+      ]
+    },
+    {
+      "name": "Lumineth Realm-lords",
+      "factionId": "lumineth-realm-lords",
+      "spearheads": [
+        {
+          "name": "Hurakan Vanguard",
+          "dataFile": "data/lumineth-realm-lords_hurakan-vanguard.json"
+        },
+        {
+          "name": "Glittering Phalanx",
+          "dataFile": "data/lumineth-realm-lords_glittering-phalanx.json"
+        }
+      ]
+    },
+    {
+      "name": "Flesh-eater Courts",
+      "factionId": "flesh-eater-courts",
+      "spearheads": [
+        {
+          "name": "Charnel Watch",
+          "dataFile": "data/flesh-eater-courts_charnel-watch.json"
+        },
+        {
+          "name": "Carrion Retainers",
+          "dataFile": "data/flesh-eater-courts_carrion-retainers.json"
+        }
+      ]
+    },
+    {
+      "name": "Slaves to Darkness",
+      "factionId": "slaves-to-darkness",
+      "spearheads": [
+        {
+          "name": "Bloodwind Legion",
+          "dataFile": "data/slaves-to-darkness_bloodwind-legion.json"
+        },
+        {
+          "name": "Darkoath Raiders",
+          "dataFile": "data/slaves-to-darkness_darkoath-raiders.json"
+        }
+      ]
+    },
+    {
+      "name": "Kharadron Overlords",
+      "factionId": "kharadron-overlords",
+      "spearheads": [
+        {
+          "name": "Skyhammer Task Force",
+          "dataFile": "data/kharadron-overlords_skyhammer-task-force.json"
+        },
+        {
+          "name": "Grundstok Trailblazers",
+          "dataFile": "data/kharadron-overlords_grundstok-trailblazers.json"
+        }
+      ]
+    },
+    {
+      "name": "Hedonites of Slaanesh",
+      "factionId": "hedonites-of-slaanesh",
+      "spearheads": [
+        {
+          "name": "Blades of the Lurid Dream",
+          "dataFile": "data/hedonites-of-slaanesh_blades-of-the-lurid-dream.json"
+        },
+        {
+          "name": "Epicurean Revellers",
+          "dataFile": "data/hedonites-of-slaanesh_epicurean-revellers.json"
+        }
+      ]
+    },
+    {
+      "name": "Khazalite Holds",
+      "factionId": "khazalite-holds",
+      "spearheads": [
+        {
+          "name": "Drakkblud’s Clanguard",
+          "dataFile": "data/khazalite-holds_drakkbluds-clanguard.json"
+        }
+      ]
+    },
+    {
+      "name": "Sons of Behemat",
+      "factionId": "sons-of-behemat",
+      "spearheads": [
+        {
+          "name": "Stone Lobbas",
+          "dataFile": "data/sons-of-behemat_stone-lobbas.json"
+        },
+        {
+          "name": "Wallsmasher Stomp",
+          "dataFile": "data/sons-of-behemat_wallsmasher-stomp.json"
+        }
+      ]
+    },
+    {
+      "name": "Gloomspite Gitz",
+      "factionId": "gloomspite-gitz",
+      "spearheads": [
+        {
+          "name": "Snarlpack Huntaz",
+          "dataFile": "data/gloomspite-gitz_snarlpack-huntaz.json"
+        },
+        {
+          "name": "Bad Moon Madmob",
+          "dataFile": "data/gloomspite-gitz_bad-moon-madmob.json"
+        }
+      ]
+    },
+    {
+      "name": "Fyreslayers",
+      "factionId": "fyreslayers",
+      "spearheads": [
+        {
+          "name": "Saga Axeband",
+          "dataFile": "data/fyreslayers_saga-axeband.json"
+        }
+      ]
+    },
+    {
+      "name": "Disciples of Tzeentch",
+      "factionId": "disciples-of-tzeentch",
+      "spearheads": [
+        {
+          "name": "Tzaangor Warflocks",
+          "dataFile": "data/disciples-of-tzeentch_tzaangor-warflocks.json"
+        },
+        {
+          "name": "Fluxblade Coven",
+          "dataFile": "data/disciples-of-tzeentch_fluxblade-coven.json"
         }
       ]
     }

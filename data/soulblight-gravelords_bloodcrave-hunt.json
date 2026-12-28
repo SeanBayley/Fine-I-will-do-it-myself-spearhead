@@ -1,0 +1,235 @@
+{
+  "factionName": "Soulblight Gravelords",
+  "factionId": "soulblight-gravelords",
+  "spearheadName": "Bloodcrave Hunt",
+  "spearheadId": "bloodcrave-hunt",
+  "lore": "<h2>Bloodcrave Hunt</h2><p>Though the great vampiric bloodlines maintain wildly different traditions of war, there is one thing they all have in common: the love of the hunt. Even those who adopt the airs and graces of noble courts struggle to keep the blood-craving beasts within them contained behind their gilded veneers. Such is the power of the Soulblight Curse that the vampiric nobility that revel in its blessings will often strike out on Bloodcrave Hunts to chase down foes to replenish their feeding supplies – or, oftentimes, just to enjoy indulging their fell urges.</p><p>Each hunt is led by a Vampire Lord, who directs both members of their court and ranks of their skeletal servants alike to do their bidding. No backline leaders are these, as they would much rather revel in the carnage of battle, slashing apart enemies with their ornate weapons or taking great gulps of blood. Though they fight violently, they use this vital lifestuff to heal their own injuries as they go. An elite guard of mounted Blood Knights attends their lord, charging through enemy lines to skewer them with sword and lance. Many will bring along Vargheists to aid in the hunt, for these grotesque creatures were once members of their court as well, though having fallen to the urges of their curse, they are now good for little more than chasing and killing. Should their masters not take care of the enemy, Deathrattle Skeletons will be raised to clean up straggling footsoldiers or overwhelm their foes with sheer numbers. With their lord nearby, they can get up and resume fighting countless times after being destroyed.</p>",
+  "spearheadComposition": [
+    "General: 1 Vampire Lord",
+    "Units:",
+    "10 Deathrattle Skeletons",
+    "10 Deathrattle Skeletons",
+    "5 Blood Knights",
+    "3 Vargheists"
+  ],
+  "armyRules": [
+    {
+      "name": "Death’s Descent",
+      "type": "Battle Trait",
+      "timing": "Passive",
+      "frequency": "N/A",
+      "description": "Vargheists swoop on their victims from on high, suddenly overwhelming them in a flurry of claws and fangs. Your Vargheists unit is not set up during the deployment phase. Instead, from the third battle round onwards, it can use the following ability: Swoop Down."
+    },
+    {
+      "name": "The Hunger",
+      "type": "Battle Trait",
+      "timing": "Passive",
+      "frequency": "N/A",
+      "description": "Those who bear the Soulblight Curse constantly crave blood and are empowered by feasting upon their foes. Effect: Each time a friendly Vampire unit uses a Fight ability, after all of its attacks have been resolved, Heal (X) that Vampire unit where X is the number of damage points allocated by those attacks."
+    }
+  ],
+  "regimentAbilities": [
+    {
+      "name": "Endless Legions",
+      "type": "Regiment Ability",
+      "timing": "Your Movement Phase",
+      "frequency": "Once Per Battle",
+      "description": "To the Soulblight aristocracy, the dead are mere chattel to be expended at will. Declare: Pick a friendly Deathrattle Skeletons unit that has been destroyed. Effect: You can set up a replacement unit with D6 models in friendly territory more than 6\" from enemy units.",
+      "usage": {
+        "max_uses": 1,
+        "reset_period": "per_battle"
+      }
+    },
+    {
+      "name": "Ruinous Chargers",
+      "type": "Regiment Ability",
+      "timing": "Any Charge Phase",
+      "frequency": "N/A",
+      "description": "The Blood Knights of this army leave a trail of destruction as they trample anything that lies between them and their prey. Declare: Pick your Blood Knights unit to use this ability if it charged this turn. Effect: Inflict D3 mortal damage on each enemy unit it passed across during that Charge ability."
+    }
+  ],
+  "enhancements": [
+    {
+      "name": "Grave-Sand Shard",
+      "type": "Artefact of Power",
+      "timing": "Reaction: You declared the ‘Skeleton Legion’ ability for a unit within 9\" of your general",
+      "frequency": "Once Per Battle",
+      "description": "By crushing this gem of vitrified grave-sand, the Vampire Lord can draw upon a surge of death magic to reinvigorate their resurrected warriors. Effect: Add 1 to each legion roll made for that unit.",
+      "usage": {
+        "max_uses": 1,
+        "reset_period": "per_battle"
+      },
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Vampire Lord"
+          },
+          "ability": {
+            "name": "Grave-Sand Shard",
+            "description": "By crushing this gem of vitrified grave-sand, the Vampire Lord can draw upon a surge of death magic to reinvigorate their resurrected warriors. Effect: Add 1 to each legion roll made for that unit.",
+            "timing": "Reaction: You declared the ‘Skeleton Legion’ ability for a unit within 9\" of your general",
+            "frequency": "Once Per Battle",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Cloud of Bats",
+      "type": "Artefact of Power",
+      "timing": "Your Movement Phase",
+      "frequency": "Once Per Battle",
+      "description": "Your Vampire Lord dissolves into a swarm of bats before reappearing elsewhere. Effect: Remove your general from the battlefield and set them up again anywhere on the battlefield more than 6\" from all enemy units.",
+      "usage": {
+        "max_uses": 1,
+        "reset_period": "per_battle"
+      },
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Vampire Lord"
+          },
+          "ability": {
+            "name": "Cloud of Bats",
+            "description": "Your Vampire Lord dissolves into a swarm of bats before reappearing elsewhere. Effect: Remove your general from the battlefield and set them up again anywhere on the battlefield more than 6\" from all enemy units.",
+            "timing": "Your Movement Phase",
+            "frequency": "Once Per Battle",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Aura of Night",
+      "type": "Artefact of Power",
+      "timing": "Passive",
+      "frequency": "N/A",
+      "description": "This black leather brigandine was crafted from the hide of an abyssal stalker and grants the wearer that creature’s shadowy aura. Effect: Ignore negative modifiers to save rolls for shooting attacks that target your general.",
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Vampire Lord"
+          },
+          "ability": {
+            "name": "Aura of Night",
+            "description": "This black leather brigandine was crafted from the hide of an abyssal stalker and grants the wearer that creature’s shadowy aura. Effect: Ignore negative modifiers to save rolls for shooting attacks that target your general.",
+            "timing": "Passive",
+            "frequency": "N/A",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Spirit Gale",
+      "type": "Artefact of Power",
+      "timing": "Your Hero Phase",
+      "frequency": "N/A",
+      "description": "Your general calls forth spectral winds that tear the souls of the foe from their bodies. Declare: Make a casting roll of 2D6. Effect: On a 7+, inflict 1 mortal damage on each enemy unit on the battlefield.",
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Vampire Lord"
+          },
+          "ability": {
+            "name": "Spirit Gale",
+            "description": "Your general calls forth spectral winds that tear the souls of the foe from their bodies. Declare: Make a casting roll of 2D6. Effect: On a 7+, inflict 1 mortal damage on each enemy unit on the battlefield.",
+            "timing": "Your Hero Phase",
+            "frequency": "N/A",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    }
+  ],
+  "units": [
+    {
+      "name": "Vampire Lord",
+      "backgroundPosition": 50,
+      "stats": { "move": "6\"", "health": 5, "control": 2, "save": "3+" },
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        { "name": "Dynastic War-relic", "attacks": 5, "hit": "3+", "wound": "3+", "rend": 1, "damage": 2 }
+      ],
+      "abilities": [
+        {
+          "name": "Vile Transference",
+          "type": "Ability",
+          "timing": "Your Hero Phase",
+          "frequency": "N/A",
+          "description": "The Vampire Lord siphons the animus from nearby enemies and uses it to rejuvenate their ageless form. Declare: Pick a visible enemy unit within 6\" of this unit to be the target, then make a casting roll of 2D6. Effect: On a 6+, roll a number of dice equal to the target’s Health characteristic. For each 5+, inflict 1 mortal damage on the target and Heal (1) this unit."
+        }
+      ],
+      "keywords": ["HERO", "WIZARD", "INFANTRY", "VAMPIRE", "WARD (6+)"]
+    },
+    {
+      "name": "Blood Knights",
+      "backgroundPosition": 50,
+      "stats": { "move": "10\"", "health": 3, "control": 1, "save": "3+" },
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        { "name": "Templar Lance or Templar Blade", "attacks": 3, "hit": "3+", "wound": "3+", "rend": 1, "damage": 1, "abilities": [{ "name": "Charge (+1 Damage)", "description": "Add 1 to the Damage characteristic of this weapon if this unit charged this turn." }] },
+        { "name": "Nightmare’s Hooves and Teeth", "attacks": 3, "hit": "5+", "wound": "3+", "rend": "-", "damage": 1, "abilities": [{ "name": "Companion", "description": "Unless otherwise specified, attacks made by this weapon cannot get an improvement to their hit, wound or weapon characteristics." }] }
+      ],
+      "abilities": [
+        {
+          "name": "Riders of Ruin",
+          "type": "Ability",
+          "timing": "Passive",
+          "frequency": "N/A",
+          "description": "Blood Knights barge through lesser foes to strike at more worthy challengers. Effect: Models in this unit can pass across enemy Infantry models as if this unit had Fly."
+        }
+      ],
+      "keywords": ["CAVALRY", "VAMPIRE", "WARD (6+)"]
+    },
+    {
+      "name": "Vargheists",
+      "backgroundPosition": 50,
+      "stats": { "move": "12\"", "health": 4, "control": 1, "save": "5+" },
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        { "name": "Murderous Fangs and Talons", "attacks": 3, "hit": "4+", "wound": "3+", "rend": 1, "damage": 2, "abilities": [{ "name": "Crit (2 Hits)", "description": "If the roll to hit is a critical hit, that attack scores 2 hits on the target instead of 1. Do not make any more attack sequence hit rolls for that attack." }] }
+      ],
+      "abilities": [
+        {
+          "name": "The Scent of Gore",
+          "type": "Ability",
+          "timing": "Passive",
+          "frequency": "N/A",
+          "description": "The taste of hot blood on the tongue sends these abominations into a killing mania. Effect: Add 1 to wound rolls for attacks made by this unit that target a damaged unit."
+        },
+        {
+          "name": "Swoop Down",
+          "type": "Ability",
+          "timing": "Your Movement Phase",
+          "frequency": "N/A",
+          "description": "The sky darkens as the Vargheists descend. Effect: Set up this unit anywhere on the battlefield more than 6\" from all enemy units."
+        }
+      ],
+      "keywords": ["INFANTRY", "VAMPIRE", "FLY", "WARD (6+)"]
+    },
+    {
+      "name": "Deathrattle Skeletons",
+      "backgroundPosition": 50,
+      "stats": { "move": "4\"", "health": 1, "control": 1, "save": "5+" },
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        { "name": "Ancient Weapon", "attacks": 2, "hit": "4+", "wound": "4+", "rend": "-", "damage": 1 }
+      ],
+      "abilities": [
+        {
+          "name": "Skeleton Legion",
+          "type": "Ability",
+          "timing": "Your Combat Phase",
+          "frequency": "N/A",
+          "description": "As necromantic energies blanket the battlefield, long-dead warriors stagger to their feet once more, eye sockets aglow with killing light. Effect: For each slain model from this unit, make a legion roll of D6. For each 6, return 1 slain model to this unit."
+        }
+      ],
+      "keywords": ["INFANTRY", "WARD (6+)"]
+    }
+  ]
+}

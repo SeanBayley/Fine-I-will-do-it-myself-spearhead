@@ -1,0 +1,248 @@
+{
+  "factionName": "Hedonites of Slaanesh",
+  "factionId": "hedonites-of-slaanesh",
+  "spearheadName": "Epicurean Revellers",
+  "spearheadId": "epicurean-revellers",
+  "lore": "<h2>Epicurean Revellers</h2><p>Slaanesh’s daemons must typically be summoned to the Mortal Realms through painstaking (and inevitably painful) rites of invoking. Yet sometimes, the acts of atrocity and vice carried out by a marauding horde or ascendant cult will reach such a delectable climax that warhosts of the Dark Prince’s own children can tear the veil of their own accord. These Epicurean Revellers rarely have any grand strategy in mind; their only urge is to slake those desires that only conventional reality may facilitate, engaging in orgies of blood and slaughter before returning to Slaanesh’s realm.</p><p>Greater daemons of Slaanesh rarely lower themselves to lead such warbands; rather, it is discordant courtiers from the Palace of Pleasure who seize these opportunities, eager to prove the worth of their own dark fascinations to one another. They bring with them not only Daemonette handmaidens but also the stranger daemonic beasts of Slaanesh’s domain – hooting, warbling entities whose senses are inflamed by the stench of mortal souls…</p><p><em>‘The taste of a sweet peach. A bite torn from a still-beating heart. Both are desires. The question is merely one of degrees.’</em></p><p>– Sae’Tiss, Who Tends The Galleries Of Ten Thousand Screams</p>",
+  "spearheadComposition": [
+    "General: 1 Thricefold Discord",
+    "Units:",
+    "3 Fiends",
+    "10 Daemonettes",
+    "10 Daemonettes",
+    "5 Seekers"
+  ],
+  "armyRules": [
+    {
+      "name": "Favour Most Fickle",
+      "type": "Battle Trait",
+      "timing": "Passive",
+      "frequency": "N/A",
+      "description": "The Dark Prince smiles only on those who perform for his twisted amusement. Effect: The following effects apply based on the number of friendly units on the battlefield. These effects are not cumulative: 5 or more units: Add 2 to the Control characteristic of friendly units. 4 units: Add 1 to hit rolls and wound rolls for friendly units’ combat attacks, including attacks made with Companion weapons. 3 units: Add 1 to run rolls and charge rolls for friendly units. 2 units: Friendly units have Ward (5+). 1 unit: Add 2 to the Attacks characteristic of friendly units’ melee weapons, including Companion weapons."
+    }
+  ],
+  "regimentAbilities": [
+    {
+      "name": "Bringers of Degradation",
+      "type": "Regiment Ability",
+      "timing": "Passive",
+      "frequency": "N/A",
+      "description": "Daemonettes are always competing to inflict the most inventive ends. Effect: When players are alternating picking units to use a Fight ability, when it is your turn to pick a unit, you can pick 2 friendly Daemonettes units instead of 1 unit. Resolve the second Fight ability immediately after the first."
+    },
+    {
+      "name": "Daemonic Onslaught",
+      "type": "Regiment Ability",
+      "timing": "Deployment Phase",
+      "frequency": "Once Per Battle",
+      "description": "Utterly in thrall to their base urges, Slaanesh’s most bestial daemons move with impossible haste. Declare: Pick a friendly Seekers or Fiends unit wholly within 12\" of your general to be the target. Effect: The target can use the ‘Normal Move’ ability as if it were your movement phase.",
+      "usage": {
+        "max_uses": 1,
+        "reset_period": "per_battle"
+      }
+    }
+  ],
+  "enhancements": [
+    {
+      "name": "Twisted Grace",
+      "type": "Artefact of Power",
+      "timing": "Passive",
+      "frequency": "N/A",
+      "description": "The favoured daemonic servants of Slaanesh move with a loathsome but hypnotic precision. Effect: When your general makes a pile-in move, if they charged in the same turn, add D6\" to the distance they can move.",
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Thricefold Discord"
+          },
+          "ability": {
+            "name": "Twisted Grace",
+            "description": "The favoured daemonic servants of Slaanesh move with a loathsome but hypnotic precision. Effect: When your general makes a pile-in move, if they charged in the same turn, add D6\" to the distance they can move.",
+            "timing": "Passive",
+            "frequency": "N/A",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    },
+    {
+      "name": "High Courtiers",
+      "type": "Artefact of Power",
+      "timing": "Passive",
+      "frequency": "N/A",
+      "description": "The leaders of this warband are exalted in the Court of Pleasure, and their followers inherit this favour. Effect: While your general is wholly within the combat range of a friendly Daemonettes unit, both units have Ward (5+).",
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Thricefold Discord"
+          },
+          "ability": {
+            "name": "High Courtiers",
+            "description": "The leaders of this warband are exalted in the Court of Pleasure, and their followers inherit this favour. Effect: While your general is wholly within the combat range of a friendly Daemonettes unit, both units have Ward (5+).",
+            "timing": "Passive",
+            "frequency": "N/A",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Excess of Violence",
+      "type": "Artefact of Power",
+      "timing": "Any Combat Phase",
+      "frequency": "Once Per Battle",
+      "description": "The Heralds that lead this daemonic warband are well practised in inspiring killing frenzies. Not that it takes much inspiring… Declare: Pick a visible friendly unit wholly within 12\" of your general to be the target. Effect: The target’s melee weapons, including Companion weapons, have Crit (2 Hits) until the start of your next turn.",
+      "usage": {
+        "max_uses": 1,
+        "reset_period": "per_battle"
+      },
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Thricefold Discord"
+          },
+          "ability": {
+            "name": "Excess of Violence",
+            "description": "The Heralds that lead this daemonic warband are well practised in inspiring killing frenzies. Not that it takes much inspiring… Declare: Pick a visible friendly unit wholly within 12\" of your general to be the target. Effect: The target’s melee weapons, including Companion weapons, have Crit (2 Hits) until the start of your next turn.",
+            "timing": "Any Combat Phase",
+            "frequency": "Once Per Battle",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Irresistible Soul-Musk",
+      "type": "Artefact of Power",
+      "timing": "Your Movement Phase",
+      "frequency": "Once Per Battle",
+      "description": "The scent of vice and agony that surrounds these chosen daemons draws wilder underlings to their side. Declare: Pick a visible friendly Seekers or Fiends unit wholly within 12\" of your general to be the target. Effect: Remove the target from the battlefield and set it up again on the battlefield more than 6\" from all enemy units.",
+      "usage": {
+        "max_uses": 1,
+        "reset_period": "per_battle"
+      },
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Thricefold Discord"
+          },
+          "ability": {
+            "name": "Irresistible Soul-Musk",
+            "description": "The scent of vice and agony that surrounds these chosen daemons draws wilder underlings to their side. Declare: Pick a visible friendly Seekers or Fiends unit wholly within 12\" of your general to be the target. Effect: Remove the target from the battlefield and set it up again on the battlefield more than 6\" from all enemy units.",
+            "timing": "Your Movement Phase",
+            "frequency": "Once Per Battle",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    }
+  ],
+  "units": [
+    {
+      "name": "Thricefold Discord",
+      "backgroundPosition": 50,
+      "stats": { "move": "6\"", "health": 3, "control": 2, "save": "5+" },
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        { "name": "Thricefold Arsenal", "attacks": 3, "hit": "3+", "wound": "3+", "rend": 1, "damage": 2, "abilities": [] }
+      ],
+      "abilities": [
+        {
+          "name": "Thricefold Court",
+          "type": "Ability",
+          "timing": "Passive",
+          "frequency": "N/A",
+          "description": "Though bound by pact and sin, the daemons of a Thricefold Discord are all potent in their own right. Effect: Each model in this unit is treated as an individual unit when determining the effect of the ‘Favour Most Fickle’ battle trait."
+        },
+        {
+          "name": "Dispensers of Favour",
+          "type": "Ability",
+          "timing": "Your Hero Phase",
+          "frequency": "N/A",
+          "description": "Heralds of Slaanesh may hand out boons to servants who please or amuse them. Declare: Pick up to X different friendly units wholly within 12\" of this unit to be the targets, where X is the number of models in this unit. Then, make a casting roll of 2D6. Effect: On a 6+, apply the relevant effect to each target: Daemonettes: The target’s weapons have Anti-charge (+1 Rend) until the start of your next turn. Seekers: Add 2\" to the target’s Move characteristic until the start of your next turn. Fiends: Add 1 to hit rolls for the target’s combat attacks until the start of your next turn."
+        }
+      ],
+      "keywords": ["INFANTRY", "HERO", "WIZARD", "WARD (5+)"]
+    },
+    {
+      "name": "Fiends",
+      "backgroundPosition": 50,
+      "stats": { "move": "10\"", "health": 4, "control": 1, "save": "5+" },
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        { "name": "Deadly Pincers and Barbed Stinger", "attacks": 4, "hit": "4+", "wound": "3+", "rend": 1, "damage": "D3", "abilities": [] }
+      ],
+      "abilities": [
+        {
+          "name": "Soporific Musk",
+          "type": "Ability",
+          "timing": "Any Charge Phase",
+          "frequency": "Once Per Turn (Army)",
+          "description": "A Fiend exudes a pervasive and oily musk that numbs a foe to all but the most extreme of stimuli. Declare: If this unit is not in combat, pick a visible enemy unit within 9\" of it to be the target. If this unit is in combat, pick an enemy unit in combat with it to be the target. Effect: Roll a dice. On a 4+, the target has Strike-last for the rest of the turn.",
+          "usage": {
+            "max_uses": 1,
+            "reset_period": "per_turn"
+          }
+        }
+      ],
+      "keywords": ["BEAST", "WARD (6+)"]
+    },
+    {
+      "name": "Daemonettes",
+      "backgroundPosition": 50,
+      "stats": { "move": "6\"", "health": 1, "control": 1, "save": "6+" },
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        { "name": "Piercing Claws", "attacks": 2, "hit": "3+", "wound": "4+", "rend": 1, "damage": 1, "abilities": [] }
+      ],
+      "abilities": [
+        {
+          "name": "Lithe and Swift",
+          "type": "Ability",
+          "timing": "Passive",
+          "frequency": "N/A",
+          "description": "Charging Daemonettes can riddle an enemy with a quicksilver flurry of claw-strikes. Effect: Add 1 to the Attacks characteristic of this unit’s Piercing Claws if it charged in the same turn."
+        }
+      ],
+      "keywords": ["INFANTRY", "REINFORCEMENTS", "WARD (6+)"]
+    },
+    {
+      "name": "Seekers",
+      "backgroundPosition": 50,
+      "stats": { "move": "14\"", "health": 3, "control": 1, "save": "6+" },
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        {
+          "name": "Agonising Claws",
+          "attacks": 3,
+          "hit": "3+",
+          "wound": "4+",
+          "rend": 1,
+          "damage": 1,
+          "abilities": [{ "name": "Anti-Cavalry (+1 Rend)", "description": "Add 1 to the Rend characteristic of this weapon for attacks that target a CAVALRY unit." }]
+        },
+        {
+          "name": "Steed’s Poisoned Tongue",
+          "attacks": 2,
+          "hit": "3+",
+          "wound": "4+",
+          "rend": "-",
+          "damage": 1,
+          "abilities": [{ "name": "Companion", "description": "Unless otherwise specified, attacks made by this weapon cannot get an improvement to their hit, wound or weapon characteristics." }]
+        }
+      ],
+      "abilities": [
+        {
+          "name": "Quicksilver Speed",
+          "type": "Ability",
+          "timing": "Passive",
+          "frequency": "N/A",
+          "description": "Seekers of Slaanesh are daemonic hunters who are swift beyond belief. Effect: When making run rolls for this unit, if you roll a 1-3, you can use a value of 4 instead."
+        }
+      ],
+      "keywords": ["CAVALRY", "WARD (6+)"]
+    }
+  ]
+}

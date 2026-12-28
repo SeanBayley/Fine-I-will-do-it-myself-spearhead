@@ -1,0 +1,251 @@
+{
+  "factionName": "Lumineth Realm-lords",
+  "factionId": "lumineth-realm-lords",
+  "spearheadName": "Hurakan Vanguard",
+  "spearheadId": "hurakan-vanguard",
+  "lore": "<h2>Hurakan Vanguard</h2><p>Buoyed aloft by the vigour of the wind, the Hurakan Vanguard protect the borders of Lumineth territory with the swiftness of a speeding zephyr. Through their bond with the air, these devoted warriors of Hysh fight within the heart of a hurricane. Its powerful currents carry the aelves and lend their arrows greater strength, while enemies caught within the swirling tumult are completely outmanoeuvred and picked apart.</p><p>Led by a Windmage, who buffets foes with churning vortices and marshals the gusts to redeploy their warriors, this force is highly mobile. Cavalry in the form of fleet Windchargers can cover every inch of the battlefield while loosing lethal volleys from their bows. Through careful petitions, these temple disciples are joined by a capricious Spirit of the Wind, whose deadly shafts provide the power to counter large or heavily armoured threats. Once the enemy is reeling from the elemental onslaught, Auralan Wardens lay claim to objectives with determined resilience. Though slower than their Hurakan allies, these pike-wielding aelves are capable defenders whose task is to hold the line amidst the cyclone.</p>",
+  "spearheadComposition": [
+    "General: 1 Hurakan Windmage",
+    "Units:",
+    "5 Hurakan Windchargers",
+    "10 Vanari Auralan Wardens",
+    "1 Hurakan Spirit of the Wind"
+  ],
+  "armyRules": [
+    {
+      "name": "Storm Brewing",
+      "type": "Battle Trait",
+      "timing": "Deployment Phase",
+      "frequency": "N/A",
+      "description": "The aelves of the Hurakan temple have long trained to work with the winds to gain an advantage in battle. Declare: Pick a battlefield edge to be the target. Effect: That battlefield edge is leeward. For the rest of the battle, each time a friendly Ride the Hurricane ability is used, after that ability has been resolved, change the leeward battlefield edge to the next edge clockwise."
+    },
+    {
+      "name": "Pulled by the Winds",
+      "type": "Battle Trait",
+      "timing": "Any Movement Phase",
+      "frequency": "Once Per Turn (Army)",
+      "description": "The Hurakan allow themselves to be pulled by the winds to more tactical locations. Declare: Pick a friendly unit that is not in combat to be the target. Effect: The target can move D6\" but must end that move closer to the leeward battlefield edge. It can pass through the combat ranges of enemy units but cannot end that move in combat.",
+      "usage": {
+        "max_uses": 1,
+        "reset_period": "per_turn"
+      }
+    },
+    {
+      "name": "Gale Force",
+      "type": "Battle Trait",
+      "timing": "Reaction: You declared an Attack ability",
+      "frequency": "Once Per Turn (Army)",
+      "description": "Aligning their attacks with the direction of the wind allows the Hurakan to strike with deadlier force. Used By: The unit using that Attack ability. Effect: Add 1 to hit rolls for attacks made as part of that Attack ability if the target of that ability is closer to the leeward battlefield edge than the unit using this ability.",
+      "usage": {
+        "max_uses": 1,
+        "reset_period": "per_turn"
+      }
+    }
+  ],
+  "regimentAbilities": [
+    {
+      "name": "Lifted Debris",
+      "type": "Regiment Ability",
+      "timing": "Your Hero Phase",
+      "frequency": "N/A",
+      "description": "The lesser spirits of the wind aid the battle by lifting chunks of debris and hurling them towards the enemy. Declare: Pick an enemy unit that is closer to the leeward battlefield edge than the large terrain feature within friendly territory to be the target. Effect: Roll a number of dice equal to the current battle round number. For each 3+, inflict 1 mortal damage on the target."
+    },
+    {
+      "name": "Roaring Headwind",
+      "type": "Regiment Ability",
+      "timing": "Enemy Hero Phase",
+      "frequency": "Once Per Battle (Army)",
+      "description": "The Hurakan call on the greater spirits of the wind to deliver one great gust to push back the enemy. Declare: Pick an enemy unit to be the target. Effect: For the rest of the turn, each time the target uses a Move ability, it must end that move closer to the leeward battlefield edge.",
+      "usage": {
+        "max_uses": 1,
+        "reset_period": "per_battle"
+      }
+    }
+  ],
+  "enhancements": [
+    {
+      "name": "Scattered to the Winds",
+      "type": "Artefact of Power",
+      "timing": "Passive",
+      "frequency": "N/A",
+      "description": "The strong winds that accompany the Windmage throw their enemies to the side to disorientate them. Effect: Subtract 1 from the control scores of enemy units within 6\" of your general for each friendly Ride the Hurricane ability used this battle round.",
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Hurakan Windmage"
+          },
+          "ability": {
+            "name": "Scattered to the Winds",
+            "description": "The strong winds that accompany the Windmage throw their enemies to the side to disorientate them. Effect: Subtract 1 from the control scores of enemy units within 6\" of your general for each friendly Ride the Hurricane ability used this battle round.",
+            "timing": "Passive",
+            "frequency": "N/A",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Wind Whisperer",
+      "type": "Artefact of Power",
+      "timing": "Any Hero Phase",
+      "frequency": "Once Per Battle (Army)",
+      "description": "Hurakan Windmages have the greatest connection to the wind spirits, able to call on their aid to shift the weather to their advantage. Declare: Pick a battlefield edge to be the target. Effect: Change the leeward battlefield edge to the target battlefield edge.",
+      "usage": {
+        "max_uses": 1,
+        "reset_period": "per_battle"
+      },
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Hurakan Windmage"
+          },
+          "ability": {
+            "name": "Wind Whisperer",
+            "description": "Hurakan Windmages have the greatest connection to the wind spirits, able to call on their aid to shift the weather to their advantage. Declare: Pick a battlefield edge to be the target. Effect: Change the leeward battlefield edge to the target battlefield edge.",
+            "timing": "Any Hero Phase",
+            "frequency": "Once Per Battle (Army)",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Temple Guardians",
+      "type": "Artefact of Power",
+      "timing": "Passive",
+      "frequency": "N/A",
+      "description": "This Windmage has been assigned a dedicated Vanari bodyguard. Effect: While any friendly Infantry units are within your general’s combat range, both your general and those Infantry units have Ward (5+).",
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Hurakan Windmage"
+          },
+          "ability": {
+            "name": "Temple Guardians",
+            "description": "This Windmage has been assigned a dedicated Vanari bodyguard. Effect: While any friendly Infantry units are within your general’s combat range, both your general and those Infantry units have Ward (5+).",
+            "timing": "Passive",
+            "frequency": "N/A",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Curved Shots",
+      "type": "Artefact of Power",
+      "timing": "Passive",
+      "frequency": "N/A",
+      "description": "Hurakan Windmages are trained in using the winds to launch attacks along bewildering and unexpected trajectories. Effect: You can measure the range and visibility of your general’s shooting attacks from any point on the leeward battlefield edge.",
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Hurakan Windmage"
+          },
+          "ability": {
+            "name": "Curved Shots",
+            "description": "Hurakan Windmages are trained in using the winds to launch attacks along bewildering and unexpected trajectories. Effect: You can measure the range and visibility of your general’s shooting attacks from any point on the leeward battlefield edge.",
+            "timing": "Passive",
+            "frequency": "N/A",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    }
+  ],
+  "units": [
+    {
+      "name": "Hurakan Windmage",
+      "backgroundPosition": 50,
+      "stats": { "move": "12\"", "health": 5, "control": 2, "save": "5+" },
+      "rangedWeapons": [
+        { "name": "Windblast Vortex", "range": "12\"", "attacks": 1, "hit": "2+", "wound": "3+", "rend": 2, "damage": "D3", "abilities": [] }
+      ],
+      "meleeWeapons": [
+        { "name": "Aspiragillum", "attacks": 3, "hit": "3+", "wound": "4+", "rend": 1, "damage": "D3", "abilities": [] }
+      ],
+      "abilities": [
+        {
+          "name": "Guide the Gusts",
+          "type": "Ability",
+          "timing": "Your Hero Phase",
+          "frequency": "N/A",
+          "description": "The Hurakan Windmage calls upon the wind spirits to give nearby allies a helpful push in the right direction. Declare: Pick a visible friendly unit wholly within 12\" of this unit to be the target, then make a casting roll of 2D6. Effect: On a 6+, for the rest of the turn: • The target can use Retreat abilities and still use Shoot and/or Charge abilities later in the turn. • No mortal damage is inflicted on the target by Retreat abilities."
+        }
+      ],
+      "keywords": ["HERO", "WIZARD", "INFANTRY", "FLY"]
+    },
+    {
+      "name": "Hurakan Spirit of the Wind",
+      "backgroundPosition": 50,
+      "stats": { "move": "18\"", "health": 8, "control": 5, "save": "4+" },
+      "rangedWeapons": [
+        { "name": "Bow of the Wind’s Vengeance", "range": "15\"", "attacks": 4, "hit": "2+", "wound": "3+", "rend": 2, "damage": 2, "abilities": [] }
+      ],
+      "meleeWeapons": [
+        { "name": "Swirling Shards", "attacks": 6, "hit": "2+", "wound": "4+", "rend": "-", "damage": 1, "abilities": [] }
+      ],
+      "abilities": [
+        {
+          "name": "Eye of the Storm",
+          "type": "Ability",
+          "timing": "Passive",
+          "frequency": "N/A",
+          "description": "The Spirit of the Wind surrounds itself with a powerful cyclone that obscures nearby allies and disrupts the attacks of their enemies. Effect: Subtract 1 from hit rolls for attacks that target friendly units while they are wholly within 6\" of this unit."
+        },
+        {
+          "name": "Hurricane Winds",
+          "type": "Ability",
+          "timing": "Any Shooting Phase",
+          "frequency": "N/A",
+          "description": "The arrows of the Spirits of the Wind are followed by a blast of wind, throwing enemies to the ground. Declare: Pick an enemy unit that had any damage points allocated to it this turn by this unit’s shooting attacks to be the target. Effect: Roll a dice. On a 3+, the target has Strike-last for the rest of the turn."
+        }
+      ],
+      "keywords": ["MONSTER", "FLY", "WARD (5+)"]
+    },
+    {
+      "name": "Hurakan Windchargers",
+      "backgroundPosition": 50,
+      "stats": { "move": "14\"", "health": 3, "control": 1, "save": "4+" },
+      "rangedWeapons": [
+        { "name": "Windcharger Bow", "range": "12\"", "attacks": 3, "hit": "3+", "wound": "4+", "rend": 1, "damage": 1, "abilities": [] }
+      ],
+      "meleeWeapons": [
+        { "name": "Windcharger Blade", "attacks": 1, "hit": "4+", "wound": "4+", "rend": "-", "damage": 1, "abilities": [] },
+        { "name": "Treerunner’s Claws", "attacks": 2, "hit": "5+", "wound": "3+", "rend": "-", "damage": 1, "abilities": [{ "name": "Companion", "description": "Unless otherwise specified, attacks made by this weapon cannot get an improvement to their hit, wound or weapon characteristics." }] }
+      ],
+      "abilities": [
+        {
+          "name": "Leap into the Storm",
+          "type": "Ability",
+          "timing": "End of Your Turn",
+          "frequency": "N/A",
+          "description": "Windchargers can leap great heights and ride the winds to a more advantageous position. Effect: If this unit is not in combat, remove it from the battlefield and set it up again wholly within 3\" of the leeward battlefield edge and more than 6\" from all enemy units."
+        }
+      ],
+      "keywords": ["CAVALRY"]
+    },
+    {
+      "name": "Vanari Auralan Wardens",
+      "backgroundPosition": 50,
+      "stats": { "move": "6\"", "health": 1, "control": 1, "save": "4+" },
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        { "name": "Warden Pike and Blade", "attacks": 2, "hit": "3+", "wound": "4+", "rend": "-", "damage": 1, "abilities": [{ "name": "Anti-charge (+1 Rend)", "description": "Add 1 to the Rend characteristic of this weapon for attacks that target a unit that charged this turn." }, { "name": "Crit (Mortal)", "description": "If you roll a Critical Hit when attacking with this weapon, that attack inflicts mortal damage on the target equal to the weapon’s Damage characteristic, instead of the normal damage." }] }
+      ],
+      "abilities": [
+        {
+          "name": "Wall of Blades",
+          "type": "Ability",
+          "timing": "Any Combat Phase",
+          "frequency": "N/A",
+          "description": "When Auralan Wardens stand shoulder to shoulder, they present a bristling wall of pikes to the foe. Effect: If this unit did not charge this turn and is in combat with an enemy unit that charged this turn, roll a dice. Add 1 to the roll if that enemy unit is Cavalry. On a 3+, this unit has Strike-first for the rest of the turn."
+        }
+      ],
+      "keywords": ["INFANTRY", "REINFORCEMENTS"]
+    }
+  ]
+}

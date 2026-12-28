@@ -1,0 +1,243 @@
+{
+  "factionName": "Flesh-eater Courts",
+  "factionId": "flesh-eater-courts",
+  "spearheadName": "Carrion Retainers",
+  "spearheadId": "carrion-retainers",
+  "lore": "<h2>Carrion Retainers</h2><p>Hark! For when the noble liege of the lands wishes to survey their domain or embark upon a mighty quest, they will bring with them a royal entourage. After all, it would never do for a true monarch to be seen without their loyal bodyguard, courtly knights mounted upon winged steeds and the saintly paladins at their beck and call. Should they encounter villains or curs on their procession, why, such evil-doers must be struck down – and a grand feast held to mark the victory…</p><p>Reality, alas, never matches these visions. For these bands of deluded knights are monsters themselves, ghouls and feral vampires hungry for flesh and blood. The lens of madness through which they perceive the world does not dilute their ravenous frenzy. Ghouls are little given to strategy or complex manoeuvres; they prefer to swarm in a rabid horde, trusting in ferocity to carry the day. However, the chivalric nature of the ghouls’ hallucinations renders them devoted to their lieges. Should an abhorrant vampire perform deeds of bloodthirsty ‘valour’, their entourage will strive all the more viciously to emulate them.</p>",
+  "spearheadComposition": [
+    "General: 1 Abhorrant Archregent",
+    "Units:",
+    "10 Cryptguard",
+    "3 Morbheg Knights",
+    "1 Varghulf Courtier"
+  ],
+  "armyRules": [
+    {
+      "name": "Noble Deeds",
+      "type": "Battle Trait",
+      "timing": "Passive",
+      "frequency": "N/A",
+      "description": "Each member of a ghoulish court is constantly seeking to prove their valour by performing worthy exploits on the battlefield. Effect: Each time a friendly Hero uses a Fight ability, after its attacks have been resolved, give that Hero a number of noble deeds points equal to the number of damage points allocated by that ability. Each Hero can have a maximum of 6 noble deeds points at any time."
+    },
+    {
+      "name": "Feeding Frenzy",
+      "type": "Battle Trait",
+      "timing": "Passive",
+      "frequency": "N/A",
+      "description": "To witness an abhorrant at war spurs a mad hunger in the ghouls. Effect: Add 1 to the Attacks characteristic of melee weapons used by friendly units while they are wholly within 12\" of any friendly Heroes that have 6 noble deeds points."
+    },
+    {
+      "name": "Summon Loyal Subjects",
+      "type": "Battle Trait",
+      "timing": "Your Movement Phase",
+      "frequency": "N/A",
+      "description": "Ghouls flock to their vampiric masters. Declare: Pick a friendly Hero with any noble deeds points to use this ability. Effect: Spend any number of that Hero’s noble deeds points as follows: Pick a friendly Cryptguard unit within 9\" of this unit and spend 1 noble deeds point to return 1 model to that unit. Pick a friendly Morbheg Knights unit within 9\" of this unit and spend 2 noble deeds points to return 1 model to that unit."
+    }
+  ],
+  "regimentAbilities": [
+    {
+      "name": "Crusading Army",
+      "type": "Regiment Ability",
+      "timing": "Passive",
+      "frequency": "N/A",
+      "description": "The warriors of this court see themselves a crusading paladins venturing out into the realms with a holy cause. Effect: Add 1 to run rolls and charge rolls for friendly units."
+    },
+    {
+      "name": "Defenders of the Realm",
+      "type": "Regiment Ability",
+      "timing": "Passive",
+      "frequency": "N/A",
+      "description": "These deluded ghouls see themselves as noble defenders, selling their lives dearly to drive back the invader from beyond. Effect: Add 1 to save rolls for friendly units that are contesting an objective you control."
+    }
+  ],
+  "enhancements": [
+    {
+      "name": "Ulguan Cloak",
+      "type": "Artefact of Power",
+      "timing": "Passive",
+      "frequency": "N/A",
+      "description": "This Archregent is shrouded by an aura of darkness – holiness, as they would see it – which makes them difficult to target. Effect: Your general is not visible to enemy models that are more than 12\" away from them.",
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Abhorrant Archregent"
+          },
+          "ability": {
+            "name": "Ulguan Cloak",
+            "description": "This Archregent is shrouded by an aura of darkness – holiness, as they would see it – which makes them difficult to target. Effect: Your general is not visible to enemy models that are more than 12\" away from them.",
+            "timing": "Passive",
+            "frequency": "N/A",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Blood-River Chalice",
+      "type": "Artefact of Power",
+      "timing": "Your Hero Phase",
+      "frequency": "Once Per Battle",
+      "description": "The Archregent guzzles from a bloodstained chalice, roaring as their deathless form swells with restored vitality. Effect: Heal (2D3) your general.",
+      "usage": {
+        "max_uses": 1,
+        "reset_period": "per_battle"
+      },
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Abhorrant Archregent"
+          },
+          "ability": {
+            "name": "Blood-River Chalice",
+            "description": "The Archregent guzzles from a bloodstained chalice, roaring as their deathless form swells with restored vitality. Effect: Heal (2D3) your general.",
+            "timing": "Your Hero Phase",
+            "frequency": "Once Per Battle",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Rousing Oration",
+      "type": "Artefact of Power",
+      "timing": "Your Hero Phase",
+      "frequency": "N/A",
+      "description": "The Archregent looses a soul-chilling howl, which is perceived as an inspiring call to gallantry by their deranged followers. Effect: Roll a dice for each friendly unit wholly within 12\" of your general. Do not roll a dice for your general. For each 5+, give 1 noble deeds point to your general.",
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Abhorrant Archregent"
+          },
+          "ability": {
+            "name": "Rousing Oration",
+            "description": "The Archregent looses a soul-chilling howl, which is perceived as an inspiring call to gallantry by their deranged followers. Effect: Roll a dice for each friendly unit wholly within 12\" of your general. Do not roll a dice for your general. For each 5+, give 1 noble deeds point to your general.",
+            "timing": "Your Hero Phase",
+            "frequency": "N/A",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Crimson Victuals",
+      "type": "Artefact of Power",
+      "timing": "Your Hero Phase",
+      "frequency": "N/A",
+      "description": "Hissing an incantation, the Archregent saps the life essence of nearby foes. Declare: Pick a visible enemy unit within 18\" of your general to be the target, then make a casting roll of 2D6. Effect: On a 6+, inflict D3 mortal damage on the target. Then, if your Cryptguard unit is within 6\" of the target, you can return 1 slain model to your Cryptguard unit for each damage point allocated by this ability.",
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Abhorrant Archregent"
+          },
+          "ability": {
+            "name": "Crimson Victuals",
+            "description": "Hissing an incantation, the Archregent saps the life essence of nearby foes. Declare: Pick a visible enemy unit within 18\" of your general to be the target, then make a casting roll of 2D6. Effect: On a 6+, inflict D3 mortal damage on the target. Then, if your Cryptguard unit is within 6\" of the target, you can return 1 slain model to your Cryptguard unit for each damage point allocated by this ability.",
+            "timing": "Your Hero Phase",
+            "frequency": "N/A",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    }
+  ],
+  "units": [
+    {
+      "name": "Abhorrant Archregent",
+      "backgroundPosition": 50,
+      "stats": { "move": "6\"", "health": 6, "control": 2, "save": "5+" },
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        { "name": "Gory Talons and Fangs", "attacks": 5, "hit": "3+", "wound": "3+", "rend": 1, "damage": 2 }
+      ],
+      "abilities": [
+        {
+          "name": "Deranged Transformation",
+          "type": "Ability",
+          "timing": "Your Hero Phase",
+          "frequency": "N/A",
+          "description": "Wielding the power of their curse, the abhorrant causes the limbs of a nearby pack to bulge and lengthen, allowing the creatures to charge forwards at a furious pace. Declare: Pick a visible friendly unit wholly within 18\" of this unit to be the target, then make a casting roll of 2D6. Effect: On a 6+, until the start of your next turn, add 2\" to the target’s Move characteristic and add 1 to wound rolls for its attacks."
+        }
+      ],
+      "keywords": ["HERO", "INFANTRY", "WARD (6+)"]
+    },
+    {
+      "name": "Cryptguard",
+      "backgroundPosition": 50,
+      "stats": { "move": "6\"", "health": 1, "control": 1, "save": "6+" },
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        { "name": "Cursed Weapon", "attacks": 3, "hit": "4+", "wound": "4+", "rend": 1, "damage": 1 }
+      ],
+      "abilities": [
+        {
+          "name": "Royal Bodyguard",
+          "type": "Ability",
+          "timing": "Passive",
+          "frequency": "N/A",
+          "description": "In battle, it falls to the tenacious Cryptguard to form a half-living shield for their vampiric overlords. Effect: Add 1 to ward rolls for friendly Heroes that are wholly within this unit’s combat range."
+        }
+      ],
+      "keywords": ["INFANTRY", "REINFORCEMENTS", "WARD (5+)"]
+    },
+    {
+      "name": "Morbheg Knights",
+      "backgroundPosition": 50,
+      "stats": { "move": "12\"", "health": 4, "control": 1, "save": "4+" },
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        {
+          "name": "Grisly Lance",
+          "attacks": 2,
+          "hit": "3+",
+          "wound": "4+",
+          "rend": 1,
+          "damage": 1,
+          "abilities": [{ "name": "Charge (+1 Damage)", "description": "Add 1 to the Damage characteristic of this weapon if this unit charged this turn." }]
+        },
+        {
+          "name": "Nightshrieker’s Claws and Teeth",
+          "attacks": 3,
+          "hit": "4+",
+          "wound": "3+",
+          "rend": 1,
+          "damage": 2,
+          "abilities": [{ "name": "Companion", "description": "Unless otherwise specified, attacks made by this weapon cannot get an improvement to their hit, wound or weapon characteristics." }]
+        }
+      ],
+      "abilities": [
+        {
+          "name": "Predator’s Pounce",
+          "type": "Ability",
+          "timing": "Passive",
+          "frequency": "N/A",
+          "description": "Though they lack the power of true flight, Nightshriekers can leap clean over obstacles and the heads of the foe, allowing Morbheg Knights to strike and disengage at will. Effect: This unit can use Charge abilities even if it used a Retreat ability in the same turn. In addition, no mortal damage is inflicted on this unit when it uses Retreat abilities."
+        }
+      ],
+      "keywords": ["CAVALRY", "FLY", "WARD (6+)"]
+    },
+    {
+      "name": "Varghulf Courtier",
+      "backgroundPosition": 50,
+      "stats": { "move": "10\"", "health": 8, "control": 2, "save": "5+" },
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        { "name": "Immense Claws", "attacks": 7, "hit": "4+", "wound": "3+", "rend": 1, "damage": 2 },
+        { "name": "Dagger-Like Fangs", "attacks": 1, "hit": "3+", "wound": "2+", "rend": 2, "damage": 3 }
+      ],
+      "abilities": [
+        {
+          "name": "Victory Feast",
+          "type": "Ability",
+          "timing": "End of Any Turn",
+          "frequency": "N/A",
+          "description": "A Varghulf rampages through the enemy’s ranks at will, its wounds sealing with unholy rapidity as it guzzles the flesh of the savaged foe. Effect: If any models were slain by this unit this turn, Heal (D6) this unit, and this unit can immediately use the ‘Retreat’ ability without any mortal damage being inflicted on it."
+        }
+      ],
+      "keywords": ["HERO", "INFANTRY", "WARD (6+)"]
+    }
+  ]
+}

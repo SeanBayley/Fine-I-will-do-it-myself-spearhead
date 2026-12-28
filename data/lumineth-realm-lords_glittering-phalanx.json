@@ -1,0 +1,255 @@
+{
+  "factionName": "Lumineth Realm-lords",
+  "factionId": "lumineth-realm-lords",
+  "spearheadName": "Glittering Phalanx",
+  "spearheadId": "glittering-phalanx",
+  "lore": "<h2>Glittering Phalanx</h2><p>The culture of the Lumineth enshrines subtlety and precision over overwhelming force. While the aelves of Hysh can muster truly vast warhosts when necessity demands, this is seen as a needless and crass expenditure of lives. Far better, they believe, to send small phalanxes of warriors to those places where their skills can have the greatest impact – be that eradicating some troublesome warband or burning a great white-flame rune of arcane purification into the earth at a key nexus.</p><p>Auralan Wardens, armed with pikes of burning sunmetal, are the rock against which enemies break; they do not fulfil this duty through crude and bloody-minded endurance but rather by drawing upon the energies of aetherquartz to speed pre-emptive strikes. Auralan Sentinels loose swift arrows, bleeding the foe by precise degrees. Incautious usage of aetherquartz has led to disaster in the past, and so each of these shining formations will be accompanied by a single mote of darkness – a Scinari Cathallar, skilled in turning the negative emotions stored within aetherquartz against the enemy. Cathallars are protected at all times by the war-sages of the Bladelords, each willing to give their life for the good of the realms.</p>",
+  "spearheadComposition": [
+    "General: 1 Scinari Cathallar",
+    "Units:",
+    "5 Vanari Auralan Sentinels",
+    "5 Vanari Auralan Sentinels",
+    "10 Vanari Auralan Wardens",
+    "5 Vanari Bladelords"
+  ],
+  "armyRules": [
+    {
+      "name": "Facets of War",
+      "type": "Battle Trait",
+      "timing": "Start of Battle Round",
+      "frequency": "Once Per Battle Round",
+      "description": "The arts of war practised by the Lumineth are subtle, precise and devastating. Effect: You must use this ability at the start of the battle round. Pick 1 Facet of War ability. That Facet of War ability can be used this battle round but the other cannot."
+    },
+    {
+      "name": "Power of Hysh",
+      "type": "Battle Trait",
+      "timing": "Your Hero Phase",
+      "frequency": "Once Per Turn (Army)",
+      "description": "Vanari can use their innate arcane abilities to empower their sunmetal weapons. Declare: Pick a friendly unit. Effect: Roll a dice. On a 2+, until the start of your next turn, attacks made by that unit score critical hits on unmodified hit rolls of 5+.",
+      "usage": {
+        "max_uses": 1,
+        "reset_period": "per_turn"
+      }
+    },
+    {
+      "name": "Shining Company",
+      "type": "Battle Trait",
+      "timing": "Passive",
+      "frequency": "N/A",
+      "description": "Numinous light shines from this aelven formation, bedazzling the foe. Effect: Subtract 1 from hit rolls for attacks that target friendly units."
+    },
+    {
+      "name": "Lightning Reactions",
+      "type": "Battle Trait",
+      "timing": "Passive",
+      "frequency": "N/A",
+      "description": "Lumineth possess a natural alacrity beyond that of most rivals. Effect: When players are alternating picking units to use a Fight ability, when it is your turn to pick a unit, you can pick 2 units instead of 1. Resolve the second Fight ability immediately after the first."
+    }
+  ],
+  "regimentAbilities": [
+    {
+      "name": "Arcane Prowess",
+      "type": "Regiment Ability",
+      "timing": "Passive",
+      "frequency": "N/A",
+      "description": "The Cathallar of this Glittering Phalanx keeps a hidden reserve of aetherquartz to bolster their sorcery in battle. Effect: Add 1 to casting rolls for your general."
+    },
+    {
+      "name": "Heightened Reflexes",
+      "type": "Regiment Ability",
+      "timing": "Passive",
+      "frequency": "N/A",
+      "description": "The keen senses of these warriors are second to none. Effect: Add 1 to save rolls for friendly units that use a Fight ability immediately after another friendly unit because of the ’Lightning Reactions’ ability, until the end of the phase."
+    }
+  ],
+  "enhancements": [
+    {
+      "name": "Overwhelming Heat",
+      "type": "Artefact of Power",
+      "timing": "Your Hero Phase",
+      "frequency": "N/A",
+      "description": "The Cathallar summons oppressive heat to sap their foes’ strength. Declare: Pick a visible enemy unit within 24\" of your general, then make a casting roll of 2D6. Effect: On a 7+, halve the Move characteristic of that unit until the start of your next turn and roll a dice. If the roll equals or exceeds that unit’s Save characteristic, inflict D3 mortal damage on it.",
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Scinari Cathallar"
+          },
+          "ability": {
+            "name": "Overwhelming Heat",
+            "description": "The Cathallar summons oppressive heat to sap their foes’ strength. Declare: Pick a visible enemy unit within 24\" of your general, then make a casting roll of 2D6. Effect: On a 7+, halve the Move characteristic of that unit until the start of your next turn and roll a dice. If the roll equals or exceeds that unit’s Save characteristic, inflict D3 mortal damage on it.",
+            "timing": "Your Hero Phase",
+            "frequency": "N/A",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Protection of Hysh",
+      "type": "Artefact of Power",
+      "timing": "Your Hero Phase",
+      "frequency": "N/A",
+      "description": "The caster opens their arms wide, creating a field of glowing energy that protects all of the caster’s allies that are nearby. Declare: Pick a visible friendly unit wholly within 12\" of your general to be the target, then make a casting roll of 2D6. Effect: On a 7+, the target has Ward (5+) until the start of your next turn.",
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Scinari Cathallar"
+          },
+          "ability": {
+            "name": "Protection of Hysh",
+            "description": "The caster opens their arms wide, creating a field of glowing energy that protects all of the caster’s allies that are nearby. Declare: Pick a visible friendly unit wholly within 12\" of your general to be the target, then make a casting roll of 2D6. Effect: On a 7+, the target has Ward (5+) until the start of your next turn.",
+            "timing": "Your Hero Phase",
+            "frequency": "N/A",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Waystone",
+      "type": "Artefact of Power",
+      "timing": "Your Movement Phase",
+      "frequency": "N/A",
+      "description": "This sliver of dark rock illuminates hidden paths around the bearer in stark relief. Effect: Remove your general from the battlefield and set them up again anywhere on the battlefield more than 6\" from all enemy units.",
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Scinari Cathallar"
+          },
+          "ability": {
+            "name": "Waystone",
+            "description": "This sliver of dark rock illuminates hidden paths around the bearer in stark relief. Effect: Remove your general from the battlefield and set them up again anywhere on the battlefield more than 6\" from all enemy units.",
+            "timing": "Your Movement Phase",
+            "frequency": "N/A",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Speed of Hysh",
+      "type": "Artefact of Power",
+      "timing": "Your Hero Phase",
+      "frequency": "N/A",
+      "description": "The Cathallar magically empowers their allies to move with light’s swiftness. Declare: Pick a visible friendly unit wholly within 18\" of your general, then make a casting roll of 2D6. Effect: On a 5+, double the Move characteristic of that unit until the start of your next turn.",
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Scinari Cathallar"
+          },
+          "ability": {
+            "name": "Speed of Hysh",
+            "description": "The Cathallar magically empowers their allies to move with light’s swiftness. Declare: Pick a visible friendly unit wholly within 18\" of your general, then make a casting roll of 2D6. Effect: On a 5+, double the Move characteristic of that unit until the start of your next turn.",
+            "timing": "Your Hero Phase",
+            "frequency": "N/A",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    }
+  ],
+  "units": [
+    {
+      "name": "Scinari Cathallar",
+      "backgroundPosition": 50,
+      "stats": { "move": "6\"", "health": 5, "control": 2, "save": "6+" },
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        { "name": "Despairing Touch", "attacks": 3, "hit": "3+", "wound": "4+", "rend": "-", "damage": "D3", "abilities": [] }
+      ],
+      "abilities": [
+        {
+          "name": "Darkness of the Soul",
+          "type": "Ability",
+          "timing": "Your Hero Phase",
+          "frequency": "N/A",
+          "description": "Cathallars wield the negative energy locked in aetherquartz as a weapon. Declare: Pick an enemy unit within 12\" of this unit to be the target, then roll a dice. Effect: On a 3+, subtract D6 from the control score of the target unit this turn."
+        }
+      ],
+      "keywords": ["HERO", "WIZARD", "INFANTRY"]
+    },
+    {
+      "name": "Vanari Bladelords",
+      "backgroundPosition": 50,
+      "stats": { "move": "6\"", "health": 2, "control": 1, "save": "4+" },
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        { "name": "Sunmetal Greatblade: Perfect Strike", "attacks": 1, "hit": "See below", "wound": "See below", "rend": "See below", "damage": "See below", "abilities": [] },
+        { "name": "Sunmetal Greatblade: Flurry of Blows", "attacks": 3, "hit": "3+", "wound": "4+", "rend": 1, "damage": 1, "abilities": [
+          { "name": "Crit (Mortal)", "description": "If you roll a Critical Hit when attacking with this weapon, that attack inflicts mortal damage on the target equal to the weapon’s Damage characteristic, instead of the normal damage." },
+          { "name": "Anti-INFANTRY (+1 Rend)", "description": "Add 1 to the Rend characteristic of this weapon for attacks that target an INFANTRY unit." }
+        ] }
+      ],
+      "abilities": [
+        {
+          "name": "Swordmasters",
+          "type": "Ability",
+          "timing": "Passive",
+          "frequency": "N/A",
+          "description": "Vanari Bladelords adopt different fighting styles depending upon the nature of their opponents. Effect: Each time this unit uses a Fight ability, you must pick either the Perfect Strike or Flurry of Blows weapon characteristics for all the attacks it makes with its Sunmetal Greatblade. In addition: Do not use the attack sequence for an attack made with Perfect Strike. Instead, roll a dice. On a 2+, inflict 1 mortal damage on the target unit."
+        },
+        {
+          "name": "Guardians",
+          "type": "Ability",
+          "timing": "Passive",
+          "frequency": "N/A",
+          "description": "Bladelords are tasked with protecting the Scinari from harm. Effect: While your general is wholly within this unit’s combat range, both this unit and your general have Ward (5+)."
+        }
+      ],
+      "keywords": ["INFANTRY"]
+    },
+    {
+      "name": "Vanari Auralan Sentinels",
+      "backgroundPosition": 50,
+      "stats": { "move": "6\"", "health": 1, "control": 1, "save": "5+" },
+      "rangedWeapons": [
+        { "name": "Auralan Bow", "range": "18\"", "attacks": 2, "hit": "3+", "wound": "4+", "rend": 1, "damage": 1, "abilities": [
+          { "name": "Crit (Auto-wound)", "description": "If the roll to hit is a critical hit, the target is automatically wounded." }
+        ] }
+      ],
+      "meleeWeapons": [
+        { "name": "Vanari Dagger", "attacks": 1, "hit": "3+", "wound": "4+", "rend": "-", "damage": 1, "abilities": [] }
+      ],
+      "abilities": [
+        {
+          "name": "Lofted Shots",
+          "type": "Ability",
+          "timing": "Your Shooting Phase",
+          "frequency": "N/A",
+          "description": "To strike a distant target, these warriors point their bows to the sky before launching a volley up high. Effect: Until the end of the phase, add 6\" to the Range characteristic of this unit’s Auralan Bows but subtract 1 from hit rolls for this unit’s shooting attacks."
+        }
+      ],
+      "keywords": ["INFANTRY", "REINFORCEMENTS"]
+    },
+    {
+      "name": "Vanari Auralan Wardens",
+      "backgroundPosition": 50,
+      "stats": { "move": "6\"", "health": 1, "control": 1, "save": "4+" },
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        { "name": "Warden’s Pike", "attacks": 2, "hit": "3+", "wound": "4+", "rend": "-", "damage": 1, "abilities": [
+          { "name": "Crit (Mortal)", "description": "If you roll a Critical Hit when attacking with this weapon, that attack inflicts mortal damage on the target equal to the weapon’s Damage characteristic, instead of the normal damage." },
+          { "name": "Anti-charge (+1 Rend)", "description": "Add 1 to the Rend characteristic of this weapon for attacks that target a unit that charged this turn." }
+        ] }
+      ],
+      "abilities": [
+        {
+          "name": "Moonfire Flask",
+          "type": "Ability",
+          "timing": "Any Combat Phase",
+          "frequency": "Once Per Battle",
+          "description": "The High Warden carries a flask filled with a burning silvery liquid that can be hurled at the incoming enemy. Declare: Pick an enemy unit in combat with this unit and that charged this turn to be the target, then roll a dice. Effect: On a 2+, inflict D3 mortal damage on the target.",
+          "usage": {
+            "max_uses": 1,
+            "reset_period": "per_battle"
+          }
+        }
+      ],
+      "keywords": ["INFANTRY", "REINFORCEMENTS"]
+    }
+  ]
+}

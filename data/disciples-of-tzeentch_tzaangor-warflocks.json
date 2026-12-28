@@ -1,0 +1,230 @@
+{
+  "factionName": "Disciples of Tzeentch",
+  "factionId": "disciples-of-tzeentch",
+  "spearheadName": "Tzaangor Warflocks",
+  "spearheadId": "tzaangor-warflocks",
+  "lore": "<h2>Tzaangor Warflocks</h2><p>Mercurial and violent, the Tzaangor Warflocks surge forth from the twisted wilds of the realms, intent upon drowning the sterile cities of Order in madness, mutation and flame. These are no primitive beastmen; they wield uncanny powers over fate and destiny, and their gilded weapons glow with eldritch energies.</p><p>Tzaangor Warflocks rule over the sorcery-blasted wastelands that Tzeentch has remade in his image. They roam far and wide to serve the Change God’s will, led by cunning Shamans who intuit strange fluctuations in magic in order to decide where the warflock should strike. Accompanied by a retinue of elite Tzaangor Enlightened, the Shaman plunges into battle with the same ferocity as their kin, their staff unleashing waves of mutagenic sorcery that turn mortals into gibbering mutants.</p><p>In the skies above, Tzaangor Skyfires wheel and spin atop their Discs of Tzeentch, loosing fated arrows that seek out their targets with unnerving, nigh-impossible accuracy.</p><p>Tzaangor Warflocks are expert ambushers. They charge forth from their magically irradiated territories to a chorus of deafening war cries, desperate to inflict their own mutation and madness upon the Change God’s foes.</p><p><em>‘A sacred change is coming, city-dwellers. Kawaaaaark! Soon you shall be kin to us, remade to serve the Change God!’</em> – Shaman Takz’ykan</p>",
+  "spearheadComposition": [
+    "General: 1 Tzaangor Shaman",
+    "Units:",
+    "10 Tzaangors",
+    "3 Tzaangor Enlightened",
+    "3 Tzaangor Skyfires"
+  ],
+  "armyRules": [
+    {
+      "name": "Fated Arrival",
+      "type": "Battle Trait",
+      "timing": "Your Movement Phase",
+      "frequency": "N/A",
+      "description": "Your Tzaangor Enlightened unit is not set up during the deployment phase. Instead, from the second battle round onwards, it can use the following ability: Followers of Tzeentch ride the waves of fate to ultimate victory. Effect: Set up this unit wholly within friendly territory, within 1\" of a battlefield edge and more than 6\" from all enemy units."
+    },
+    {
+      "name": "Predict the Future",
+      "type": "Battle Trait",
+      "timing": "Your Hero Phase",
+      "frequency": "N/A",
+      "description": "Foresighted is forearmed, as the old saying goes. Effect: You can look at up to 3 cards from the top of your battle tactic deck without adding them to your hand. Then, in any order, return each card face down to either the top or the bottom of your battle tactic deck."
+    },
+    {
+      "name": "Cheat Destiny",
+      "type": "Battle Trait",
+      "timing": "Reaction: You used a command on a battle tactic card",
+      "frequency": "N/A",
+      "description": "Can destiny truly be deceived, or are we pulled by strings we cannot see? Effect: Instead of discarding that card, return it face down to the bottom of your battle tactic deck."
+    }
+  ],
+  "regimentAbilities": [
+    {
+      "name": "Constant Flux",
+      "type": "Regiment Ability",
+      "timing": "Passive",
+      "frequency": "N/A",
+      "description": "Tzeentch’s plans often involve elements of self-sabotage to achieve the final goal. Effect: Subtract 1 from the Rend characteristic of weapons used for attacks that target friendly units while you are the underdog."
+    },
+    {
+      "name": "Arcane Ritualists",
+      "type": "Regiment Ability",
+      "timing": "Passive",
+      "frequency": "N/A",
+      "description": "This host specialises in esoterically gruesome sorcerous rituals. Effect: Add 1 to casting rolls for your general while they are wholly within 6\" of another friendly unit."
+    }
+  ],
+  "enhancements": [
+    {
+      "name": "Predicted Strike",
+      "type": "Artefact of Power",
+      "timing": "Enemy Movement Phase",
+      "frequency": "Once Per Battle",
+      "description": "Few seers are more accomplished when it comes to predicting an enemy’s movements. Declare: Pick a visible friendly unit wholly within 12\" of your general and that is not in combat to be the target. Effect: The target can move D6\". It cannot move through the combat ranges of enemy units or end that move in combat.",
+      "usage": {
+        "max_uses": 1,
+        "reset_period": "per_battle"
+      },
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Tzaangor Shaman"
+          },
+          "ability": {
+            "name": "Predicted Strike",
+            "description": "Few seers are more accomplished when it comes to predicting an enemy’s movements. Declare: Pick a visible friendly unit wholly within 12\" of your general and that is not in combat to be the target. Effect: The target can move D6\". It cannot move through the combat ranges of enemy units or end that move in combat.",
+            "timing": "Enemy Movement Phase",
+            "frequency": "Once Per Battle",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Fold Reality",
+      "type": "Artefact of Power",
+      "timing": "Your Hero Phase",
+      "frequency": "N/A",
+      "description": "The sorcerer contorts the very fabric of the cosmos, allowing their minions to slip from hither to thither in an eye-blink. Declare: Pick a visible friendly unit wholly within 12\" of your general to be the target, then make a casting roll of 2D6. Effect: On a 6+, remove the target from the battlefield and set it up again wholly within 12\" of your general and more than 6\" from all enemy units.",
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Tzaangor Shaman"
+          },
+          "ability": {
+            "name": "Fold Reality",
+            "description": "The sorcerer contorts the very fabric of the cosmos, allowing their minions to slip from hither to thither in an eye-blink. Declare: Pick a visible friendly unit wholly within 12\" of your general to be the target, then make a casting roll of 2D6. Effect: On a 6+, remove the target from the battlefield and set it up again wholly within 12\" of your general and more than 6\" from all enemy units.",
+            "timing": "Your Hero Phase",
+            "frequency": "N/A",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Infernal Gateway",
+      "type": "Artefact of Power",
+      "timing": "Your Hero Phase",
+      "frequency": "N/A",
+      "description": "The sorcerer opens a portal to the Realm of Chaos, pulling enemies to their doom. Declare: Pick a visible enemy unit within 18\" of your general to be the target, then make a casting roll of 2D6. Effect: On a 5+, roll either 3 dice or a number of dice equal to the number of battle tactic cards you have discarded this battle. For each 4+, inflict 1 mortal damage on the target.",
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Tzaangor Shaman"
+          },
+          "ability": {
+            "name": "Infernal Gateway",
+            "description": "The sorcerer opens a portal to the Realm of Chaos, pulling enemies to their doom. Declare: Pick a visible enemy unit within 18\" of your general to be the target, then make a casting roll of 2D6. Effect: On a 5+, roll either 3 dice or a number of dice equal to the number of battle tactic cards you have discarded this battle. For each 4+, inflict 1 mortal damage on the target.",
+            "timing": "Your Hero Phase",
+            "frequency": "N/A",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Mutagenic Sorcery",
+      "type": "Artefact of Power",
+      "timing": "End of Any Turn",
+      "frequency": "N/A",
+      "description": "As warriors fall around the Tzaangors, some mutate to become the creature that struck them down. Declare: Pick a visible enemy unit within 12\" of your general to be the enemy target. Then, pick a friendly Tzaangors unit in combat with the enemy target to be the friendly target. Effect: Roll a D3. On a 2+: Inflict an amount of mortal damage on the enemy target equal to the roll. You can return 1 slain model to the friendly target.",
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Tzaangor Shaman"
+          },
+          "ability": {
+            "name": "Mutagenic Sorcery",
+            "description": "As warriors fall around the Tzaangors, some mutate to become the creature that struck them down. Declare: Pick a visible enemy unit within 12\" of your general to be the enemy target. Then, pick a friendly Tzaangors unit in combat with the enemy target to be the friendly target. Effect: Roll a D3. On a 2+: Inflict an amount of mortal damage on the enemy target equal to the roll. You can return 1 slain model to the friendly target.",
+            "timing": "End of Any Turn",
+            "frequency": "N/A",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    }
+  ],
+  "units": [
+    {
+      "name": "Tzaangor Shaman",
+      "backgroundPosition": 50,
+      "stats": { "move": "14\"", "health": 6, "control": 2, "save": "5+" },
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        { "name": "Staff of Change and Ritual Dagger", "attacks": 3, "hit": "4+", "wound": "3+", "rend": 1, "damage": "D3" },
+        { "name": "Disc’s Teeth and Horns", "attacks": 2, "hit": "4+", "wound": "3+", "rend": 1, "damage": "D3", "abilities": [{ "name": "Companion", "description": "Unless otherwise specified, attacks made by this weapon cannot get an improvement to their hit, wound or weapon characteristics." }] }
+      ],
+      "abilities": [
+        {
+          "name": "Mutative Aura",
+          "type": "Ability",
+          "timing": "Your Hero Phase",
+          "frequency": "N/A",
+          "description": "Those who strike a Tzaangor Shaman are oft reduced to bubbling pools of twisted flesh. Declare: Pick a visible enemy unit within 18\" of this unit to be the target, then make a casting roll of 2D6. Effect: On a 7+, until the start of your next turn, each time an unmodified hit roll for a combat attack made by the target is 1, inflict 1 mortal damage on the target after the Fight ability has been resolved."
+        }
+      ],
+      "keywords": ["HERO", "WIZARD", "CAVALRY", "FLY"]
+    },
+    {
+      "name": "Tzaangor Enlightened",
+      "backgroundPosition": 50,
+      "stats": { "move": "14\"", "health": 4, "control": 1, "save": "4+" },
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        { "name": "Tzeentchian Spear and Vicious Beak", "attacks": 3, "hit": "4+", "wound": "3+", "rend": 1, "damage": 2 },
+        { "name": "Disc’s Teeth and Horns", "attacks": 2, "hit": "4+", "wound": "3+", "rend": 1, "damage": "D3", "abilities": [{ "name": "Companion", "description": "Unless otherwise specified, attacks made by this weapon cannot get an improvement to their hit, wound or weapon characteristics." }] }
+      ],
+      "abilities": [
+        {
+          "name": "Deliver on Fate",
+          "type": "Ability",
+          "timing": "Passive",
+          "frequency": "N/A",
+          "description": "When on the back foot, the Enlightened use the knowledge they have of their enemy’s past battles to predict their movements, taking great satisfaction in running their destined prey to ground. Effect: Add 1 to charge rolls for this unit while you are the underdog."
+        }
+      ],
+      "keywords": ["CAVALRY", "FLY"]
+    },
+    {
+      "name": "Tzaangor Skyfires",
+      "backgroundPosition": 50,
+      "stats": { "move": "14\"", "health": 4, "control": 1, "save": "4+" },
+      "rangedWeapons": [
+        { "name": "Arrow of Fate", "range": "18\"", "attacks": 2, "hit": "4+", "wound": "3+", "rend": 1, "damage": 2 }
+      ],
+      "meleeWeapons": [
+        { "name": "Bow Stave and Vicious Beak", "attacks": 1, "hit": "4+", "wound": "3+", "rend": "-", "damage": 1 },
+        { "name": "Disc’s Teeth and Horns", "attacks": 2, "hit": "4+", "wound": "3+", "rend": 1, "damage": "D3", "abilities": [{ "name": "Companion", "description": "Unless otherwise specified, attacks made by this weapon cannot get an improvement to their hit, wound or weapon characteristics." }] }
+      ],
+      "abilities": [
+        {
+          "name": "Destined Quarry",
+          "type": "Ability",
+          "timing": "Your Shooting Phase",
+          "frequency": "N/A",
+          "description": "Skyfires often select a target to utterly obliterate and erase from the tapestry of fate. Declare: Pick an enemy unit that had any damage points allocated to it this phase by this unit’s shooting attacks to be the target. Effect: Add 1 to hit rolls for combat attacks made by friendly units that target that enemy unit for the rest of the turn."
+        }
+      ],
+      "keywords": ["CAVALRY", "FLY"]
+    },
+    {
+      "name": "Tzaangors",
+      "backgroundPosition": 50,
+      "stats": { "move": "6\"", "health": 2, "control": 1, "save": "5+" },
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        { "name": "Savage Blades and Vicious Beak", "attacks": 3, "hit": "4+", "wound": "3+", "rend": 1, "damage": 1 }
+      ],
+      "abilities": [
+        {
+          "name": "Eldritch Raiders",
+          "type": "Ability",
+          "timing": "Passive",
+          "frequency": "N/A",
+          "description": "Tzaangors plunge into enemy lands, desperately seeking the arcane trinkets and treasures they crave – as well as victims to be transformed in their own bird-like image. Effect: Add 1 to wound rolls for this unit’s attacks while it is wholly within enemy territory."
+        }
+      ],
+      "keywords": ["INFANTRY"]
+    }
+  ]
+}

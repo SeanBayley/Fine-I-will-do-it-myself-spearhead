@@ -1,0 +1,237 @@
+{
+  "factionName": "Sylvaneth",
+  "factionId": "sylvaneth",
+  "spearheadName": "Spitewing Flight",
+  "spearheadId": "spitewing-flight",
+  "lore": "<h2>Spitewing Flight</h2><p>Ever since the restoration of the Oak of Ages Past and the Rite of Life, that grand ritual performed by Alarielle to reverse the effects of the Necroquake, the sound of huge, buzzing wings overhead has been heard across the domains of the Everqueen. Despoilers of nature have learned to dread that sound, for it often heralds the coming of a Spitewing Flight, an aerial squadron of elite Sylvaneth riders sent to destroy an emerging enemy threat.</p><p>This fast-moving formation is led by an Arch-Revenant, a winged forest spirit whose experience of battle encompasses many long seasons. These superlative commanders draw upon the rich bounty of shared memories within the spirit-song to trace paths though the thickest wilds, striking wherever their quarry is weakest. Gossamid Archers open hostilities with a rain of living arrows that eat through flesh, whilst Spiterider Lancers charge forth to slay their targets with magical spears and the ripping mandibles of their beloved dragonspite mounts. Finally, Revenant Seekers swoop down in the wake of the initial strike, scattering the survivors and reaping lives with each deft strike from their gleaming sickles.</p><p><em>‘The enemy already fears the shadows of the forest. Let us teach them to dread the open skies as well.’</em><br>– Arch-Revenant Gilriss of Athelwyrd</p>",
+  "spearheadComposition": [
+    "General: 1 Arch-Revenant",
+    "Units:",
+    "5 Gossamid Archers",
+    "3 Spiterider Lancers",
+    "3 Revenant Seekers"
+  ],
+  "armyRules": [
+    {
+      "name": "Target of Vengeance",
+      "type": "Battle Trait",
+      "timing": "Start of Battle Round",
+      "frequency": "Once Per Battle Round (Army)",
+      "description": "The Spitewing Flight engages one foe at a time, swooping down to annihilate them before selecting a new target. Declare: If there is no enemy quarry on the battlefield, pick an enemy unit on the battlefield to be the target. Effect: The target is the quarry for the rest of the battle."
+    },
+    {
+      "name": "Airborne Cohesion",
+      "type": "Battle Trait",
+      "timing": "Passive",
+      "frequency": "N/A",
+      "description": "These warriors fly in tight formation, their dragonspites perfectly attuned to the movements of their kin. Effect: Friendly units have a coherency range of 2\"."
+    },
+    {
+      "name": "Song of the Hunt",
+      "type": "Battle Trait",
+      "timing": "Passive",
+      "frequency": "N/A",
+      "description": "The warriors of a Spitewing Flight are energised by the increasingly harmonious notes of the spirit-song as they fight, building momentum with every defeated foe. Effect: You gain 1 chord each time an enemy quarry is destroyed. The following cumulative effects apply depending on the number of chords you have: 1 chord – Simple: Add 1 to run rolls and charge rolls for friendly units while they are within 9\" of the enemy quarry. 2 chords – Tuneful: Add 1 to hit rolls for friendly units’ attacks while they are within 9\" of the enemy quarry. 3+ chords – Melodic: Add 1 to wound rolls for friendly units’ attacks while they are within 9\" of the enemy quarry."
+    }
+  ],
+  "regimentAbilities": [
+    {
+      "name": "Leaves on the Wind",
+      "type": "Regiment Ability",
+      "timing": "End of Any Turn",
+      "frequency": "Once Per Battle (Army)",
+      "description": "These warriors attack swiftly and then retreat into the cover of the canopy. Declare: Pick a friendly unit that is in combat to be the target. Effect: The target can immediately use the ‘Retreat’ ability as if it were your movement phase and no mortal damage is inflicted on it if it does so.",
+      "usage": {
+        "max_uses": 1,
+        "reset_period": "per_battle"
+      }
+    },
+    {
+      "name": "Lifebringers",
+      "type": "Regiment Ability",
+      "timing": "End of Any Turn",
+      "frequency": "Once Per Turn (Army)",
+      "description": "Hailing from the vast boughs of the Oak of Ages Past, the life-giving magic of Ghyran permeates the sap-blood of these warriors and their steeds, causing their wounds to heal nigh instantaneously. Effect: Heal (D3) each friendly unit.",
+      "usage": {
+        "max_uses": 1,
+        "reset_period": "per_turn"
+      }
+    }
+  ],
+  "enhancements": [
+    {
+      "name": "Head of the Hunt",
+      "type": "Artefact of Power",
+      "timing": "Passive",
+      "frequency": "N/A",
+      "description": "This warrior venerates the Hunter God Kurnoth as much as Alarielle. To them, the pursuit of the prey is a sacred act. Effect: Add 1 to the Rend characteristic of your general’s melee weapons while the enemy quarry is within 9\" of and visible to them.",
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Arch-Revenant"
+          },
+          "ability": {
+            "name": "Head of the Hunt",
+            "description": "This warrior venerates the Hunter God Kurnoth as much as Alarielle. To them, the pursuit of the prey is a sacred act. Effect: Add 1 to the Rend characteristic of your general’s melee weapons while the enemy quarry is within 9\" of and visible to them.",
+            "timing": "Passive",
+            "frequency": "N/A",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Zephyrkin",
+      "type": "Artefact of Power",
+      "timing": "Reaction: You declared a Fight ability for your general",
+      "frequency": "N/A",
+      "description": "The bond that this Arch-Revenant has with their companion zephyrspite is so strong that they can perform hit-and-run attacks with bewildering agility. Effect: If your general charged this turn, they can move up to 2D6\" after that Fight ability has been resolved. They cannot end that move in combat.",
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Arch-Revenant"
+          },
+          "ability": {
+            "name": "Zephyrkin",
+            "description": "The bond that this Arch-Revenant has with their companion zephyrspite is so strong that they can perform hit-and-run attacks with bewildering agility. Effect: If your general charged this turn, they can move up to 2D6\" after that Fight ability has been resolved. They cannot end that move in combat.",
+            "timing": "Reaction: You declared a Fight ability for your general",
+            "frequency": "N/A",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Bold Spirit",
+      "type": "Artefact of Power",
+      "timing": "Any Hero Phase",
+      "frequency": "Once Per Battle (Army)",
+      "description": "Thrusting their glaive towards the foe with a strident war cry, the Arch-Revenant inspires their warriors to fight with all they have. Effect: For the rest of the turn, add 1 to wound rolls for friendly units’ combat attacks while they are within your general’s combat range.",
+      "usage": {
+        "max_uses": 1,
+        "reset_period": "per_battle"
+      },
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Arch-Revenant"
+          },
+          "ability": {
+            "name": "Bold Spirit",
+            "description": "Thrusting their glaive towards the foe with a strident war cry, the Arch-Revenant inspires their warriors to fight with all they have. Effect: For the rest of the turn, add 1 to wound rolls for friendly units’ combat attacks while they are within your general’s combat range.",
+            "timing": "Any Hero Phase",
+            "frequency": "Once Per Battle (Army)",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Cunning Pursuer",
+      "type": "Artefact of Power",
+      "timing": "Passive",
+      "frequency": "N/A",
+      "description": "The Arch-Revenant feigns weakness, baiting the enemy into being surrounded by the swarm. Effect: While your general is in combat, add 1 to charge rolls for friendly units wholly within 12\" of them. Add 2 instead while your general is in combat with the quarry.",
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Arch-Revenant"
+          },
+          "ability": {
+            "name": "Cunning Pursuer",
+            "description": "The Arch-Revenant feigns weakness, baiting the enemy into being surrounded by the swarm. Effect: While your general is in combat, add 1 to charge rolls for friendly units wholly within 12\" of them. Add 2 instead while your general is in combat with the quarry.",
+            "timing": "Passive",
+            "frequency": "N/A",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    }
+  ],
+  "units": [
+    {
+      "name": "Arch-Revenant",
+      "backgroundPosition": 50,
+      "stats": { "move": "12\"", "health": 6, "control": 2, "save": "4+" },
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        { "name": "Arch-Revenant’s Glaive", "attacks": 5, "hit": "3+", "wound": "4+", "rend": 1, "damage": 2, "abilities": [] }
+      ],
+      "abilities": [
+        {
+          "name": "Heartwood Hunting Horn",
+          "type": "Ability",
+          "timing": "Your Hero Phase",
+          "frequency": "N/A",
+          "description": "Grown in the forests of Kurnotheal, this horn emits a bold note that sends the thrill of the hunt rushing through the veins of their warriors. Declare: Pick a visible friendly unit wholly within 12\" of this unit to be the target. Effect: Until the start of your next turn, when determining which effects of the ‘Song of the Hunt’ ability apply to the target, you count as having 1 additional chord."
+        }
+      ],
+      "keywords": ["HERO", "INFANTRY", "FLY"]
+    },
+    {
+      "name": "Gossamid Archers",
+      "backgroundPosition": 50,
+      "stats": { "move": "12\"", "health": 2, "control": 1, "save": "5+" },
+      "rangedWeapons": [
+        { "name": "Gossamid Bow", "range": "12\"", "attacks": 2, "hit": "3+", "wound": "4+", "rend": 1, "damage": 1, "abilities": [{ "name": "Shoot in Combat", "description": "This weapon can be used to shoot even while this unit is in combat." }] }
+      ],
+      "meleeWeapons": [
+        { "name": "Cruel Talons", "attacks": 1, "hit": "3+", "wound": "4+", "rend": "-", "damage": 1, "abilities": [] }
+      ],
+      "abilities": [
+        {
+          "name": "Zephyrspites",
+          "type": "Ability",
+          "timing": "Reaction: You declared a Shoot ability for this unit",
+          "frequency": "N/A",
+          "description": "These symbiotic winged spites offer their hosts unparalleled manoeuvrability, allowing them to swiftly reposition after loosing a deadly volley. Effect: After that Shoot ability has been resolved, this unit can move up to D6\". It cannot move into combat during any part of that move."
+        }
+      ],
+      "keywords": ["INFANTRY", "FLY"]
+    },
+    {
+      "name": "Spiterider Lancers",
+      "backgroundPosition": 50,
+      "stats": { "move": "12\"", "health": 5, "control": 2, "save": "4+" },
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        { "name": "Spiterider Lance", "attacks": 3, "hit": "3+", "wound": "4+", "rend": 1, "damage": 1, "abilities": [{ "name": "Charge (+1 Damage)", "description": "Add 1 to the Damage characteristic of this weapon if this unit charged this turn." }] },
+        { "name": "Dragonspite’s Mandibles", "attacks": 3, "hit": "4+", "wound": "3+", "rend": 1, "damage": 2, "abilities": [{ "name": "Companion", "description": "Unless otherwise specified, attacks made by this weapon cannot get an improvement to their hit, wound or weapon characteristics." }] }
+      ],
+      "abilities": [
+        {
+          "name": "Spiterider Charge",
+          "type": "Ability",
+          "timing": "Any Charge Phase",
+          "frequency": "N/A",
+          "description": "Lance-armed Spiteriders train to inflict the greatest damage possible on the charge, destroying chosen targets in a series of blistering attacks. Declare: If this unit charged this phase, pick a visible enemy unit within 1\" of it to be the target. Effect: Roll a D3. Add 1 to the roll if the target is the enemy quarry. On a 2+, inflict an amount of mortal damage on the target equal to the roll."
+        }
+      ],
+      "keywords": ["CAVALRY", "FLY"]
+    },
+    {
+      "name": "Revenant Seekers",
+      "backgroundPosition": 50,
+      "stats": { "move": "12\"", "health": 5, "control": 2, "save": "4+" },
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        { "name": "Seeker’s Sickle", "attacks": 3, "hit": "3+", "wound": "4+", "rend": 1, "damage": 1, "abilities": [{ "name": "Crit (Mortal)", "description": "If you roll a Critical Hit when attacking with this weapon, that attack inflicts mortal damage on the target equal to the weapon's Damage characteristic, instead of the normal damage." }] },
+        { "name": "Dragonspite’s Mandibles", "attacks": 3, "hit": "4+", "wound": "3+", "rend": 1, "damage": 2, "abilities": [{ "name": "Companion", "description": "Unless otherwise specified, attacks made by this weapon cannot get an improvement to their hit, wound or weapon characteristics." }] }
+      ],
+      "abilities": [
+        {
+          "name": "Deafening Drone",
+          "type": "Ability",
+          "timing": "Any Combat Phase",
+          "frequency": "N/A",
+          "description": "Revenant Seekers circle over the melee, cutting throats and piercing skulls with swipes of their sickles. The buzzing roar of their dragonspites’ wings soon disorientate enemies who engage them in protracted combat. Declare: If this unit did not charge this turn, pick an enemy unit in combat with it to be the target. Effect: Roll a dice. If the roll exceeds the target’s Control characteristic, subtract 1 from the Attacks characteristic of the target’s melee weapons for the rest of the turn."
+        }
+      ],
+      "keywords": ["CAVALRY", "FLY"]
+    }
+  ]
+}

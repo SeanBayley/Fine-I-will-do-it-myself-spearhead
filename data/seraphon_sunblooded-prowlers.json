@@ -1,0 +1,262 @@
+{
+  "factionName": "Seraphon",
+  "factionId": "seraphon",
+  "spearheadName": "Sunblooded Prowlers",
+  "spearheadId": "sunblooded-prowlers",
+  "lore": "<h2>Sunblooded Prowlers</h2><p>Stealth and brutality epitomise a band of Sunblood Prowlers. These expert hunters are relentless seekers of prey, Seraphon charged with the eradication of specific threats to their slann lords’ enigmatic plans. Once they have the scent of a foe, nothing save death can dissuade them from their task.</p><p>An eclectic but adaptable force, the Sunblooded Prowlers are drawn together under an astral confluence sacred to three of the mighty Old Ones. The chameleonic Hunters of Huanchi are fast-moving and able to seize ground for the slower saurus to exploit. These warriors are the brute strength of the cohort, a solid and unyielding block of scaly flesh. Their saurus leader and his warriors form the Sunblood Pack, and little can withstand their ferocity. Accompanied by its skink Sun Acolytes blessed by Itzl, a Spawn of Chotec delivers gouts of flaming acid, whilst Terrawings bite and hinder. Foes are quickly run to ground by these ruthless Seraphon, and woe betide any who incur their ire.</p><p><em>‘Warmbloods trespass. Warmbloods will die.’ – Kro-Jax, the Aegis</em></p>",
+  "spearheadComposition": [
+    "General: 1 Sunblood Pack with Venomites token",
+    "Units:",
+    "5 Saurus Warriors",
+    "5 Saurus Warriors",
+    "5 Hunters of Huanchi",
+    "5 Hunters of Huanchi",
+    "3 Terrawings",
+    "1 Spawn of Chotec"
+  ],
+  "armyRules": [
+    {
+      "name": "Hidden Hunters",
+      "type": "Battle Trait",
+      "timing": "Passive",
+      "frequency": "N/A",
+      "description": "The Hunters of Huanchi can blend in with their surroundings and vanish from sight. Your 2 Hunters of Huanchi units and the Spawn of Chotec are not set up during the deployment phase. Instead, from the third battle round onwards, they can use the following ability:"
+    },
+    {
+      "name": "Chameleon Ambush",
+      "type": "Battle Trait",
+      "timing": "Your Movement Phase",
+      "frequency": "N/A",
+      "description": "The Hunters of Huanchi and the Spawn of Chotec emerge from hiding to unleash a hail of potent poisoned projectiles. Effect: Set up this unit anywhere on the battlefield more than 6\" from all enemy units."
+    },
+    {
+      "name": "Vengeance of Azyr",
+      "type": "Battle Trait",
+      "timing": "End of Any Turn",
+      "frequency": "N/A",
+      "description": "The celestite weapons carried by the warriors of a Sunblooded Prowlers host are supercharged with the power of Azyr. Declare: Pick each enemy unit in combat with a friendly Saurus unit to be the targets. Effect: Roll a dice for each target. On a 4+, inflict 1 mortal damage on the target."
+    }
+  ],
+  "regimentAbilities": [
+    {
+      "name": "Scaled Aegis",
+      "type": "Regiment Ability",
+      "timing": "Your Hero Phase",
+      "frequency": "Once Per Turn (Army)",
+      "description": "The tenacity of the saurus Sunbloods is legendary, and that of the cohorts under their command equally so. Declare: Pick a friendly Saurus unit to be the target. Effect: Roll a dice. On a 3+, that unit has Ward (6+) until the start of your next turn.",
+      "usage": {
+        "max_uses": 1,
+        "reset_period": "per_turn"
+      }
+    },
+    {
+      "name": "Followers of Huanchi",
+      "type": "Regiment Ability",
+      "timing": "Your Shooting Phase",
+      "frequency": "Once Per Turn (Army)",
+      "description": "Huanchi guides the shots of the skinks and their bestial companions. Declare: Pick a friendly Skink unit to be the target. Effect: Roll a dice. On a 3+, the target’s ranged weapons have Crit (Auto-wound) for the rest of the turn, including Companion weapons.",
+      "usage": {
+        "max_uses": 1,
+        "reset_period": "per_turn"
+      }
+    }
+  ],
+  "enhancements": [
+    {
+      "name": "Instinctive Commander",
+      "type": "Artefact of Power",
+      "timing": "Your Hero Phase",
+      "frequency": "N/A",
+      "description": "The saurus Sunblood has no need to utter orders, his warriors advancing with instinctive understanding. Declare: Pick a visible friendly unit wholly within 12\" of your general and not in combat to be the target. Effect: Roll a dice. On a 3+, the target can immediately use the ‘Normal Move’ ability as if it were your movement phase.",
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Sunblood Pack"
+          },
+          "ability": {
+            "name": "Instinctive Commander",
+            "description": "The saurus Sunblood has no need to utter orders, his warriors advancing with instinctive understanding. Declare: Pick a visible friendly unit wholly within 12\" of your general and not in combat to be the target. Effect: Roll a dice. On a 3+, the target can immediately use the ‘Normal Move’ ability as if it were your movement phase.",
+            "timing": "Your Hero Phase",
+            "frequency": "N/A",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Savage Mauling",
+      "type": "Artefact of Power",
+      "timing": "Any Combat Phase",
+      "frequency": "N/A",
+      "description": "Once the saurus Sunblood begins the dismemberment of the enemy, even mystical defences crumble under his terrible strength. Declare: Pick an enemy unit in combat with your general to be the target. Effect: Ward rolls cannot be made for the target for the rest of the turn.",
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Sunblood Pack"
+          },
+          "ability": {
+            "name": "Savage Mauling",
+            "description": "Once the saurus Sunblood begins the dismemberment of the enemy, even mystical defences crumble under his terrible strength. Declare: Pick an enemy unit in combat with your general to be the target. Effect: Ward rolls cannot be made for the target for the rest of the turn.",
+            "timing": "Any Combat Phase",
+            "frequency": "N/A",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Venomite Swarm",
+      "type": "Artefact of Power",
+      "timing": "Any Combat Phase",
+      "frequency": "N/A",
+      "description": "Lethal venom drips from the fangs and claws of Sotek’s Venomites. Declare: Pick an enemy unit in combat with your general to be the target. Effect: If your general’s Venomites token is on the battlefield, roll a D3. On a 1, remove that token from the battlefield. On a 2+, inflict an amount of mortal damage on the target equal to the roll.",
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Sunblood Pack"
+          },
+          "ability": {
+            "name": "Venomite Swarm",
+            "description": "Lethal venom drips from the fangs and claws of Sotek’s Venomites. Declare: Pick an enemy unit in combat with your general to be the target. Effect: If your general’s Venomites token is on the battlefield, roll a D3. On a 1, remove that token from the battlefield. On a 2+, inflict an amount of mortal damage on the target equal to the roll.",
+            "timing": "Any Combat Phase",
+            "frequency": "N/A",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Blessed by the Old Ones",
+      "type": "Artefact of Power",
+      "timing": "End of Any Turn",
+      "frequency": "N/A",
+      "description": "The Sunblood is whisked away by powers unseen moments before a fatal blow can fall, perhaps granting his indomitable spirit time enough to bring him to his feet once more. Declare: Your general must use this ability if it has been destroyed. Roll a dice. Effect: On a 2+, you can set up a replacement unit with 1 Sunblood model anywhere on the battlefield more than 6\" from all enemy units.",
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Sunblood Pack"
+          },
+          "ability": {
+            "name": "Blessed by the Old Ones",
+            "description": "The Sunblood is whisked away by powers unseen moments before a fatal blow can fall, perhaps granting his indomitable spirit time enough to bring him to his feet once more. Declare: Your general must use this ability if it has been destroyed. Roll a dice. Effect: On a 2+, you can set up a replacement unit with 1 Sunblood model anywhere on the battlefield more than 6\" from all enemy units.",
+            "timing": "End of Any Turn",
+            "frequency": "N/A",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    }
+  ],
+  "units": [
+    {
+      "name": "Sunblood Pack",
+      "backgroundPosition": 50,
+      "stats": { "move": "5\"", "health": 3, "control": 1, "save": "4+" },
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        { "name": "Celestite Weapons", "attacks": 3, "hit": "3+", "wound": "3+", "rend": 1, "damage": 2, "abilities": [] }
+      ],
+      "abilities": [
+        {
+          "name": "Scaled Protectors",
+          "type": "Ability",
+          "timing": "Passive",
+          "frequency": "N/A",
+          "description": "The saurus bodyguard know no other purpose than to follow and protect their Sunblood leader until their dying breath. Effect: While this unit includes a Sunblood, ignore the first damage point that would be allocated to this unit each phase and add 1 to this unit’s control score."
+        },
+        {
+          "name": "Savage Bellow",
+          "type": "Ability",
+          "timing": "Your Hero Phase",
+          "frequency": "N/A",
+          "description": "The Sunblood looses a fearsome bellow, inspiring a fearsome savagery in his warriors. Declare: Pick a visible friendly unit wholly within 12\" of this unit to be the target and roll a dice. Effect: On a 3+, the target’s weapons have Crit (2 Hits) for the rest of the turn, including Companion weapons."
+        }
+      ],
+      "keywords": ["HERO", "INFANTRY", "SAURUS"]
+    },
+    {
+      "name": "Spawn of Chotec",
+      "backgroundPosition": 50,
+      "stats": { "move": "5\"", "health": 8, "control": 1, "save": "5+" },
+      "rangedWeapons": [
+        { "name": "Glob of Flame Acid", "range": "16\"", "attacks": 1, "hit": "4+", "wound": "2+", "rend": 2, "damage": "D3+3", "abilities": [{ "name": "Companion", "description": "Unless otherwise specified, attacks made by this weapon cannot get an improvement to their hit, wound or weapon characteristics." }] }
+      ],
+      "meleeWeapons": [
+        { "name": "Fiery Maw", "attacks": 3, "hit": "3+", "wound": "3+", "rend": 2, "damage": 3, "abilities": [{ "name": "Companion", "description": "Unless otherwise specified, attacks made by this weapon cannot get an improvement to their hit, wound or weapon characteristics." }] }
+      ],
+      "abilities": [
+        {
+          "name": "Sun Acolytes",
+          "type": "Ability",
+          "timing": "Passive",
+          "frequency": "N/A",
+          "description": "The Sun Acolytes that accompany a Spawn of Chotec carry out complex tasks upon the battlefield safe in the knowledge that the salamander serves as a deadly deterrent to all threats. Effect: This unit has a crew of 3 Sun Acolytes that are tokens. Add 1 to this unit’s control score for each Sun Acolyte it has. If this unit has no Sun Acolytes, it has a maximum control score of 1. Each time you make an unmodified save roll of 1 for this unit, remove 1 of its Sun Acolytes from the battlefield after the Attack ability has been resolved (the damage point is still inflicted)."
+        }
+      ],
+      "keywords": ["BEAST", "SKINK"]
+    },
+    {
+      "name": "Saurus Warriors",
+      "backgroundPosition": 50,
+      "stats": { "move": "5\"", "health": 2, "control": 1, "save": "4+" },
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        { "name": "Celestite Club", "attacks": 2, "hit": "3+", "wound": "3+", "rend": 1, "damage": 1, "abilities": [] }
+      ],
+      "abilities": [
+        {
+          "name": "Ordered Cohorts",
+          "type": "Ability",
+          "timing": "Passive",
+          "frequency": "N/A",
+          "description": "Devoted servants of the Old Ones, Saurus Warriors are as intractable in defence as they are relentless upon the attack. Effect: Add 1 to save rolls for this unit while it is contesting an objective you control."
+        }
+      ],
+      "keywords": ["INFANTRY", "SAURUS"]
+    },
+    {
+      "name": "Hunters of Huanchi",
+      "backgroundPosition": 50,
+      "stats": { "move": "8\"", "health": 1, "control": 1, "save": "6+" },
+      "rangedWeapons": [
+        { "name": "Dartpipe", "range": "10\"", "attacks": 2, "hit": "3+", "wound": "3+", "rend": "-", "damage": 1, "abilities": [] }
+      ],
+      "meleeWeapons": [
+        { "name": "Feeble Claws", "attacks": 1, "hit": "4+", "wound": "5+", "rend": "-", "damage": 1, "abilities": [] }
+      ],
+      "abilities": [
+        {
+          "name": "Star-Venom",
+          "type": "Ability",
+          "timing": "Any Shooting Phase",
+          "frequency": "N/A",
+          "description": "The blowdarts used by the Hunters of Huanchi are coated in deadly toxins. Declare: Pick an enemy unit that had any damage points allocated to it this turn by attacks made with this unit’s Dartpipes to be the target. Effect: Roll a dice. On a 2+, subtract 1 from wound rolls for the target’s combat attacks for the rest of the turn."
+        }
+      ],
+      "keywords": ["INFANTRY", "SKINK"]
+    },
+    {
+      "name": "Terrawings",
+      "backgroundPosition": 50,
+      "stats": { "move": "12\"", "health": 2, "control": 1, "save": "5+" },
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        { "name": "Snapping Beaks", "attacks": 3, "hit": "4+", "wound": "4+", "rend": "-", "damage": 1, "abilities": [{ "name": "Companion", "description": "Unless otherwise specified, attacks made by this weapon cannot get an improvement to their hit, wound or weapon characteristics." }] }
+      ],
+      "abilities": [
+        {
+          "name": "Nerve-Shredding Screeches",
+          "type": "Ability",
+          "timing": "Any Combat Phase",
+          "frequency": "N/A",
+          "description": "The shrill cries of a Terrawing flock can cause disarray across the enemy line. Declare: Pick an enemy unit in combat with this unit to be the target. Effect: Roll a dice. On a 4+, subtract 1 from hit rolls for the target’s combat attacks for the rest of the turn."
+        }
+      ],
+      "keywords": ["BEAST", "FLY", "REINFORCEMENTS"]
+    }
+  ]
+}

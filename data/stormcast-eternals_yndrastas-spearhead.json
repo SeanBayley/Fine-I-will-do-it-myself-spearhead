@@ -1,0 +1,245 @@
+{
+  "factionName": "Stormcast Eternals",
+  "factionId": "stormcast-eternals",
+  "spearheadName": "Yndrasta’s Spearhead",
+  "spearheadId": "yndrastas-spearhead",
+  "lore": "<h2>Yndrasta’s Spearhead</h2><p>The warriors under Yndrasta’s command ensure that the enemy overextend themselves before the killing strike is dealt. That deadly blow is almost always struck by Sigmar’s Huntress herself. It is her spear that plunges into the heart of the enemy’s most monstrous champion, and it is her hand that raises their decapitated head to the skies to the thunder of Sigmar’s approval.</p><p>Yndrasta is one of Sigmar’s mightiest champions, her role to hunt down the deadliest and most evil of foes. Her Spearhead formation works in two distinct elements. The first is based around a small force of Vanquishers that strike from the heavens in a blinding column of lightning. At their head, a Knight-Vexillor raises a magical Banner of Apotheosis to heal any wounds they suffer, while a Stormstrike Chariot adds some serious punch to their charge. When the foe musters a counter-attack, its commanders and warbeasts seeking to overrun the Stormcast Eternals infantry, the second part of this dual assault descends in a blaze of force. Here the Annihilators are in their element, their meteoric charge crushing all but the most formidable foes. Yndrasta, waiting for the foe to reveal their hand, is often the last to strike – and when she does so, she is quite capable of slaying even a rampaging gargant with a series of pinpoint spear-thrusts.</p><p><em>‘Let the vengeance of the God-King blast these fools from our sight. Attack!’</em><br>– Yndrasta, the Celestial Spear</p>",
+  "spearheadComposition": [
+    "General: 1 Yndrasta, the Celestial Spear",
+    "Units:",
+    "1 Knight-Vexillor",
+    "3 Annihilators",
+    "5 Vanquishers",
+    "5 Vanquishers",
+    "Stormstrike Chariot"
+  ],
+  "armyRules": [
+    {
+      "name": "Lightning-Strike Arrival",
+      "type": "Battle Trait",
+      "timing": "Your Movement Phase",
+      "frequency": "N/A",
+      "description": "Upon blessed bolts of lightning do the Stormcast Eternals ride to war, the furious rumble of thunder heralding their arrival. With a clap of thunder, Yndrasta and her allies strike down onto the battlefield. Effect: Set up this unit anywhere on the battlefield more than 6\" from all enemy units."
+    }
+  ],
+  "regimentAbilities": [
+    {
+      "name": "Drive Them Back",
+      "type": "Regiment Ability",
+      "timing": "End of Any Turn",
+      "frequency": "N/A",
+      "description": "Not an inch is given to the enemies of Sigmar. Declare: Pick any number of friendly units that are both contesting an objective and in combat. Effect: Each of those units can make a pile-in move (Core Rules, 15.3). For each unit that did so, pick an enemy unit within 1\" of it and roll a dice. On a 4+, inflict 1 mortal damage on that enemy unit."
+    },
+    {
+      "name": "Defend to the Last",
+      "type": "Regiment Ability",
+      "timing": "Passive",
+      "frequency": "N/A",
+      "description": "These fearless warriors refuse to fall until their task is completed. Effect: Friendly units have Ward (6+) while they are contesting an objective you control."
+    }
+  ],
+  "enhancements": [
+    {
+      "name": "The Prime Huntress",
+      "type": "Artefact of Power",
+      "timing": "Passive",
+      "frequency": "N/A",
+      "description": "Yndrasta relishes hunting the mightiest and most terrifying quarry. Effect: The Damage characteristic of Thengavar (Yndrasta’s spear) is 2D6 for attacks that target a Monster.",
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Yndrasta, the Celestial Spear"
+          },
+          "ability": {
+            "name": "The Prime Huntress",
+            "description": "Yndrasta relishes hunting the mightiest and most terrifying quarry. Effect: The Damage characteristic of Thengavar (Yndrasta’s spear) is 2D6 for attacks that target a Monster.",
+            "timing": "Passive",
+            "frequency": "N/A",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Strike with the Tempest’s Rage",
+      "type": "Artefact of Power",
+      "timing": "Passive",
+      "frequency": "N/A",
+      "description": "Yndrasta’s enemies know that to catch her gaze is to be marked for annihilation. Effect: Your general has Strike-first if they charged in the same turn.",
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Yndrasta, the Celestial Spear"
+          },
+          "ability": {
+            "name": "Strike with the Tempest’s Rage",
+            "description": "Yndrasta’s enemies know that to catch her gaze is to be marked for annihilation. Effect: Your general has Strike-first if they charged in the same turn.",
+            "timing": "Passive",
+            "frequency": "N/A",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Dazzling Radiance",
+      "type": "Artefact of Power",
+      "timing": "Your Movement Phase",
+      "frequency": "Once Per Battle",
+      "description": "Yndrasta’s god-touched brilliance can call stranded Stormcast souls into the fray once more. Declare: Pick your general to use this ability if they were set up this phase. Effect: You can return 1 slain model to each friendly unit wholly within 12\" of your general.",
+      "usage": {
+        "max_uses": 1,
+        "reset_period": "per_battle"
+      },
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Yndrasta, the Celestial Spear"
+          },
+          "ability": {
+            "name": "Dazzling Radiance",
+            "description": "Yndrasta’s god-touched brilliance can call stranded Stormcast souls into the fray once more. Declare: Pick your general to use this ability if they were set up this phase. Effect: You can return 1 slain model to each friendly unit wholly within 12\" of your general.",
+            "timing": "Your Movement Phase",
+            "frequency": "Once Per Battle",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Hawk of the Celestial Skies",
+      "type": "Artefact of Power",
+      "timing": "Any Combat Phase",
+      "frequency": "Once Per Battle",
+      "description": "The sight of Yndrasta’s seraphic form inspires her warriors with immeasurable resolve. Effect: Until the end of the phase, add 1 to hit rolls for attacks made by friendly units while they are wholly within 12\" of your general.",
+      "usage": {
+        "max_uses": 1,
+        "reset_period": "per_battle"
+      },
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Yndrasta, the Celestial Spear"
+          },
+          "ability": {
+            "name": "Hawk of the Celestial Skies",
+            "description": "The sight of Yndrasta’s seraphic form inspires her warriors with immeasurable resolve. Effect: Until the end of the phase, add 1 to hit rolls for attacks made by friendly units while they are wholly within 12\" of your general.",
+            "timing": "Any Combat Phase",
+            "frequency": "Once Per Battle",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    }
+  ],
+  "units": [
+    {
+      "name": "Yndrasta, the Celestial Spear",
+      "backgroundPosition": 50,
+      "stats": { "move": "12\"", "health": 8, "control": 2, "save": "3+" },
+      "rangedWeapons": [
+        { "name": "Thengavar", "range": "12\"", "attacks": 1, "hit": "3+", "wound": "2+", "rend": 2, "damage": 4, "abilities": [{ "name": "Shoot in Combat", "description": "This weapon can be used to shoot even while this unit is in combat." }] }
+      ],
+      "meleeWeapons": [
+        { "name": "Blade of the High Heavens", "attacks": 5, "hit": "3+", "wound": "3+", "rend": 2, "damage": 3 }
+      ],
+      "abilities": [
+        {
+          "name": "Champion of Sigmar",
+          "type": "Ability",
+          "timing": "Any Combat Phase",
+          "frequency": "Once Per Battle",
+          "description": "Forged by Sigmar’s own hand, Yndrasta is protected by a divine aura so potent that swords and arrows simply rebound off her. Effect: This unit has Ward (5+) this phase.",
+          "usage": {
+            "max_uses": 1,
+            "reset_period": "per_battle"
+          }
+        }
+      ],
+      "keywords": ["HERO", "INFANTRY", "FLY", "WARD (6+)"]
+    },
+    {
+      "name": "Vanquishers",
+      "backgroundPosition": 50,
+      "stats": { "move": "5\"", "health": 2, "control": 1, "save": "3+" },
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        { "name": "Celestial Greatsword", "attacks": 2, "hit": "3+", "wound": "3+", "rend": 1, "damage": 1 }
+      ],
+      "abilities": [
+        {
+          "name": "Lightning Strikes",
+          "type": "Ability",
+          "timing": "Passive",
+          "frequency": "N/A",
+          "description": "Vanquishers utilise a stance that allows them to make a flurry of rapid strikes against a numerous foe. Effect: Add 1 to the Damage characteristic of this unit’s Celestial Greatswords for attacks that target an enemy unit that has 5 or more models."
+        }
+      ],
+      "keywords": ["INFANTRY"]
+    },
+    {
+      "name": "Knight-Vexillor",
+      "backgroundPosition": 50,
+      "stats": { "move": "5\"", "health": 6, "control": 5, "save": "3+" },
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        { "name": "Sigmarite Warblade", "attacks": 4, "hit": "3+", "wound": "3+", "rend": 1, "damage": 2 }
+      ],
+      "abilities": [
+        {
+          "name": "Banner of the Reforged",
+          "type": "Ability",
+          "timing": "Your Hero Phase",
+          "frequency": "N/A",
+          "description": "When a Banner of Apotheosis is planted, its energies heal flesh and restore armour. Declare: Pick a friendly unit wholly within 12\" of this unit to be the target. Effect: Heal (D3) the target. In addition, add 3 to that unit’s control score until the start of your next turn."
+        }
+      ],
+      "keywords": ["HERO", "INFANTRY"]
+    },
+    {
+      "name": "Annihilators",
+      "backgroundPosition": 50,
+      "stats": { "move": "4\"", "health": 3, "control": 1, "save": "2+" },
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        { "name": "Meteoric Hammer", "attacks": 3, "hit": "3+", "wound": "3+", "rend": 1, "damage": 2 }
+      ],
+      "abilities": [
+        {
+          "name": "Force of a Falling Star",
+          "type": "Ability",
+          "timing": "Any Charge Phase",
+          "frequency": "N/A",
+          "description": "As Annihilators build up momentum, their charge turns the shockwave of their arrival into a deadly bludgeoning assault. Declare: If this unit charged this phase and the unmodified charge roll was 8+, pick an enemy unit within 1\" of it to be the target. Effect: The target has Strike-last this turn."
+        }
+      ],
+      "keywords": ["INFANTRY"]
+    },
+    {
+      "name": "Stormstrike Chariot",
+      "backgroundPosition": 50,
+      "stats": { "move": "10\"", "health": 10, "control": 2, "save": "3+" },
+      "rangedWeapons": [
+        { "name": "Great Stormbow", "range": "18\"", "attacks": 2, "hit": "3+", "wound": "3+", "rend": 1, "damage": 1 }
+      ],
+      "meleeWeapons": [
+        { "name": "Stormstrike Axe", "attacks": 3, "hit": "3+", "wound": "3+", "rend": 1, "damage": 1 },
+        { "name": "Gryph-chargers’ Beaks and Claws", "attacks": 6, "hit": "4+", "wound": "3+", "rend": 1, "damage": 1, "abilities": [{ "name": "Companion", "description": "Unless otherwise specified, attacks made by this weapon cannot get an improvement to their hit, wound or weapon characteristics." }] }
+      ],
+      "abilities": [
+        {
+          "name": "Azyr Unleashed",
+          "type": "Ability",
+          "timing": "Any Charge Phase",
+          "frequency": "N/A",
+          "description": "The impact of a Stormstrike Chariot on the charge can obliterate even the most durable of shieldwalls. Declare: If this unit charged this phase, pick an enemy unit within 1\" of it to be the target and roll a dice. Effect: On a 2+, inflict D3 mortal damage on the target."
+        }
+      ],
+      "keywords": ["WAR MACHINE"]
+    }
+  ]
+}

@@ -89,7 +89,22 @@ document.addEventListener('DOMContentLoaded', () => {
         'daughters-of-khaine': { color: '#be123c', rgb: '190, 18, 60' },
         'cities-of-sigmar': { color: '#b91c1c', rgb: '185, 28, 28' },
         'helsmiths-of-hashut': { color: '#1f4d38', rgb: '31, 77, 56' },
-        'idoneth-deepkin': { color: '#0f766e', rgb: '15, 118, 110' }
+        'idoneth-deepkin': { color: '#0f766e', rgb: '15, 118, 110' },
+        nighthaunt: { color: '#67e8f9', rgb: '103, 232, 249' },
+        'maggotkin-of-nurgle': { color: '#a3a635', rgb: '163, 166, 53' },
+        'soulblight-gravelords': { color: '#9d174d', rgb: '157, 23, 77' },
+        'ogor-mawtribes': { color: '#b45309', rgb: '180, 83, 9' },
+        'blades-of-khorne': { color: '#dc2626', rgb: '220, 38, 38' },
+        'lumineth-realm-lords': { color: '#fde68a', rgb: '253, 230, 138' },
+        'flesh-eater-courts': { color: '#d4a5a5', rgb: '212, 165, 165' },
+        'slaves-to-darkness': { color: '#64748b', rgb: '100, 116, 139' },
+        'kharadron-overlords': { color: '#0ea5e9', rgb: '14, 165, 233' },
+        'hedonites-of-slaanesh': { color: '#d946ef', rgb: '217, 70, 239' },
+        'khazalite-holds': { color: '#ca8a04', rgb: '202, 138, 4' },
+        'sons-of-behemat': { color: '#a8a29e', rgb: '168, 162, 158' },
+        'gloomspite-gitz': { color: '#eab308', rgb: '234, 179, 8' },
+        fyreslayers: { color: '#f97316', rgb: '249, 115, 22' },
+        'disciples-of-tzeentch': { color: '#6366f1', rgb: '99, 102, 241' }
     };
 
     // Image folder names under /images (underscore style used by existing assets)

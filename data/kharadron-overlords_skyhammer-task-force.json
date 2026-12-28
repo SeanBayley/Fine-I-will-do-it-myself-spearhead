@@ -1,0 +1,254 @@
+{
+  "factionName": "Kharadron Overlords",
+  "factionId": "kharadron-overlords",
+  "spearheadName": "Skyhammer Task Force",
+  "spearheadId": "skyhammer-task-force",
+  "lore": "<h2>Skyhammer Task Force</h2><p>The Kharadron naval doctrine emphasises the swift and decisive application of intense firepower in order to seize profitable territory. On occasions where it is infeasible to deploy the full might of their sky-fleet in order to achieve this purpose, a Kharadron Admiral will often take charge of a single Arkanaut Frigate and a carefully selected retinue of trusted aeronauts, forming a heavy-hitting ad-hoc formation known as a Skyhammer Task Force.</p><p>The success of a Skyhammer Task Force relies first and foremost on the wondrous war machine that is the Arkanaut Frigate. As the vessel descends from the skies, it unleashes a hail of armour-shredding firepower, clearing a landing zone for the Arkanauts rappelling down from its gunwales. The Admiral commands this ground party personally, bellowing orders and blasting at the foe with their volley pistol, while airborne, endrin-clad Skywardens sweep the skies clear of threats. Once a foothold has been secured, the Frigate will swoop back in, slowing long enough for Arkanauts to tether themselves to its hull, hitching a ride on the vessel in order to outflank and plunder the next enemy position.</p><p><em>'Give me a single Arkanaut Frigate and I can bring down a city. Give me a dozen and I can conquer a nation.' &ndash; Admiral Rodran Grumborg of Barak-Nar</em></p>",
+  "spearheadComposition": [
+    "General: 1 Arkanaut Admiral",
+    "Units:",
+    "5 Arkanaut Company (incl. Skypike)",
+    "5 Arkanaut Company (incl. Light Skyhook and Aethermatic Volley Gun)",
+    "3 Skywardens",
+    "1 Arkanaut Frigate"
+  ],
+  "armyRules": [
+    {
+      "name": "Ply the Skies",
+      "type": "Battle Trait",
+      "timing": "Reaction: You declared a non-Charge Move ability for an Arkanaut Frigate",
+      "frequency": "N/A",
+      "description": "The Kharadron rule the skies of the realms with fleets of fearsome airships crewed by hardened duardin. Used By: The Arkanaut Frigate that is using that Move ability. Effect: Pick a friendly INFANTRY unit that is wholly within the combat range of that Arkanaut Frigate and not in combat to be transported. Remove that INFANTRY unit from the battlefield. Then, when the Arkanaut Frigate ends its Move, set up the INFANTRY unit on the battlefield again, wholly within the combat range of the Arkanaut Frigate and not in combat. A unit cannot use CHARGE abilities if it was transported in the same turn."
+    }
+  ],
+  "regimentAbilities": [
+    {
+      "name": "Assault Boat",
+      "type": "Regiment Ability",
+      "timing": "Your Movement Phase",
+      "frequency": "Once Per Battle",
+      "description": "The speed and manoeuvrability of the Arkanaut Frigate allows it to deliver Arkanaut Companies directly into the fray. Declare: Pick a friendly unit that was transported this turn to use this ability. Effect: That unit can still use Charge abilities later in the turn.",
+      "usage": {
+        "max_uses": 1,
+        "reset_period": "per_battle"
+      }
+    },
+    {
+      "name": "Disengage",
+      "type": "Regiment Ability",
+      "timing": "Your Movement Phase",
+      "frequency": "Once Per Battle",
+      "description": "At an officer's command, the vessel disengages with all guns blazing. Declare: Pick a friendly Arkanaut Frigate to use this ability. Effect: If that unit uses a Retreat ability this phase, no mortal damage is inflicted on it and it can still use Shoot abilities later in the turn.",
+      "usage": {
+        "max_uses": 1,
+        "reset_period": "per_battle"
+      }
+    }
+  ],
+  "enhancements": [
+    {
+      "name": "Masterwrought Armour",
+      "type": "Artefact of Power",
+      "timing": "Passive",
+      "frequency": "N/A",
+      "description": "This Admiral's finely crafted suit of armour is the acme of the armourer's art. Effect: Your general has Ward (6+).",
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Arkanaut Admiral"
+          },
+          "ability": {
+            "name": "Masterwrought Armour",
+            "description": "This Admiral's finely crafted suit of armour is the acme of the armourer's art. Effect: Your general has Ward (6+).",
+            "timing": "Passive",
+            "frequency": "N/A",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Flask of Vintage Gorogna",
+      "type": "Artefact of Power",
+      "timing": "Any Hero Phase",
+      "frequency": "Once Per Battle",
+      "description": "This rare duardin drink is said to be good for whatever ails you. Effect: Heal (D6) your general.",
+      "usage": {
+        "max_uses": 1,
+        "reset_period": "per_battle"
+      },
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Arkanaut Admiral"
+          },
+          "ability": {
+            "name": "Flask of Vintage Gorogna",
+            "description": "This rare duardin drink is said to be good for whatever ails you. Effect: Heal (D6) your general.",
+            "timing": "Any Hero Phase",
+            "frequency": "Once Per Battle",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    },
+    {
+      "name": "There's No Reward Without Risk",
+      "type": "Artefact of Power",
+      "timing": "Reaction: You declared a Charge ability for a unit wholly within 12\" of your general",
+      "frequency": "Once Per Battle",
+      "description": "Under the command of their Admiral, the crew close in on their prize without a moment's hesitation. Effect: You can re-roll the charge roll for that Charge ability.",
+      "usage": {
+        "max_uses": 1,
+        "reset_period": "per_battle"
+      },
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Arkanaut Admiral"
+          },
+          "ability": {
+            "name": "There's No Reward Without Risk",
+            "description": "Under the command of their Admiral, the crew close in on their prize without a moment's hesitation. Effect: You can re-roll the charge roll for that Charge ability.",
+            "timing": "Reaction: You declared a Charge ability for a unit wholly within 12\" of your general",
+            "frequency": "Once Per Battle",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Leave No Duardin Behind",
+      "type": "Artefact of Power",
+      "timing": "Your Hero Phase",
+      "frequency": "Once Per Battle",
+      "description": "With a rousing speech, the Admiral rallies his crew and steels their resolve. Declare: Pick a friendly Arkanaut Company unit wholly within 12\" of your general and roll a dice for each slain model from that unit. Effect: For each 4+, you can return 1 slain model to that unit.",
+      "usage": {
+        "max_uses": 1,
+        "reset_period": "per_battle"
+      },
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Arkanaut Admiral"
+          },
+          "ability": {
+            "name": "Leave No Duardin Behind",
+            "description": "With a rousing speech, the Admiral rallies his crew and steels their resolve. Declare: Pick a friendly Arkanaut Company unit wholly within 12\" of your general and roll a dice for each slain model from that unit. Effect: For each 4+, you can return 1 slain model to that unit.",
+            "timing": "Your Hero Phase",
+            "frequency": "Once Per Battle",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    }
+  ],
+  "units": [
+    {
+      "name": "Arkanaut Admiral",
+      "backgroundPosition": 50,
+      "stats": { "move": "4\"", "health": 6, "control": 2, "save": "3+" },
+      "rangedWeapons": [
+        { "name": "Masterwork Volley Pistol", "range": "10\"", "attacks": 3, "hit": "3+", "wound": "3+", "rend": 1, "damage": 2, "abilities": [{ "name": "Shoot in Combat", "description": "This weapon can be used to shoot even while this unit is in combat." }] }
+      ],
+      "meleeWeapons": [
+        { "name": "Skalfhammer", "attacks": 3, "hit": "3+", "wound": "2+", "rend": 1, "damage": 3 }
+      ],
+      "abilities": [
+        {
+          "name": "Always Take What You Are Owed",
+          "type": "Ability",
+          "timing": "Your Hero Phase",
+          "frequency": "N/A",
+          "description": "Following the decrees of the Code, the Admiral directs their fleet in the pursuit of profit and glory. Declare: Pick a friendly Arkanaut Company unit wholly within 12\" of this unit to be the target. Effect: Add D6 to the target's control score until the start of your next turn."
+        }
+      ],
+      "keywords": ["HERO", "INFANTRY"]
+    },
+    {
+      "name": "Skywardens",
+      "backgroundPosition": 50,
+      "stats": { "move": "12\"", "health": 2, "control": 1, "save": "4+" },
+      "rangedWeapons": [
+        { "name": "Vulcaniser Pistol", "range": "10\"", "attacks": 3, "hit": "3+", "wound": "3+", "rend": 1, "damage": 1, "abilities": [{ "name": "Shoot in Combat", "description": "This weapon can be used to shoot even while this unit is in combat." }] },
+        { "name": "Aethermatic Volley Gun", "range": "15\"", "attacks": "2D6", "hit": "4+", "wound": "4+", "rend": "-", "damage": 1 }
+      ],
+      "meleeWeapons": [
+        { "name": "Skypike", "attacks": 2, "hit": "3+", "wound": "3+", "rend": 1, "damage": 2, "abilities": [{ "name": "Crit (Mortal)", "description": "If you roll a Critical Hit when attacking with this weapon, that attack inflicts mortal damage on the target equal to the weapon's Damage characteristic, instead of the normal damage." }] },
+        { "name": "Gun Butt", "attacks": 1, "hit": "4+", "wound": "5+", "rend": "-", "damage": 1 }
+      ],
+      "abilities": [
+        {
+          "name": "Timed Charges",
+          "type": "Ability",
+          "timing": "End of Any Turn",
+          "frequency": "N/A",
+          "description": "Skywardens are practised at striking hard and then retreating quickly amidst timed explosions to cause massive damage. Declare: Pick an enemy unit in combat with this unit to be the target, then roll a dice. Effect: On a 2+, inflict 1 mortal damage on the target, and this unit can immediately use the 'Retreat' ability without any mortal damage being inflicted on it."
+        }
+      ],
+      "keywords": ["INFANTRY", "FLY", "REINFORCEMENTS"]
+    },
+    {
+      "name": "Arkanaut Company",
+      "backgroundPosition": 50,
+      "stats": { "move": "4\"", "health": 1, "control": 1, "save": "4+" },
+      "rangedWeapons": [
+        { "name": "Privateer Pistol", "range": "10\"", "attacks": 2, "hit": "4+", "wound": "4+", "rend": "-", "damage": 1, "abilities": [{ "name": "Shoot in Combat", "description": "This weapon can be used to shoot even while this unit is in combat." }] },
+        { "name": "Aethermatic Volley Gun", "range": "15\"", "attacks": "2D6", "hit": "4+", "wound": "4+", "rend": "-", "damage": 1 },
+        { "name": "Light Skyhook", "range": "15\"", "attacks": 1, "hit": "4+", "wound": "3+", "rend": 2, "damage": "D3" }
+      ],
+      "meleeWeapons": [
+        { "name": "Arkanaut Cutter", "attacks": 2, "hit": "4+", "wound": "4+", "rend": "-", "damage": 1 },
+        { "name": "Gun Butt", "attacks": 1, "hit": "4+", "wound": "5+", "rend": "-", "damage": 1 },
+        { "name": "Skypike", "attacks": 2, "hit": "3+", "wound": "3+", "rend": 1, "damage": 2, "abilities": [{ "name": "Crit (Mortal)", "description": "If you roll a Critical Hit when attacking with this weapon, that attack inflicts mortal damage on the target equal to the weapon's Damage characteristic, instead of the normal damage." }] }
+      ],
+      "abilities": [
+        {
+          "name": "Glory-Seekers",
+          "type": "Ability",
+          "timing": "Passive",
+          "frequency": "N/A",
+          "description": "All of the warriors that make up an Arkanaut Company are eager to win recognition for daring deeds. Effect: Add 1 to hit rolls for attacks made by this unit that target a unit contesting an objective."
+        }
+      ],
+      "keywords": ["INFANTRY", "REINFORCEMENTS"]
+    },
+    {
+      "name": "Arkanaut Frigate",
+      "backgroundPosition": 50,
+      "stats": { "move": "12\"", "health": 15, "control": 5, "save": "3+" },
+      "rangedWeapons": [
+        { "name": "Heavy Skyhook", "range": "24\"", "attacks": 2, "hit": "4+", "wound": "3+", "rend": 2, "damage": "D6" },
+        { "name": "Aethershot Carbines", "range": "12\"", "attacks": 4, "hit": "3+", "wound": "3+", "rend": 1, "damage": 2, "abilities": [{ "name": "Shoot in Combat", "description": "This weapon can be used to shoot even while this unit is in combat." }] }
+      ],
+      "meleeWeapons": [
+        { "name": "Crew's Boarding Weapons", "attacks": 8, "hit": "4+", "wound": "4+", "rend": "-", "damage": 1 }
+      ],
+      "abilities": [
+        {
+          "name": "Battle Damaged",
+          "type": "Ability",
+          "timing": "Passive",
+          "frequency": "N/A",
+          "description": "While this unit has 10 or more damage points, the Attacks characteristic of its Heavy Skyhook is 1."
+        },
+        {
+          "name": "Bomb Racks",
+          "type": "Ability",
+          "timing": "Your Movement Phase",
+          "frequency": "Once Per Battle",
+          "description": "This skyvessel carries a variety of bombs that can be dropped onto the battlefield below to obliterate ground targets. Declare: Pick an enemy unit that this unit passed across this phase to be the target, then roll a dice. Effect: On a 2+, inflict D3 mortal damage on the target.",
+          "usage": {
+            "max_uses": 1,
+            "reset_period": "per_battle"
+          }
+        }
+      ],
+      "keywords": ["WAR MACHINE", "FLY"]
+    }
+  ]
+}

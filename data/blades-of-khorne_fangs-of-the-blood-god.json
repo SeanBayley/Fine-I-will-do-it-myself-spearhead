@@ -1,0 +1,207 @@
+{
+  "factionName": "Blades of Khorne",
+  "factionId": "blades-of-khorne",
+  "spearheadName": "Fangs of the Blood God",
+  "spearheadId": "fangs-of-the-blood-god",
+  "lore": "<h2>Fangs of the Blood God</h2><p>Woe unto those who draw the Blood God’s deepest ire. From the depths of the Brass Citadel, a monstrous daemonic hunter is unleashed to drag their souls back to his master’s throne: Karanak, the Hound of Vengeance. Each of his three heads are ever salivating for the taste of fresh prey, and his pursuit takes him through the realms of mortals without breaking stride. The conventions of military strategy find no purchase upon his animalistic mind; nothing does, save the need to run his quarry to the ground.</p><p>While Karanak does not care to lead in a recognisable sense, there are always those who follow in his wake. Packs of Flesh Hounds driven mad by the coming of their alpha spill from the Realm of Chaos, whilst amongst the desolate wilderlands, warbands of mortal cultists howl as the red moons rise and seek to earn their place in the divine pursuit. These Fangs of the Blood God, as myth knows such hellish hunters, make for a murderous nemesis. It matters not to Karanak how many of his followers fall so long as his jaws can clamp around his target in a bloody spray.</p><p><em>‘He comes. I hear him. The Gnashing One, the Time-Render, the Bane that Howls in the Night. Take up blades. Red work to do.’</em></p><p>– Packlord Kar</p><p>The Fangs of the Blood God are far from a conventional military force; following the daemon hound Karanak, they care only for running down and savaging those who have earned the Blood God’s outrage.</p>",
+  "spearheadComposition": [
+    "General: 1 Karanak",
+    "Units:",
+    "5 Flesh Hounds",
+    "5 Flesh Hounds",
+    "8 Claws of Karanak"
+  ],
+  "armyRules": [
+    {
+      "name": "The Quarry",
+      "type": "Battle Trait",
+      "timing": "Start of Battle Round",
+      "frequency": "N/A",
+      "description": "Karanak’s hunt is eternal, for there is no end to those who offend Khorne’s creed. Effect: If no enemy units are the quarry, pick an enemy unit to be the quarry (you can pick an enemy unit in reserve)."
+    },
+    {
+      "name": "Blood-Drenched",
+      "type": "Battle Trait",
+      "timing": "End of Any Turn",
+      "frequency": "Once Per Turn",
+      "description": "As blood gushes down blades, armour and teeth, the fervent warriors of the Blood God are driven into a divine frenzy. Declare: Pick a friendly unit that slew any enemy models using a Fight ability this turn to be the target. Effect: For the rest of the battle, the target’s melee weapons have Crit (Mortal).",
+      "usage": {
+        "max_uses": 1,
+        "reset_period": "per_turn"
+      }
+    }
+  ],
+  "regimentAbilities": [
+    {
+      "name": "The Scent of Blood",
+      "type": "Regiment Ability",
+      "timing": "Passive",
+      "frequency": "N/A",
+      "description": "The iron stink of gore sends Karanak’s pack into a feral frenzy. Effect: Add 1 to hit rolls and add 1 to wound rolls for combat attacks that target an enemy unit that had any damage points allocated to it this turn."
+    },
+    {
+      "name": "Savagery Upon Savagery",
+      "type": "Regiment Ability",
+      "timing": "Any Combat Phase",
+      "frequency": "Once Per Battle",
+      "description": "The harder one resists Karanak, the more furious the daemon grows. Declare: Pick a friendly unit in combat to be the target. Effect: For the rest of the turn, add 1 to the Attacks characteristic of the target’s melee weapons. If the target is a Hero, add D3 to the Attacks characteristic of its melee weapons instead.",
+      "usage": {
+        "max_uses": 1,
+        "reset_period": "per_battle"
+      }
+    }
+  ],
+  "enhancements": [
+    {
+      "name": "Sustained by Gore",
+      "type": "Artefact of Power",
+      "timing": "End of Any Turn",
+      "frequency": "N/A",
+      "description": "Karanak can pursue a target endlessly, provided the blood keeps flowing. Effect: Heal (D3) your general.",
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Karanak"
+          },
+          "ability": {
+            "name": "Sustained by Gore",
+            "description": "Karanak can pursue a target endlessly, provided the blood keeps flowing. Effect: Heal (D3) your general.",
+            "timing": "End of Any Turn",
+            "frequency": "N/A",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Evasive Hunter",
+      "type": "Artefact of Power",
+      "timing": "Passive",
+      "frequency": "N/A",
+      "description": "Karanak’s natural speed and the bloody aura that surrounds him, makes him difficult to target from afar. Effect: Subtract 1 from hit rolls and wound rolls for shooting attacks that target your general.",
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Karanak"
+          },
+          "ability": {
+            "name": "Evasive Hunter",
+            "description": "Karanak’s natural speed and the bloody aura that surrounds him, makes him difficult to target from afar. Effect: Subtract 1 from hit rolls and wound rolls for shooting attacks that target your general.",
+            "timing": "Passive",
+            "frequency": "N/A",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Killing Pounce",
+      "type": "Artefact of Power",
+      "timing": "Any Charge Phase",
+      "frequency": "Once Per Battle",
+      "description": "When the moment to strike comes, Karanak leaps with unbridled force. Effect: For the rest of the turn, when making charge rolls for your general, you can roll an additional dice, to a maximum of 3, but if you do, they must finish that charge in combat with the quarry.",
+      "usage": {
+        "max_uses": 1,
+        "reset_period": "per_battle"
+      },
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Karanak"
+          },
+          "ability": {
+            "name": "Killing Pounce",
+            "description": "When the moment to strike comes, Karanak leaps with unbridled force. Effect: For the rest of the turn, when making charge rolls for your general, you can roll an additional dice, to a maximum of 3, but if you do, they must finish that charge in combat with the quarry.",
+            "timing": "Any Charge Phase",
+            "frequency": "Once Per Battle",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Furious Bites",
+      "type": "Artefact of Power",
+      "timing": "End of Any Turn",
+      "frequency": "N/A",
+      "description": "All three of Karanak’s monstrous heads hunger to tear apart flesh and soul. Effect: If your general is in combat with the quarry, inflict D3 mortal damage on the quarry.",
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Karanak"
+          },
+          "ability": {
+            "name": "Furious Bites",
+            "description": "All three of Karanak’s monstrous heads hunger to tear apart flesh and soul. Effect: If your general is in combat with the quarry, inflict D3 mortal damage on the quarry.",
+            "timing": "End of Any Turn",
+            "frequency": "N/A",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    }
+  ],
+  "units": [
+    {
+      "name": "Karanak",
+      "backgroundPosition": 50,
+      "stats": { "move": "8\"", "health": 7, "control": 2, "save": "5+" },
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        { "name": "Savage Maws and Goreslick Claws", "attacks": 6, "hit": "4+", "wound": "3+", "rend": 1, "damage": 2, "abilities": [{ "name": "Anti-Hero (+1 Rend)", "description": "Add 1 to the Rend characteristic of this weapon for attacks that target a HERO unit." }] }
+      ],
+      "abilities": [
+        {
+          "name": "Stalk the Prey",
+          "type": "Ability",
+          "timing": "Any Hero Phase",
+          "frequency": "N/A",
+          "description": "Karanak’s quarry is relentlessly and mercilessly run to the ground. Effect: This unit can move D6\". It cannot end that move in combat unless it was in combat at the start of that move and, if there is an enemy quarry on the battlefield, it must end that move closer to the quarry."
+        }
+      ],
+      "keywords": ["HERO", "BEAST", "WARD (6+)"]
+    },
+    {
+      "name": "Flesh Hounds",
+      "backgroundPosition": 50,
+      "stats": { "move": "8\"", "health": 2, "control": 1, "save": "6+" },
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        { "name": "Blood-dark Claws", "attacks": 4, "hit": "4+", "wound": "3+", "rend": "-", "damage": 1 }
+      ],
+      "abilities": [
+        {
+          "name": "Unflagging Hunters",
+          "type": "Ability",
+          "timing": "Passive",
+          "frequency": "N/A",
+          "description": "When blood is scented, nothing will keep a Flesh Hound from its prey. Effect: Add 1 to charge rolls for this unit."
+        }
+      ],
+      "keywords": ["BEAST", "WARD (6+)", "REINFORCEMENTS"]
+    },
+    {
+      "name": "Claws of Karanak",
+      "backgroundPosition": 50,
+      "stats": { "move": "6\"", "health": 1, "control": 1, "save": "5+" },
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        { "name": "Weapons of the Hunt", "attacks": 3, "hit": "4+", "wound": "3+", "rend": "-", "damage": 1, "abilities": [{ "name": "Crit (2 Hits)", "description": "If the roll to hit is a critical hit, that attack scores 2 hits on the target instead of 1. Do not make any more attack sequence hit rolls for that attack." }] }
+      ],
+      "abilities": [
+        {
+          "name": "Pack Hunters",
+          "type": "Ability",
+          "timing": "Any Combat Phase",
+          "frequency": "N/A",
+          "description": "The howls of the Flesh Hounds sends these killers into a blood-mad frenzy. Declare: Pick an enemy unit in combat with both this unit and a friendly Flesh Hounds unit to be the target. Effect: For the rest of the turn, this unit’s combat attacks that target that enemy unit score critical hits on unmodified hit rolls of 5+."
+        }
+      ],
+      "keywords": ["INFANTRY", "REINFORCEMENTS"]
+    }
+  ]
+}

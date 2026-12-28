@@ -1,0 +1,224 @@
+{
+  "factionName": "Nighthaunt",
+  "factionId": "nighthaunt",
+  "spearheadName": "Slasher Host",
+  "spearheadId": "slasher-host",
+  "lore": "<h2>Slasher Host</h2><p>The spectral warriors of a Slasher Host crave the tearing sensation of their blades and talons biting deep into mortal victims, slicing through flesh to rend the very soul beneath. Inflicting terror and agony is their only delight, for their very existence is a punishment ordained by the Great Necromancer, Nagash.</p><p>Slasher Hosts are frenzied gatherings fuelled by spite, and the grim aura of command projected by a Knight of Shrouds is required in order to focus their malice upon Nagash’s enemies. Raising their rusted blade to the skies, this traitor-general orders floods of Chainrasps and Grimghast Reapers forth. These spirits fall upon the living in a surging mass, letting the missiles and panicked sword-strokes of their prey pass harmlessly through their incorporeal bodies as they claw open throats and pierce hearts.</p><p>Such awful slaughter drowns the battlefield in a potent haze of Shyishan magic, drawing forth the horrible agglomerations known as Spirit Hosts – gestalt entities formed from dozens of displaced souls that feed upon the death-gasps of those impaled upon their phantasmal talons.</p>",
+  "spearheadComposition": [
+    "General: 1 Knight of Shrouds",
+    "Units:",
+    "3 Spirit Hosts",
+    "5 Grimghast Reapers",
+    "5 Grimghast Reapers",
+    "10 Chainrasps",
+    "10 Chainrasps"
+  ],
+  "armyRules": [
+    {
+      "name": "Wave of Terror",
+      "type": "Battle Trait",
+      "timing": "Any Charge Phase",
+      "frequency": "N/A",
+      "description": "Many foes freeze in fear when faced by a swarming Nighthaunt charge. Declare: Pick a friendly unit to use this ability if it charged this phase and the charge roll was 10+. Then, pick an enemy unit within 1\" of it to be the target. Effect: The target has Strike-last this turn."
+    },
+    {
+      "name": "Ethereal",
+      "type": "Battle Trait",
+      "timing": "Passive",
+      "frequency": "N/A",
+      "description": "Nighthaunt spirits can only be harmed by blows delivered with great conviction. Effect: Ignore all modifiers to save rolls for friendly units (positive and negative)."
+    }
+  ],
+  "regimentAbilities": [
+    {
+      "name": "Death Stalkers",
+      "type": "Regiment Ability",
+      "timing": "Start of First Battle Round",
+      "frequency": "Once Per Turn (Army)",
+      "description": "These spectral killers relentlessly hunt down quarry whose names have been whispered to them in darksome rites. Declare: Pick an enemy unit on the battlefield. Effect: Add 1 to the Rend characteristic of melee weapons used for attacks that target that unit.",
+      "usage": {
+        "max_uses": 1,
+        "reset_period": "per_turn"
+      }
+    },
+    {
+      "name": "Chorus of Terror",
+      "type": "Regiment Ability",
+      "timing": "Passive",
+      "frequency": "N/A",
+      "description": "Warriors are frozen in place by the shrieks of the Nighthaunt as they wash over the enemy lines in a wave of terror. Effect: Subtract 1 from hit rolls for combat attacks that target a friendly unit that charged in the same turn."
+    }
+  ],
+  "enhancements": [
+    {
+      "name": "Soulfire Ring",
+      "type": "Artefact of Power",
+      "timing": "End of Any Turn",
+      "frequency": "N/A",
+      "description": "Gouts of lashing green flames leap forth from this ring as it consumes the souls of those slain by the wearer. Effect: If any models were slain by your general this turn, Heal (D6) your general.",
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Knight of Shrouds"
+          },
+          "ability": {
+            "name": "Soulfire Ring",
+            "description": "Gouts of lashing green flames leap forth from this ring as it consumes the souls of those slain by the wearer. Effect: If any models were slain by your general this turn, Heal (D6) your general.",
+            "timing": "End of Any Turn",
+            "frequency": "N/A",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Cloaked in Shadow",
+      "type": "Artefact of Power",
+      "timing": "Passive",
+      "frequency": "N/A",
+      "description": "Eerily intangible, this spirit’s ethereal form fades in and out of existence like some wispy cloud of supernatural mist. Effect: No more than 1 enemy unit can target your general with attacks (shooting or combat) per phase.",
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Knight of Shrouds"
+          },
+          "ability": {
+            "name": "Cloaked in Shadow",
+            "description": "Eerily intangible, this spirit’s ethereal form fades in and out of existence like some wispy cloud of supernatural mist. Effect: No more than 1 enemy unit can target your general with attacks (shooting or combat) per phase.",
+            "timing": "Passive",
+            "frequency": "N/A",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Beacon of Nagashizzar",
+      "type": "Artefact of Power",
+      "timing": "Your Hero Phase",
+      "frequency": "Once Per Battle",
+      "description": "This malignant light summons departed souls. Effect: Return 1 slain model to each friendly unit on the battlefield.",
+      "usage": {
+        "max_uses": 1,
+        "reset_period": "per_battle"
+      },
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Knight of Shrouds"
+          },
+          "ability": {
+            "name": "Beacon of Nagashizzar",
+            "description": "This malignant light summons departed souls. Effect: Return 1 slain model to each friendly unit on the battlefield.",
+            "timing": "Your Hero Phase",
+            "frequency": "Once Per Battle",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Shadow’s Edge",
+      "type": "Artefact of Power",
+      "timing": "Passive",
+      "frequency": "N/A",
+      "description": "It is impossible to tell if this ebon blade is corporeal or mere shadow, yet its touch tears through flesh and bone with ease. Effect: Your general’s Sword of Stolen Hours has Crit (Mortal).",
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Knight of Shrouds"
+          },
+          "ability": {
+            "name": "Shadow’s Edge",
+            "description": "It is impossible to tell if this ebon blade is corporeal or mere shadow, yet its touch tears through flesh and bone with ease. Effect: Your general’s Sword of Stolen Hours has Crit (Mortal).",
+            "timing": "Passive",
+            "frequency": "N/A",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    }
+  ],
+  "units": [
+    {
+      "name": "Knight of Shrouds",
+      "backgroundPosition": 50,
+      "stats": { "move": "8\"", "health": 5, "control": 2, "save": "4+" },
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        { "name": "Sword of Stolen Hours", "attacks": 5, "hit": "4+", "wound": "3+", "rend": 1, "damage": 2, "abilities": [{ "name": "Crit (Auto-wound)", "description": "If the roll to hit is a critical hit, the target is automatically wounded." }] }
+      ],
+      "abilities": [
+        {
+          "name": "Discorporate",
+          "type": "Ability",
+          "timing": "Your Hero Phase",
+          "frequency": "N/A",
+          "description": "This spectral overseer gives the order for their warriors to flicker between the realms of the living and dead. Declare: Pick a friendly unit wholly within 9\" of this unit to be the target. Effect: Until the start of your next turn, the target has Ward (5+)."
+        }
+      ],
+      "keywords": ["HERO", "INFANTRY", "FLY", "WARD (6+)"]
+    },
+    {
+      "name": "Spirit Hosts",
+      "backgroundPosition": 50,
+      "stats": { "move": "8\"", "health": 3, "control": 1, "save": "4+" },
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        { "name": "Spectral Claws and Daggers", "attacks": 6, "hit": "4+", "wound": "4+", "rend": "-", "damage": 1, "abilities": [{ "name": "Crit (Auto-wound)", "description": "If the roll to hit is a critical hit, the target is automatically wounded." }] }
+      ],
+      "abilities": [
+        {
+          "name": "Drawn to War",
+          "type": "Ability",
+          "timing": "Passive",
+          "frequency": "N/A",
+          "description": "When the champions of the Nighthaunt muster their processions for battle, Spirit Hosts flock to join their cause, serving as useful fodder for the enemy. Effect: Your general has Ward (4+) while they are within 1\" of this unit."
+        }
+      ],
+      "keywords": ["INFANTRY", "FLY", "WARD (6+)"]
+    },
+    {
+      "name": "Grimghast Reapers",
+      "backgroundPosition": 50,
+      "stats": { "move": "8\"", "health": 1, "control": 1, "save": "4+" },
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        { "name": "Slasher Scythe", "attacks": 2, "hit": "4+", "wound": "3+", "rend": 1, "damage": 1, "abilities": [{ "name": "Crit (Auto-wound)", "description": "If the roll to hit is a critical hit, the target is automatically wounded." }] }
+      ],
+      "abilities": [
+        {
+          "name": "Reaped Like Corn",
+          "type": "Ability",
+          "timing": "Passive",
+          "frequency": "N/A",
+          "description": "The scythes wielded by these ghostly warriors can be swung in great sweeping arcs, cutting down whole ranks of enemy warriors. Effect: Combat attacks made by this unit score critical hits on unmodified hit rolls of 5+ if the target unit has 5 or more models."
+        }
+      ],
+      "keywords": ["INFANTRY", "FLY", "WARD (6+)"]
+    },
+    {
+      "name": "Chainrasps",
+      "backgroundPosition": 50,
+      "stats": { "move": "8\"", "health": 1, "control": 1, "save": "5+" },
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        { "name": "Malignant Weapon", "attacks": 2, "hit": "4+", "wound": "5+", "rend": "-", "damage": 1, "abilities": [{ "name": "Crit (Auto-wound)", "description": "If the roll to hit is a critical hit, the target is automatically wounded." }] }
+      ],
+      "abilities": [
+        {
+          "name": "Chilling Horde",
+          "type": "Ability",
+          "timing": "Passive",
+          "frequency": "N/A",
+          "description": "When the enemy is frozen in fear, the Chainrasps effortlessly drag to the underworlds any who face their assault. Effect: Add 1 to wound rolls for combat attacks made by this unit if it charged in the same turn."
+        }
+      ],
+      "keywords": ["INFANTRY", "FLY", "REINFORCEMENTS", "WARD (6+)"]
+    }
+  ]
+}

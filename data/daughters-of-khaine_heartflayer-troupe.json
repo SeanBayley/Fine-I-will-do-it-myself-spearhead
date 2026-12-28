@@ -1,0 +1,262 @@
+{
+  "factionName": "Daughters of Khaine",
+  "factionId": "daughters-of-khaine",
+  "spearheadName": "Heartflayer Troupe",
+  "spearheadId": "heartflayer-troupe",
+  "lore": "<h2>Heartflayer Troupe</h2><p>Eager for worthy kills to offer to their goddess, the most zealous disciples of Morathi-Khaine set out in Heartflayer Troupes to massacre her enemies. These Khainites are darting, blood-slick killers upon the battlefield, eschewing heavy armour in order to maximise their dexterity and speed. Each Troupe is led by a Melusai Ironscale, most loyal of Morathi-Khaine’s Scáthborn guard. These serpentine champions are powerhouses in their own right, viciously striking down foes with their keldrisaíth staves or blasting them from afar with bolts of umbral magic. They are backed up by the Melusai archers known as Blood Stalkers, who pick off opponents from a distance with preternatural skill, piercing hearts with enchanted arrows.</p><p>Surging forward to break through the front lines are the Doomfire Warlocks, incinerating enemies with flames made of pure shadow before beheading stragglers with their darkly gleaming scimitars. Throngs of Witch Aelves scream in their wake, eager to commit murder in the name of their bloody-handed goddess. These priestesses of battle place great religious import on wanton slaughter, and they will relentlessly stab and slice until they are stained as red as the corpses that surround them.</p>",
+  "spearheadComposition": [
+    "General: 1 Melusai Ironscale",
+    "Units:",
+    "5 Witch Aelves",
+    "5 Witch Aelves",
+    "5 Doomfire Warlocks",
+    "5 Blood Stalkers"
+  ],
+  "armyRules": [
+    {
+      "name": "Blood Rites",
+      "type": "Battle Trait",
+      "timing": "Start of Each Battle Round",
+      "frequency": "N/A",
+      "description": "Before battle, the Daughters take part in holy rites of blood-letting. With each sacrifice, the faithful are imbued with a fraction of their goddess’s furious power. At the start of each battle round, all friendly units gain the Blood Rites passive ability that corresponds to the current battle round number, as shown in the table on the right (units keep all Blood Rites abilities gained in previous battle rounds)."
+    },
+    {
+      "name": "Quickening Bloodlust",
+      "type": "Battle Trait",
+      "timing": "Passive",
+      "frequency": "N/A",
+      "description": "The Khainites’ hearts beat harder and their strides lengthen in anticipation of battle. Effect: Add 1 to run rolls for this unit."
+    },
+    {
+      "name": "Headlong Fury",
+      "type": "Battle Trait",
+      "timing": "Passive",
+      "frequency": "N/A",
+      "description": "Reciting the catechism of Crimson Hate, the Khainites rush ahead in their eagerness to slaughter. Effect: Add 1 to charge rolls for this unit."
+    },
+    {
+      "name": "Zealot’s Rage",
+      "type": "Battle Trait",
+      "timing": "Passive",
+      "frequency": "N/A",
+      "description": "The faithful draw the god’s murderous spirit to the battlefield. Effect: Add 1 to hit rolls for combat attacks made by this unit."
+    },
+    {
+      "name": "Slaughterer’s Strength",
+      "type": "Battle Trait",
+      "timing": "Passive",
+      "frequency": "N/A",
+      "description": "Khaine’s flock are imbued with shocking strength. Effect: Add 1 to wound rolls for combat attacks made by this unit."
+    }
+  ],
+  "regimentAbilities": [
+    {
+      "name": "Murderous Epiphany",
+      "type": "Regiment Ability",
+      "timing": "Your Hero Phase",
+      "frequency": "Once Per Battle",
+      "description": "The Khainites are struck by a terrible vision of the Bloody-Handed God that drives their zeal to ever greater heights. Effect: All friendly units gain the Blood Rites passive ability they would have gained at the start of the next battle round (they keep this ability for the rest of the battle, but they do not gain it for a second time at the start of the next battle round).",
+      "usage": {
+        "max_uses": 1,
+        "reset_period": "per_battle"
+      }
+    },
+    {
+      "name": "Blessing of Khaine",
+      "type": "Regiment Ability",
+      "timing": "Any Combat Phase",
+      "frequency": "Once Per Turn (Army)",
+      "description": "Sacred rites have been performed on this Melusai Ironscale by the priestesses of the temple, and it is said that she can bestow the blessing of Khaine upon her sisters in battle. Declare: Pick a friendly unit wholly within 12\" of your general. You cannot pick your general. Effect: Add 1 to ward rolls for that unit this phase.",
+      "usage": {
+        "max_uses": 1,
+        "reset_period": "per_turn"
+      }
+    }
+  ],
+  "enhancements": [
+    {
+      "name": "Bathed in Blood",
+      "type": "Artefact of Power",
+      "timing": "Passive",
+      "frequency": "N/A",
+      "description": "Your general draws vigour from the gore that splatters over her in battle. Effect: Each time a model is slain by your general, Heal (1) your general.",
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Melusai Ironscale"
+          },
+          "ability": {
+            "name": "Bathed in Blood",
+            "description": "Your general draws vigour from the gore that splatters over her in battle. Effect: Each time a model is slain by your general, Heal (1) your general.",
+            "timing": "Passive",
+            "frequency": "N/A",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Fuelled by Revenge",
+      "type": "Artefact of Power",
+      "timing": "Passive",
+      "frequency": "N/A",
+      "description": "This general inspires a wrathful lust for vengeance in her Scáthborn kin. Effect: Add 1 to the Rend characteristic of melee weapons used by friendly Blood Stalkers units while they are wholly within 12\" of your general.",
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Melusai Ironscale"
+          },
+          "ability": {
+            "name": "Fuelled by Revenge",
+            "description": "This general inspires a wrathful lust for vengeance in her Scáthborn kin. Effect: Add 1 to the Rend characteristic of melee weapons used by friendly Blood Stalkers units while they are wholly within 12\" of your general.",
+            "timing": "Passive",
+            "frequency": "N/A",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Flask of Shademist",
+      "type": "Artefact of Power",
+      "timing": "Any Combat Phase",
+      "frequency": "Once Per Battle",
+      "description": "Filled with an obscuring mist harvested from the Ulguan coast, when this flask is shattered, the battlefield is plunged into darkness. Effect: Until the end of the phase, subtract 1 from hit rolls for attacks that target friendly units while they are wholly within 12\" of your general.",
+      "usage": {
+        "max_uses": 1,
+        "reset_period": "per_battle"
+      },
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Melusai Ironscale"
+          },
+          "ability": {
+            "name": "Flask of Shademist",
+            "description": "Filled with an obscuring mist harvested from the Ulguan coast, when this flask is shattered, the battlefield is plunged into darkness. Effect: Until the end of the phase, subtract 1 from hit rolls for attacks that target friendly units while they are wholly within 12\" of your general.",
+            "timing": "Any Combat Phase",
+            "frequency": "Once Per Battle",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Zealous Orator",
+      "type": "Artefact of Power",
+      "timing": "Your Hero Phase",
+      "frequency": "N/A",
+      "description": "Your general is a wild demagogue who inspires her followers to fight on in the face of impossible odds. Declare: Pick a friendly unit wholly within 9\" of your general that is not in combat. Roll a dice for each slain model from that unit. Effect: For each 5+, you can return 1 slain model to that unit.",
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Melusai Ironscale"
+          },
+          "ability": {
+            "name": "Zealous Orator",
+            "description": "Your general is a wild demagogue who inspires her followers to fight on in the face of impossible odds. Declare: Pick a friendly unit wholly within 9\" of your general that is not in combat. Roll a dice for each slain model from that unit. Effect: For each 5+, you can return 1 slain model to that unit.",
+            "timing": "Your Hero Phase",
+            "frequency": "N/A",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    }
+  ],
+  "units": [
+    {
+      "name": "Melusai Ironscale",
+      "backgroundPosition": 50,
+      "stats": { "move": "8\"", "health": 6, "control": 2, "save": "5+" },
+      "rangedWeapons": [
+        { "name": "Keldrisaíth", "range": "12\"", "attacks": 2, "hit": "3+", "wound": "3+", "rend": 1, "damage": "D3", "abilities": [] }
+      ],
+      "meleeWeapons": [
+        { "name": "Keldrisaíth", "attacks": 6, "hit": "3+", "wound": "4+", "rend": 1, "damage": 2, "abilities": [] }
+      ],
+      "abilities": [
+        {
+          "name": "All-Out Slaughter",
+          "type": "Ability",
+          "timing": "Your Hero Phase",
+          "frequency": "N/A",
+          "description": "The Melusai Ironscale exhorts their warriors to commit acts of terrible bloodshed. Declare: Pick a friendly unit wholly within 12\" of this unit to be the target. You cannot pick this unit. Effect: Add 1 to the Attacks characteristic of the target’s melee weapons for the rest of the turn."
+        },
+        {
+          "name": "Turned to Crystal",
+          "type": "Ability",
+          "timing": "End of Any Turn",
+          "frequency": "N/A",
+          "description": "The touch of an Ironscale can permanently transmute an enemy into a crystal statue. Declare: Pick an enemy unit within 1\" of this unit to be the target and roll a dice. Effect: On a 2+, inflict 1 mortal damage on the target."
+        }
+      ],
+      "keywords": ["HERO", "INFANTRY", "WARD (6+)"]
+    },
+    {
+      "name": "Blood Stalkers",
+      "backgroundPosition": 50,
+      "stats": { "move": "8\"", "health": 2, "control": 1, "save": "5+" },
+      "rangedWeapons": [
+        { "name": "Heartseeker Bow", "range": "18\"", "attacks": 3, "hit": "3+", "wound": "4+", "rend": 1, "damage": 1, "abilities": [{ "name": "Crit (Auto-wound)", "description": "If the roll to hit is a critical hit, the target is automatically wounded." }] }
+      ],
+      "meleeWeapons": [
+        { "name": "Scianlar", "attacks": 2, "hit": "3+", "wound": "4+", "rend": "-", "damage": 1, "abilities": [] }
+      ],
+      "abilities": [
+        {
+          "name": "Heartseekers",
+          "type": "Ability",
+          "timing": "Passive",
+          "frequency": "N/A",
+          "description": "The blood-blessed arrows loosed by these Melusai unerringly seek out the enemy’s vital organs. Effect: Shooting attacks made by this unit score critical hits on unmodified hit rolls of 5+ if this unit did not use a Move ability in the same turn."
+        }
+      ],
+      "keywords": ["INFANTRY", "WARD (6+)"]
+    },
+    {
+      "name": "Doomfire Warlocks",
+      "backgroundPosition": 50,
+      "stats": { "move": "14\"", "health": 3, "control": 1, "save": "5+" },
+      "rangedWeapons": [
+        { "name": "Doomfire Crossbow", "range": "10\"", "attacks": 2, "hit": "3+", "wound": "4+", "rend": "-", "damage": 1, "abilities": [] }
+      ],
+      "meleeWeapons": [
+        { "name": "Cursed Scimitar", "attacks": 2, "hit": "3+", "wound": "4+", "rend": 1, "damage": 1, "abilities": [] },
+        { "name": "Dark Steed’s Vicious Bite", "attacks": 2, "hit": "5+", "wound": "3+", "rend": "-", "damage": 1, "abilities": [{ "name": "Companion", "description": "Unless otherwise specified, attacks made by this weapon cannot get an improvement to their hit, wound or weapon characteristics." }] }
+      ],
+      "abilities": [
+        {
+          "name": "Doomfire",
+          "type": "Ability",
+          "timing": "Your Hero Phase",
+          "frequency": "N/A",
+          "description": "The Doomfire Warlocks hurl bolts of blazing black flame at their foes. Declare: Pick a visible enemy unit within 12\" of this unit to be the target, then make a casting roll of 2D6. Effect: On a 6+, inflict D3 mortal damage on the target."
+        }
+      ],
+      "keywords": ["CAVALRY", "WARD (6+)"]
+    },
+    {
+      "name": "Witch Aelves",
+      "backgroundPosition": 50,
+      "stats": { "move": "6\"", "health": 1, "control": 1, "save": "6+" },
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        { "name": "Paired Sciansá", "attacks": 3, "hit": "3+", "wound": "4+", "rend": "-", "damage": 1, "abilities": [{ "name": "Crit (Auto-wound)", "description": "If the roll to hit is a critical hit, the target is automatically wounded." }] }
+      ],
+      "abilities": [
+        {
+          "name": "Frenzied Fervour",
+          "type": "Ability",
+          "timing": "Passive",
+          "frequency": "N/A",
+          "description": "Witch Aelves hurl themselves at the enemy with no fear of death, cutting down foes in a whirlwind of blades. Effect: Add 1 to the Rend characteristic of this unit’s melee weapons if it charged in the same turn."
+        }
+      ],
+      "keywords": ["INFANTRY", "REINFORCEMENTS", "WARD (6+)"]
+    }
+  ]
+}

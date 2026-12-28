@@ -1,0 +1,233 @@
+{
+  "factionName": "Kharadron Overlords",
+  "factionId": "kharadron-overlords",
+  "spearheadName": "Grundstok Trailblazers",
+  "spearheadId": "grundstok-trailblazers",
+  "lore": "<h2>Grundstok Trailblazers</h2><p>The first duty of the Grundcorps is to protect the sky-fleets of the great Kharadron empire, and most do so from the deck of a mighty capital ship, fighting on behalf of an Admiral or Captain who has the aether-shares to afford them. Yet their duties go far beyond simple deck defence. Utilising their nimble Gunhaulers, heavily armed bands of Grundstok Trailblazers make for excellent vanguard troops, capable of locating assets and holding them for as long as it takes for the main fleet to arrive.</p><p>Typically such work is performed on behalf of members of the Endrineers Guild. The work of such luminaries must occasionally take them far from the relative safety of an Ironclad or Frigate. Though the cost of a Grundcorps contract might be eye-watering, it is always worth it: the heavy weapons and blistering firepower of a group of Grundstok Marines is enough to make any foe think twice before attacking, and Gunhaulers, though lightweight in comparison to other Kharadron vessels, are still outfitted with enough heavy munitions to annihilate an enemy warband in a single salvo.</p><p><em>‘Don’t matter if you call yerself an emperor, a mage-lord or even a god: you take a Bazz-Grummund armour-shredding sabot round to the bonce and you’re goin’ down for a dirt nap.’</em></p><p>– Gunnery Sergeant Olbi ‘Squint’ Polgsson of the Grundcorps</p><p><em>Fast-moving and armed to the teeth with the latest aethermatic weaponry, Grundstok Trailblazers plunge into the deadliest warzones and secure assets vital to the Kharadron sky-empire.</em></p>",
+  "spearheadComposition": [
+    "General: 1 Endrinmaster with Dirigible Suit",
+    "Units:",
+    "5 Grundstok Thunderers",
+    "1 Grundstok Gunhauler",
+    "3 Endrinriggers"
+  ],
+  "armyRules": [
+    {
+      "name": "Gunhauler Escort",
+      "type": "Battle Trait",
+      "timing": "Passive",
+      "frequency": "N/A",
+      "description": "The threatening presence of a Grundstok Gunhauler overhead makes it difficult for enemies to focus their attacks on the Trailblazers’ ground forces. Effect: Subtract 1 from hit rolls for attacks that target friendly Kharadron Overlords Infantry units while they are wholly within 6\" of a friendly Grundstok Gunhauler."
+    }
+  ],
+  "regimentAbilities": [
+    {
+      "name": "Rapid Relocation",
+      "type": "Regiment Ability",
+      "timing": "Your Movement Phase",
+      "frequency": "Once Per Battle (Army)",
+      "description": "The Gunhauler’s pilot assumes a high trajectory before looping around and rejoining the battle from a different direction. Declare: Pick a friendly unit with Fly to be the target. Effect: Remove the target from the battlefield and set it up again anywhere on the battlefield more than 6\" from all enemy units. The target cannot use Charge abilities this turn.",
+      "usage": {
+        "max_uses": 1,
+        "reset_period": "per_battle"
+      }
+    },
+    {
+      "name": "Propeller Downdraught",
+      "type": "Regiment Ability",
+      "timing": "Passive",
+      "frequency": "N/A",
+      "description": "The buffeting air currents kicked up by the Gunhauler as it flies low mean that nearby foes seeking to engage the Kharadron find themselves charging into a headwind. Effect: Subtract 1 from charge rolls for enemy units while they are within 9\" of a friendly Grundstok Gunhauler."
+    }
+  ],
+  "enhancements": [
+    {
+      "name": "Emergency Fuel Injection Pods",
+      "type": "Artefact of Power",
+      "timing": "Any Combat Phase",
+      "frequency": "Once Per Battle (Army)",
+      "description": "By flicking a rune-embossed switch concealed in their suit, this Endrinmaster can give their equipment a boost just when they need it. Effect: Your general has Strike-first for the rest of the turn.",
+      "usage": {
+        "max_uses": 1,
+        "reset_period": "per_battle"
+      },
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Endrinmaster"
+          },
+          "ability": {
+            "name": "Emergency Fuel Injection Pods",
+            "description": "By flicking a rune-embossed switch concealed in their suit, this Endrinmaster can give their equipment a boost just when they need it. Effect: Your general has Strike-first for the rest of the turn.",
+            "timing": "Any Combat Phase",
+            "frequency": "Once Per Battle (Army)",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Prospector and Pioneer",
+      "type": "Artefact of Power",
+      "timing": "Passive",
+      "frequency": "N/A",
+      "description": "Whether they are a cranky taskmaster or a charismatic maverick, this general is a force of nature when it comes to staking new claims for their sky-port. Effect: Add 2 to your general’s control score.",
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Endrinmaster"
+          },
+          "ability": {
+            "name": "Prospector and Pioneer",
+            "description": "Whether they are a cranky taskmaster or a charismatic maverick, this general is a force of nature when it comes to staking new claims for their sky-port. Effect: Add 2 to your general’s control score.",
+            "timing": "Passive",
+            "frequency": "N/A",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Celestium-Burst Bomblets",
+      "type": "Artefact of Power",
+      "timing": "Any Combat Phase",
+      "frequency": "N/A",
+      "description": "Long-standing trade agreements with Azyrheim have allowed the production of these munitions, which have a disruptive effect on supernatural defences. Declare: Pick an enemy unit in combat with your general to be the target. Effect: Roll a dice. On a 3+, ward rolls cannot be made for the target for the rest of the turn.",
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Endrinmaster"
+          },
+          "ability": {
+            "name": "Celestium-Burst Bomblets",
+            "description": "Long-standing trade agreements with Azyrheim have allowed the production of these munitions, which have a disruptive effect on supernatural defences. Declare: Pick an enemy unit in combat with your general to be the target. Effect: Roll a dice. On a 3+, ward rolls cannot be made for the target for the rest of the turn.",
+            "timing": "Any Combat Phase",
+            "frequency": "N/A",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Extraction Fail-Safes",
+      "type": "Artefact of Power",
+      "timing": "Passive",
+      "frequency": "N/A",
+      "description": "This Endrinmaster has fitted their Dirigible Suit with non-essential components that can be jettisoned to distract a pursuing foe. Effect: Subtract 1 from the number of damage points inflicted on this unit when it uses a Retreat ability.",
+      "effects": [
+        {
+          "type": "addAbility",
+          "target": {
+            "unit": "Endrinmaster"
+          },
+          "ability": {
+            "name": "Extraction Fail-Safes",
+            "description": "This Endrinmaster has fitted their Dirigible Suit with non-essential components that can be jettisoned to distract a pursuing foe. Effect: Subtract 1 from the number of damage points inflicted on this unit when it uses a Retreat ability.",
+            "timing": "Passive",
+            "frequency": "N/A",
+            "type": "Enhancement Granted"
+          }
+        }
+      ]
+    }
+  ],
+  "units": [
+    {
+      "name": "Endrinmaster",
+      "backgroundPosition": 50,
+      "stats": { "move": "12\"", "health": 8, "control": 2, "save": "3+" },
+      "rangedWeapons": [
+        { "name": "Aethercannon", "range": "18\"", "attacks": 1, "hit": "3+", "wound": "3+", "rend": 2, "damage": 3, "abilities": [] },
+        { "name": "Dirigible Suit Weapon Battery", "range": "12\"", "attacks": 6, "hit": "3+", "wound": "3+", "rend": 1, "damage": 1, "abilities": [] }
+      ],
+      "meleeWeapons": [
+        { "name": "Upgraded Aethermatic Saw", "attacks": 4, "hit": "3+", "wound": "3+", "rend": 2, "damage": 2, "abilities": [] }
+      ],
+      "abilities": [
+        {
+          "name": "Endrinmaster Extraordinaire",
+          "type": "Ability",
+          "timing": "Your Hero Phase",
+          "frequency": "N/A",
+          "description": "This Endrinmaster’s rig bristles with tools and gizmos that allow them to perform battlefield repairs with great haste. Declare: Pick a friendly unit with the Fly keyword that is wholly within 12\" of this unit to be the target. Effect: Roll a D3. On a 2+, Heal (X) the target where X is equal to the roll."
+        }
+      ],
+      "keywords": ["HERO", "INFANTRY", "FLY"]
+    },
+    {
+      "name": "Grundstok Thunderers",
+      "backgroundPosition": 50,
+      "stats": { "move": "4\"", "health": 2, "control": 1, "save": "3+" },
+      "rangedWeapons": [
+        { "name": "Aethershot Rifle", "range": "18\"", "attacks": 2, "hit": "3+", "wound": "4+", "rend": 1, "damage": 1, "abilities": [] },
+        { "name": "Aetheric Fumigator or Decksweeper", "range": "10\"", "attacks": 5, "hit": "3+", "wound": "4+", "rend": "-", "damage": 1, "abilities": [{ "name": "Shoot in Combat", "description": "This weapon can be used to shoot even while this unit is in combat." }] },
+        { "name": "Grundstok Mortar or Aethercannon", "range": "18\"", "attacks": 2, "hit": "4+", "wound": "3+", "rend": 1, "damage": 2, "abilities": [] }
+      ],
+      "meleeWeapons": [
+        { "name": "Gun Butt", "attacks": 1, "hit": "4+", "wound": "5+", "rend": "-", "damage": 1, "abilities": [] }
+      ],
+      "abilities": [
+        {
+          "name": "Bewilderblast Rounds",
+          "type": "Ability",
+          "timing": "Any Shooting Phase",
+          "frequency": "Once Per Battle (Army)",
+          "description": "These specialist rounds emit a riot of light and sound, severely disrupting the targets’ cohesion. Declare: Pick an enemy unit that had any damage points allocated to it this phase by this unit’s shooting attacks to be the target. Effect: Subtract D6 from the target’s control score for the rest of the turn.",
+          "usage": {
+            "max_uses": 1,
+            "reset_period": "per_battle"
+          }
+        }
+      ],
+      "keywords": ["INFANTRY", "REINFORCEMENTS"]
+    },
+    {
+      "name": "Grundstok Gunhauler",
+      "backgroundPosition": 50,
+      "stats": { "move": "14\"", "health": 10, "control": 2, "save": "2+" },
+      "rangedWeapons": [
+        { "name": "Sky Ordnance", "range": "15\"", "attacks": 3, "hit": "4+", "wound": "3+", "rend": 2, "damage": 3, "abilities": [] }
+      ],
+      "meleeWeapons": [
+        { "name": "Boarding Weapons", "attacks": 4, "hit": "4+", "wound": "4+", "rend": "-", "damage": 1, "abilities": [] }
+      ],
+      "abilities": [
+        {
+          "name": "Gunhauler Overwatch",
+          "type": "Ability",
+          "timing": "Any Combat Phase",
+          "frequency": "N/A",
+          "description": "At the last moment, the Gunhauler’s crew loose a hasty fusillade at a charging group of foes. Declare: Pick an enemy unit that charged this turn and is in combat with this unit to be the target. Effect: Roll a D3. On a 2+, inflict an amount of mortal damage on the target equal to the roll."
+        }
+      ],
+      "keywords": ["WAR MACHINE", "FLY"]
+    },
+    {
+      "name": "Endrinriggers",
+      "backgroundPosition": 50,
+      "stats": { "move": "12\"", "health": 2, "control": 1, "save": "3+" },
+      "rangedWeapons": [
+        { "name": "Rapid Fire Rivet Gun", "range": "10\"", "attacks": 3, "hit": "3+", "wound": "4+", "rend": 1, "damage": 1, "abilities": [{ "name": "Shoot in Combat", "description": "This weapon can be used to shoot even while this unit is in combat." }] },
+        { "name": "Aethermatic Volley Gun", "range": "15\"", "attacks": "2D6", "hit": "4+", "wound": "4+", "rend": "-", "damage": 1, "abilities": [{ "name": "Crit (2 Hits)", "description": "If the roll to hit is a critical hit, that attack scores 2 hits on the target instead of 1. Do not make any more attack sequence hit rolls for that attack." }] },
+        { "name": "Skyrigger Heavy Weapon", "range": "15\"", "attacks": 1, "hit": "4+", "wound": "3+", "rend": 1, "damage": "D3", "abilities": [{ "name": "Anti-Monster (+1 Rend)", "description": "Add 1 to the Rend characteristic of this weapon for attacks that target a MONSTER unit." }] }
+      ],
+      "meleeWeapons": [
+        { "name": "Aethermatic Saw", "attacks": 3, "hit": "4+", "wound": "3+", "rend": 1, "damage": 2, "abilities": [{ "name": "Anti-charge (+1 Rend)", "description": "Add 1 to the Rend characteristic of this weapon for attacks that target a unit that charged this turn." }] },
+        { "name": "Gun Butt", "attacks": 1, "hit": "4+", "wound": "5+", "rend": "-", "damage": 1, "abilities": [] }
+      ],
+      "abilities": [
+        {
+          "name": "Cloudweaving Skyfarers",
+          "type": "Ability",
+          "timing": "Enemy Movement Phase",
+          "frequency": "N/A",
+          "description": "It is not only the Kharadron’s vessels that prowl the skies: one-duardin endrinsphere harnesses grant their wearers the power of flight, making them manoeuvrable troops indeed. Effect: Roll a dice. On a 3+, this unit can use the ‘Normal Move’ ability as if it were your movement phase."
+        }
+      ],
+      "keywords": ["INFANTRY", "FLY", "REINFORCEMENTS"]
+    }
+  ]
+}

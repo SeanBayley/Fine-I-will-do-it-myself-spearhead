@@ -311,10 +311,32 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // --- Load data based on URL parameter ---
+    // The faction value comes from the URL / sessionStorage, so it must never be
+    // fetched directly: only accept an exact dataFile path listed in data/manifest.json.
+    function fetchAllowedFactionData(requestedFile) {
+        return fetch('data/manifest.json')
+            .then(response => {
+                if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+                return response.json();
+            })
+            .then(manifest => {
+                const allowedFiles = new Set();
+                (manifest.factions || []).forEach(faction => {
+                    (faction.spearheads || []).forEach(spearhead => {
+                        if (typeof spearhead.dataFile === 'string') allowedFiles.add(spearhead.dataFile);
+                    });
+                });
+                if (!allowedFiles.has(requestedFile)) {
+                    throw new Error('Faction data file is not listed in the manifest.');
+                }
+                return fetch(requestedFile);
+            });
+    }
+
     const factionDataFile = getQueryParam('faction');
 
     if (factionDataFile) {
-        fetch(factionDataFile)
+        fetchAllowedFactionData(factionDataFile)
             .then(response => {
                 if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
                 return response.json();
@@ -467,7 +489,7 @@ document.addEventListener('DOMContentLoaded', () => {
             // Include start/during/end of combat phase and 'any combat phase'
             if (lowerTiming.includes('combat phase')) return 'combat';
             // "End of Turn", "Any End of Turn", and "End of Any Turn" (Sylvaneth, CoS, Idoneth, etc.)
-            if (lowerTiming.includes('end of turn') || lowerTiming.includes('end of any turn')) return 'end';
+            if (lowerTiming.includes('end of turn') || lowerTiming.includes('end of any turn') || lowerTiming.includes('end of your turn')) return 'end';
             // Ignore 'passive', 'n/a', etc.
             return null;
         }
