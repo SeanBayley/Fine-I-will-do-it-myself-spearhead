@@ -245,7 +245,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (ability.targeting) {
                     // Check if ability can be used
                     const canUse = canUseAbility(unit.name, ability.name);
-                    const usage = gameState.abilityUsage[getAbilityUsageKey(unit.name, ability.name)];
+                    const usage = getUnitAbilityUsage(unit.name, ability.name);
                     const usageText = usage ? ` (${usage.used}/${usage.maxUses})` : '';
                     
                     // Add ability with button
@@ -400,6 +400,8 @@ document.addEventListener('DOMContentLoaded', () => {
                     }
                 }
                 // ********************************************
+
+                limitEnemyAbilities(factionData);
 
                  // Clear container before adding new cards
                 unitCardsContainer.innerHTML = ''; 
@@ -1077,16 +1079,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 case 'until_start_of_next_hero_phase': {
                     // "Until the start of your next hero phase" (Shield of Azyr, etc.)
                     const heroPhaseIndex = 0;
-                    if (currentPhase !== heroPhaseIndex) return false;
-                    // Only expires at the start of the casting side's hero phase
-                    if (currentTurn !== this.appliedAt.turn) return false;
-                    // Still in the hero phase it was cast in — keep it
-                    if (currentRound === this.appliedAt.round && this.appliedAt.phase === heroPhaseIndex) {
-                        return false;
-                    }
-                    // Later hero phase for that side
-                    return currentRound > this.appliedAt.round ||
-                           (currentRound === this.appliedAt.round && this.appliedAt.phase > heroPhaseIndex);
+                    // Between rounds nobody has started a turn yet, so it cannot be anyone's hero phase
+                    if (gameState.roundTurnsCompleted >= 2) return false;
+                    if (currentPhase !== heroPhaseIndex || currentTurn !== 'player') return false;
+                    // Still in the turn it was used in — keep it
+                    return currentRound !== this.appliedAt.round || this.appliedAt.turn !== 'player';
                 }
                 default:
                     return false;
@@ -1210,6 +1207,14 @@ document.addEventListener('DOMContentLoaded', () => {
                     )
                 );
                 if (!hasRequiredKeywords) return false;
+            }
+
+            // At least one of these is enough, e.g. "an INFANTRY or CAVALRY unit"
+            if (criteria.any_keywords) {
+                const unitKeywords = (unit.keywords || []).map(keyword => keyword.toLowerCase());
+                if (!criteria.any_keywords.some(keyword => unitKeywords.includes(keyword.toLowerCase()))) {
+                    return false;
+                }
             }
             
             // Check if excluding self
@@ -1468,48 +1473,94 @@ document.addEventListener('DOMContentLoaded', () => {
         return `${unitName}:${abilityName}`;
     }
     
-    function canUseAbility(unitName, abilityName) {
-        const key = getAbilityUsageKey(unitName, abilityName);
-        const usage = gameState.abilityUsage[key];
-        
-        if (!usage) {
-            // First time using this ability, check if it has usage limits
-            const unit = gameState.factionData?.units?.find(u => u.name === unitName);
-            const ability = unit?.abilities?.find(a => a.name === abilityName);
-            
-            if (ability?.usage) {
-                // Initialize usage tracking
-                gameState.abilityUsage[key] = {
-                    used: 0,
-                    maxUses: ability.usage.max_uses,
-                    resetPeriod: ability.usage.reset_period
-                };
-                return true; // Can use it for the first time
-            }
-            return true; // No usage limits, can always use
+    function getSelectedEnhancementName() {
+        return decodeURIComponent(getQueryParam('enhancement') || '');
+    }
+
+    /** Uses spent of a unit's ability, or null when it can be used any number of times. */
+    function getUnitAbilityUsage(unitName, abilityName) {
+        const unit = gameState.factionData?.units?.find(u => u.name === unitName);
+        const limits = unit?.abilities?.find(a => a.name === abilityName)?.usage;
+        if (!limits) return null;
+
+        // The selected enhancement is on the unit card and in the phase rules, and both share one count
+        const isEnhancement = abilityName === getSelectedEnhancementName();
+        const store = isEnhancement ? gameState.enhancementUsage : gameState.abilityUsage;
+        const key = isEnhancement
+            ? getEnhancementUsageKey(abilityName)
+            : getAbilityUsageKey(unitName, abilityName);
+        if (!store[key]) {
+            store[key] = { used: 0, maxUses: limits.max_uses, resetPeriod: limits.reset_period };
         }
-        
-        return usage.used < usage.maxUses;
+        return store[key];
+    }
+
+    function canUseAbility(unitName, abilityName) {
+        const usage = getUnitAbilityUsage(unitName, abilityName);
+        return !usage || usage.used < usage.maxUses;
     }
     
     function useAbility(unitName, abilityName) {
-        const key = getAbilityUsageKey(unitName, abilityName);
-        const usage = gameState.abilityUsage[key];
-        
+        const usage = getUnitAbilityUsage(unitName, abilityName);
         if (usage) {
             usage.used++;
             console.log(`Used ${abilityName} (${usage.used}/${usage.maxUses})`);
+            refreshAbilityButtons();
         }
+    }
+
+    function targetsEnemy(ability) {
+        return (ability.targeting?.type || '').toLowerCase().includes('enemy');
+    }
+
+    // Solo has no enemy units to pick, so abilities aimed at them are only marked as used.
+    // Those without a limit of their own come back next turn, as each phase happens once per turn.
+    function limitEnemyAbilities(factionData) {
+        const unitAbilities = (factionData.units || []).flatMap(unit => unit.abilities || []);
+        [
+            ...unitAbilities,
+            ...(factionData.armyRules || []),
+            ...(factionData.regimentAbilities || []),
+            ...(factionData.enhancements || [])
+        ].forEach(ability => {
+            if (targetsEnemy(ability) && !ability.usage) {
+                ability.usage = { max_uses: 1, reset_period: 'per_turn' };
+            }
+        });
+    }
+
+    // An ability can be on a unit card and in the phase rules, so both must show the new count
+    function refreshAbilityButtons() {
+        refreshUnitAbilityButtons();
+        if (gameState.factionData) populatePhaseRules(gameState.factionData);
+    }
+
+    // Unit cards are only drawn once, so their Use buttons must be brought up to date after any change
+    function refreshUnitAbilityButtons() {
+        unitCardsContainer.querySelectorAll('.ability-activate-btn').forEach(button => {
+            const { unitName, abilityName } = button.dataset;
+            const canUse = canUseAbility(unitName, abilityName);
+            const usage = getUnitAbilityUsage(unitName, abilityName);
+            button.disabled = !canUse;
+            button.classList.toggle('disabled', !canUse);
+            button.textContent = canUse ? 'Use' : 'Used';
+            button.previousElementSibling.textContent =
+                abilityName + (usage ? ` (${usage.used}/${usage.maxUses})` : '');
+        });
     }
     
     function resetAbilityUsage(resetPeriod) {
-        Object.keys(gameState.abilityUsage).forEach(key => {
-            const usage = gameState.abilityUsage[key];
-            if (usage.resetPeriod === resetPeriod) {
-                usage.used = 0;
-                console.log(`Reset ability usage for ${key}`);
-            }
+        [
+            gameState.abilityUsage,
+            gameState.enhancementUsage,
+            gameState.regimentAbilityUsage,
+            gameState.armyRuleUsage
+        ].forEach(store => {
+            Object.values(store).forEach(usage => {
+                if (usage.resetPeriod === resetPeriod) usage.used = 0;
+            });
         });
+        refreshAbilityButtons();
     }
     
     // --- PHASE ABILITY USAGE TRACKING ---
@@ -1643,6 +1694,13 @@ document.addEventListener('DOMContentLoaded', () => {
     
     // --- PHASE ABILITY TARGETING SYSTEM ---
     function showPhaseAbilityTargetingModal(abilityData, source) {
+        if (targetsEnemy(abilityData)) {
+            const { max_uses: maxUses, reset_period: resetPeriod } = abilityData.usage;
+            trackPhaseAbilityUsage(abilityData.name, source, maxUses, resetPeriod);
+            refreshAbilityButtons();
+            return;
+        }
+
         // Create caster object (use general or first unit)
         let caster;
         if (source === 'Enhancement' || source === 'Army Rule') {
@@ -1670,6 +1728,8 @@ document.addEventListener('DOMContentLoaded', () => {
         const validTargets = targetingSystem.getValidTargets(abilityForTargeting, caster);
         
         if (validTargets.length === 0) {
+            // Otherwise the next target picked would be applied to this ability instead
+            currentPhaseAbility = null;
             alert('No valid targets for this ability');
             return;
         }
@@ -1680,24 +1740,16 @@ document.addEventListener('DOMContentLoaded', () => {
     
     function applyPhaseAbilityEffects(abilityData, target, source, caster) {
         // Apply effects
-        if (abilityData.effects) {
-            abilityData.effects.forEach(effectData => {
-                if (effectData.duration === 'instant') {
-                    // Instant effect - just log
-                    console.log(`Applied instant effect: ${effectData.description} to ${target.name}`);
-                } else {
-                    // Duration-based effect - use effect manager
-                    const effect = new AbilityEffect(
-                        { name: abilityData.name, effects: abilityData.effects },
-                        target,
-                        caster,
-                        effectData.duration,
-                        effectData.active_phases
-                    );
-                    effectManager.addEffect(effect);
-                }
-            });
-        }
+        getLastingEffects(abilityData).forEach(effectData => {
+            const effect = new AbilityEffect(
+                { name: abilityData.name, effects: [effectData] },
+                target,
+                caster,
+                effectData.duration,
+                effectData.active_phases
+            );
+            effectManager.addEffect(effect);
+        });
         
         // Track usage
         if (abilityData.usage) {
@@ -1706,7 +1758,7 @@ document.addEventListener('DOMContentLoaded', () => {
         
         // Update display
         effectManager.updateEffectDisplay();
-        populatePhaseRules(gameState.factionData); // Refresh phase rules to update button states
+        refreshAbilityButtons();
         
         // Close modal
         closeTargetingModal();
@@ -1753,6 +1805,11 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
         
+        if (targetsEnemy(ability)) {
+            useAbility(caster.name, ability.name);
+            return;
+        }
+        
         // Check if ability has targeting
         if (ability.targeting) {
             console.log('Ability requires targeting - showing targeting modal');
@@ -1772,9 +1829,16 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
     
+    // Only effects with a duration are shown on units. Instant ones resolve at once, and entries
+    // without a duration (e.g. addAbility) describe how an enhancement changes the unit card.
+    function getLastingEffects(ability) {
+        return (ability.effects || []).filter(effect => effect.duration && effect.duration !== 'instant');
+    }
+
     function applyAbilityEffects(ability, target, caster) {
         if (!ability.effects) {
-            console.warn('Ability has no effects defined:', ability.name);
+            // Nothing to show on the target, but the use still counts
+            useAbility(caster.name, ability.name);
             return;
         }
         
@@ -1787,10 +1851,10 @@ document.addEventListener('DOMContentLoaded', () => {
         // Track ability usage
         useAbility(caster.name, ability.name);
         
-        ability.effects.forEach(effectData => {
+        getLastingEffects(ability).forEach(effectData => {
             try {
                 const effect = new AbilityEffect(
-                    ability,
+                    { ...ability, effects: [effectData] },
                     target,
                     caster,
                     effectData.duration,
@@ -2130,7 +2194,9 @@ document.addEventListener('DOMContentLoaded', () => {
         // Show targeting criteria
         if (ability.targeting) {
             targetingRange.textContent = `Range: ${ability.targeting.range}`;
-            targetingKeywords.textContent = `Keywords: ${ability.targeting.targeting_criteria.keywords.join(', ')}`;
+            const { keywords = [], any_keywords: anyKeywords = [] } = ability.targeting.targeting_criteria;
+            targetingKeywords.textContent =
+                `Keywords: ${keywords.join(', ') || anyKeywords.join(' or ') || 'Any'}`;
         }
         
         // Get valid targets and populate the grid
@@ -2265,6 +2331,8 @@ document.addEventListener('DOMContentLoaded', () => {
         const validTargets = targetingSystem.getValidTargets(commandAsAbility, caster);
         
         if (validTargets.length === 0) {
+            // Otherwise the next target picked would mark this card as used
+            currentCommandCard = null;
             alert('No valid targets for this command ability');
             return;
         }
@@ -2278,9 +2346,9 @@ document.addEventListener('DOMContentLoaded', () => {
         const caster = { name: card.command.name, keywords: [] };
         
         // Apply effects using existing effect manager
-        card.command.effects.forEach(effectData => {
+        getLastingEffects(card.command).forEach(effectData => {
             const effect = new AbilityEffect(
-                { name: card.command.name, effects: card.command.effects },
+                { name: card.command.name, effects: [effectData] },
                 target,
                 caster,
                 effectData.duration,
@@ -2297,8 +2365,10 @@ document.addEventListener('DOMContentLoaded', () => {
         // Close targeting modal
         closeTargetingModal();
         
-        // Close tactic modal
+        // Close tactic modal, forgetting the window it was opened from so that it cannot reopen later
         tacticModal.style.display = 'none';
+        tacticModal.classList.remove('modal-stack-top');
+        previousModal = null;
         
         // Update effect display
         effectManager.updateEffectDisplay();
@@ -2676,6 +2746,11 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function proceedAfterRoundTwists() {
+        // After round 4 there is no next round to keep cards for
+        if (gameState.currentRound >= 4) {
+            startNextRound();
+            return;
+        }
         showCardDrawingModal();
     }
 
@@ -3297,12 +3372,19 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     
     function confirmCardDrawing() {
+        // Discard any cards that were neither kept nor discarded
+        (gameState.cardsByRound[gameState.currentRound] || []).forEach(cardNumber => {
+            if (getCardStatus(cardNumber) === 'Pending') setCardStatus(cardNumber, 'Discarded');
+        });
+
         // Close card drawing modal
         cardDrawingModal.style.display = 'none';
-        
-        // Move to next round
+        startNextRound();
+    }
+
+    /** Moves on to choosing who goes first, or ends the game after round 4. */
+    function startNextRound() {
         gameState.currentRound++;
-        gameState.roundTurnsCompleted = 0; // Reset for new round
         
         // Clean up effects that expire at round change
         effectManager.cleanupExpiredEffects();
@@ -3621,6 +3703,7 @@ document.addEventListener('DOMContentLoaded', () => {
 		gameState.armyRuleUsage = {};
 		effectManager.activeEffects = [];
 		effectManager.updateEffectDisplay();
+		refreshAbilityButtons();
 		
 		gameSetup.style.display = 'flex';
 		gameInProgress.style.display = 'none';
@@ -3673,6 +3756,10 @@ document.addEventListener('DOMContentLoaded', () => {
         gameState.startingPlayer = startingPlayer;
         gameState.currentTurn = startingPlayer;
         gameState.roundTurnsCompleted = 0; // Reset turn counter for new round
+        
+        // Now that it is known whose hero phase this is, end the effects that last until it
+        effectManager.cleanupExpiredEffects();
+        effectManager.updateEffectDisplay();
         
         // Hide turn order selection
         turnOrderSelection.style.display = 'none';

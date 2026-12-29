@@ -150,19 +150,6 @@
       "timing": "Passive",
       "frequency": "N/A",
       "description": "This general’s weapons crackle with electric power, ready to be discharged. Effect: Your general’s Akhelian Royal Weapons have Charge (+1 Damage).",
-      "legacy_effects": [
-        {
-          "type": "addAbility",
-          "target": {
-            "unit": "Akhelian King"
-          },
-          "ability": {
-            "name": "Charge (+1 Damage)",
-            "description": "Add 1 to the Damage characteristic of Akhelian Royal Weapons if this unit charged in the same turn.",
-            "weapon": "Akhelian Royal Weapons"
-          }
-        }
-      ],
       "effects": [
         {
           "type": "addAbility",

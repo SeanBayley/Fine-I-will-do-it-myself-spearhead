@@ -408,17 +408,8 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    const FACTION_THEME_CLASSES = [
-        'stormcast-eternals',
-        'skaven',
-        'seraphon',
-        'ossiarch-bonereapers',
-        'sylvaneth',
-        'daughters-of-khaine',
-        'cities-of-sigmar',
-        'helsmiths-of-hashut',
-        'idoneth-deepkin'
-    ];
+    // Every faction must be here, or its colours stay on when the turn passes to the other side
+    const FACTION_THEME_CLASSES = Object.keys(FACTION_VS_COLORS);
 
     function applyActiveArmyChrome() {
         const active = match.sides[match.activeSide];
@@ -931,6 +922,13 @@ document.addEventListener('DOMContentLoaded', () => {
         showTurnOrderSelection();
     }
 
+    function showTacticStatus(status) {
+        const statusEl = document.getElementById('match-tactic-status');
+        if (!statusEl) return;
+        statusEl.textContent = status;
+        statusEl.className = `status-${status.toLowerCase()}`;
+    }
+
     function openTacticModal(sideId, cardNumber, fromModal = null) {
         const side = match.sides[sideId];
         const tactic = battleTactics.find((t) => t.cardNumber === cardNumber);
@@ -943,12 +941,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         openTacticContext = { sideId, cardNumber };
         const status = getCardStatus(side, cardNumber);
-        const statusEl = document.getElementById('match-tactic-status');
-        if (statusEl) {
-            statusEl.textContent = status;
-            statusEl.className = '';
-            statusEl.classList.add(`status-${status.toLowerCase()}`);
-        }
+        showTacticStatus(status);
 
         // The card belongs to a side, so colour it and its buttons for that side whoever's turn it is
         const sideStyles = getComputedStyle(document.getElementById(`side-panel-${side.id}`));
@@ -1225,15 +1218,12 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function continueToNextTurn() {
-        const endingSideId = match.activeSide;
         match.roundTurnsCompleted += 1;
         match.activeSide = match.activeSide === 'A' ? 'B' : 'A';
         match.currentPhase = 0;
 
-        // Reset per-turn usage on the side that just finished
-        if (match.sides[endingSideId]) {
-            abilities.resetAbilityUsage(match.sides[endingSideId], 'per_turn');
-        }
+        // Both sides get per-turn uses back, as either can use abilities during a turn
+        Object.values(match.sides).forEach((side) => abilities.resetAbilityUsage(side, 'per_turn'));
 
         updateScoreDisplays();
 
@@ -1908,6 +1898,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (getCardStatus(side, openTacticContext.cardNumber) !== 'Pending') return;
         // INTENTIONAL: Used removes the card from end-of-turn scoring (command OR score).
         setCardStatus(side, openTacticContext.cardNumber, 'Used');
+        showTacticStatus('Used');
         useCommandBtn.textContent = 'Command Used';
         useCommandBtn.disabled = true;
         renderSideCards(side);

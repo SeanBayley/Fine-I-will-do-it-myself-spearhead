@@ -26,6 +26,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let currentStep = 'ruleset'; // ruleset | A | B
     let pendingSelection = { faction: null, ability: null, enhancement: null };
     let factionPickerApi = null;
+    let latestLoad = 0; // Only the newest faction request may fill the page
     let matchSetup = loadMatchSetup();
 
     function loadMatchSetup() {
@@ -323,6 +324,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function loadAndDisplayFaction(selectedDataFile, preselect = null) {
+        latestLoad += 1;
+        const thisLoad = latestLoad;
         document.body.className = '';
         pendingSelection = { faction: selectedDataFile || null, ability: null, enhancement: null };
 
@@ -352,6 +355,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 return response.json();
             })
             .then((factionData) => {
+                if (thisLoad !== latestLoad) return;
                 if (factionData.factionId) {
                     document.body.classList.add(factionData.factionId);
                 }
@@ -374,6 +378,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 checkSelectionsComplete();
             })
             .catch((error) => {
+                if (thisLoad !== latestLoad) return;
                 console.error('Error loading spearhead data for match setup:', error);
                 armyRulesContainer.innerHTML = '<h3>Army Rules</h3><p>Error loading data.</p>';
                 factionRulesSection.style.display = 'block';
