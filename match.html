@@ -285,6 +285,8 @@
     <div id="match-tactic-modal" class="modal" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="match-tactic-title">
         <div class="modal-content tactic-modal-content">
             <div class="modal-header tactic-modal-header">
+                <div id="match-tactic-number" class="tactic-card-number"></div>
+                <p id="match-tactic-owner" class="tactic-card-owner"></p>
                 <h3 id="match-tactic-title">Battle Tactic</h3>
                 <button type="button" id="match-tactic-modal-close-x" class="modal-close" aria-label="Close card details">&times;</button>
             </div>
@@ -307,11 +309,11 @@
                         <div class="command-row"><strong>Effect:</strong> <span id="match-command-effect"></span></div>
                     </div>
                 </div>
-                <div class="tactic-buttons">
-                    <button id="match-use-command-btn" class="use-command-btn">Use Command</button>
-                    <button id="match-close-tactic-btn" class="close-tactic-btn">Close</button>
-                </div>
             </div>
+        </div>
+        <div class="tactic-buttons">
+            <button id="match-use-command-btn" class="use-command-btn">Use Command</button>
+            <button id="match-close-tactic-btn" class="close-tactic-btn">Close</button>
         </div>
     </div>
 
