@@ -950,8 +950,15 @@ document.addEventListener('DOMContentLoaded', () => {
             statusEl.classList.add(`status-${status.toLowerCase()}`);
         }
 
-        document.getElementById('match-tactic-title').textContent =
-            `${side.displayName}: ${tactic.name}`;
+        // The card belongs to a side, so colour it and its buttons for that side whoever's turn it is
+        const sideStyles = getComputedStyle(document.getElementById(`side-panel-${side.id}`));
+        ['--primary-color', '--primary-color-rgb', '--primary-500', '--primary-600'].forEach((name) => {
+            tacticModal.style.setProperty(name, sideStyles.getPropertyValue(name));
+        });
+
+        document.getElementById('match-tactic-number').textContent = cardNumber;
+        document.getElementById('match-tactic-owner').textContent = side.displayName;
+        document.getElementById('match-tactic-title').textContent = tactic.name;
         document.getElementById('match-tactic-description').textContent = tactic.description || '';
         document.getElementById('match-tactic-requirement').textContent = tactic.requirement || '';
         document.getElementById('match-command-name').textContent = tactic.command?.name || '—';

@@ -2927,7 +2927,8 @@ document.addEventListener('DOMContentLoaded', () => {
         const commandDeclare = document.getElementById('command-declare');
         const commandEffect = document.getElementById('command-effect');
         
-        tacticTitle.textContent = `${tactic.name} (Card ${cardNumber})`;
+        tacticTitle.textContent = tactic.name;
+        document.getElementById('tactic-number').textContent = cardNumber;
         tacticDescription.textContent = tactic.description;
         tacticRequirement.textContent = tactic.requirement;
         commandName.textContent = tactic.command.name;

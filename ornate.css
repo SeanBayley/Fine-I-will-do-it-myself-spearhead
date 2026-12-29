@@ -72,7 +72,9 @@
 .next-phase-btn::after,
 .turn-order-btn::after,
 .view-all-cards-btn::after,
-.spearhead-option::after {
+.spearhead-option::after,
+#tactic-modal .tactic-buttons button::after,
+#match-tactic-modal .tactic-buttons button::after {
     --cap: 2.4rem;
     content: '';
     position: absolute;
@@ -361,6 +363,230 @@ details.unit-card > summary.unit-summary::before {
         grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 0.4rem;
     }
+}
+
+/* --- Card details: the full card, sized to its text, with its buttons below --- */
+#tactic-modal,
+#match-tactic-modal {
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+#tactic-modal .tactic-modal-content,
+#match-tactic-modal .tactic-modal-content {
+    --card-h: calc(96dvh - 3.75rem);
+    --card-w: min(94vw, 30rem, calc(var(--card-h) / 1.25));
+    --card-inset: 0.5rem;
+    /* one unit of the artwork, which is 119.1 wide */
+    --u: calc((var(--card-w) - 2 * var(--card-inset)) / 119.1);
+    position: relative;
+    box-sizing: border-box;
+    width: var(--card-w) !important;
+    max-width: none !important;
+    min-height: min(var(--card-h), calc(var(--card-w) * 1.6));
+    max-height: var(--card-h) !important;
+    padding: calc(var(--card-inset) + 24 * var(--u)) calc(var(--card-inset) + 15 * var(--u)) calc(var(--card-inset) + 24 * var(--u)) !important;
+    text-align: center;
+    border-radius: 0.9rem;
+    background: color-mix(in srgb, var(--primary-color) 10%, #1b1b1b);
+}
+
+/* Five strips: the top, side ornaments and bottom keep their shape and only
+   the rails between them stretch */
+#tactic-modal .tactic-modal-content::after,
+#match-tactic-modal .tactic-modal-content::after {
+    --cap: calc(49 * var(--u));
+    --mid: calc(35 * var(--u));
+    --rail: calc((100% - 2 * var(--cap) - var(--mid)) / 2 + 2px);
+    content: '';
+    position: absolute;
+    inset: var(--card-inset);
+    pointer-events: none;
+    background-color: color-mix(in srgb, var(--primary-color) 80%, white);
+    -webkit-mask:
+        url('images/ui/card-top.svg') top / 100% var(--cap) no-repeat,
+        url('images/ui/card-bottom.svg') bottom / 100% var(--cap) no-repeat,
+        url('images/ui/card-mid.svg') center / 100% var(--mid) no-repeat,
+        url('images/ui/card-rail-a.svg') left 0 top calc(var(--cap) - 1px) / 100% var(--rail) no-repeat,
+        url('images/ui/card-rail-b.svg') left 0 bottom calc(var(--cap) - 1px) / 100% var(--rail) no-repeat;
+    mask:
+        url('images/ui/card-top.svg') top / 100% var(--cap) no-repeat,
+        url('images/ui/card-bottom.svg') bottom / 100% var(--cap) no-repeat,
+        url('images/ui/card-mid.svg') center / 100% var(--mid) no-repeat,
+        url('images/ui/card-rail-a.svg') left 0 top calc(var(--cap) - 1px) / 100% var(--rail) no-repeat,
+        url('images/ui/card-rail-b.svg') left 0 bottom calc(var(--cap) - 1px) / 100% var(--rail) no-repeat;
+}
+
+#tactic-modal .tactic-modal-header,
+#match-tactic-modal .tactic-modal-header {
+    position: static;
+    display: block;
+    padding: 0 0 0.4rem;
+    border: 0;
+    background: none;
+}
+
+#tactic-modal .tactic-modal-header h3,
+#match-tactic-modal .tactic-modal-header h3 {
+    font-size: 1.35rem;
+    text-align: center;
+}
+
+.tactic-card-number {
+    position: absolute;
+    top: calc(var(--card-inset) + 12 * var(--u));
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: color-mix(in srgb, var(--primary-color) 80%, white);
+    font-size: calc(8.5 * var(--u));
+    font-weight: 700;
+    line-height: 1;
+}
+
+.tactic-card-owner {
+    margin: 0 0 0.15rem;
+    color: color-mix(in srgb, var(--primary-color) 70%, white);
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+#tactic-modal .modal-close,
+#match-tactic-modal .modal-close {
+    position: absolute;
+    top: 0.25rem;
+    right: 0.25rem;
+    z-index: 1;
+    background: #1b1b1b;
+}
+
+#tactic-modal .tactic-modal-body,
+#match-tactic-modal .tactic-modal-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    padding: 0 0.25rem 0.75rem;
+    text-align: center;
+    /* fades the last line so it is clear when there is more to scroll to */
+    -webkit-mask: linear-gradient(#000 calc(100% - 1rem), transparent);
+    mask: linear-gradient(#000 calc(100% - 1rem), transparent);
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--primary-color) 60%, transparent) transparent;
+}
+
+#tactic-modal .tactic-section,
+#tactic-modal .command-section,
+#match-tactic-modal .tactic-section,
+#match-tactic-modal .command-section {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+}
+
+/* The title already says which tactic this is */
+#tactic-modal .tactic-section > h4,
+#match-tactic-modal .tactic-section > h4 {
+    display: none;
+}
+
+#tactic-modal .requirement-section,
+#match-tactic-modal .requirement-section {
+    margin-top: 0.5rem;
+    padding-top: 0;
+    border: 0;
+}
+
+#tactic-modal .requirement-section h5,
+#match-tactic-modal .requirement-section h5,
+#tactic-modal .command-section h4,
+#match-tactic-modal .command-section h4,
+#tactic-modal .command-row strong,
+#match-tactic-modal .command-row strong {
+    margin-bottom: 0.25rem;
+    color: color-mix(in srgb, var(--primary-color) 70%, white);
+}
+
+#tactic-modal .command-details,
+#match-tactic-modal .command-details {
+    gap: 0.25rem;
+}
+
+#match-tactic-modal .match-tactic-status-line {
+    margin: 0 0 0.25rem;
+}
+
+#tactic-modal .requirement-section p,
+#match-tactic-modal .requirement-section p {
+    font-size: 14px;
+}
+
+#tactic-modal .command-section::before,
+#match-tactic-modal .command-section::before {
+    content: '';
+    display: block;
+    aspect-ratio: 965 / 61;
+    margin: 0.5rem 0;
+    background-color: color-mix(in srgb, var(--primary-color) 80%, white);
+    -webkit-mask: url('images/ui/divider-rune.svg') center / contain no-repeat;
+    mask: url('images/ui/divider-rune.svg') center / contain no-repeat;
+}
+
+#tactic-modal .command-row,
+#match-tactic-modal .command-row {
+    display: block;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+#tactic-modal .command-row span,
+#match-tactic-modal .command-row span {
+    padding: 0;
+}
+
+#tactic-modal .tactic-buttons,
+#match-tactic-modal .tactic-buttons {
+    flex-direction: row;
+    gap: 0.6rem;
+    width: min(94vw, 26rem);
+    margin: 0;
+}
+
+#tactic-modal .tactic-buttons button,
+#match-tactic-modal .tactic-buttons button {
+    position: relative;
+    flex: 1;
+    width: auto;
+    min-height: 3rem;
+    padding: 0.5rem 1.1rem;
+    border-color: transparent;
+    border-radius: 0.7rem;
+    background: color-mix(in srgb, var(--primary-color) 10%, #161616);
+    color: var(--text-color);
+    font-size: 0.95rem;
+    line-height: 1.15;
+}
+
+#tactic-modal .tactic-buttons button:not(:disabled):hover,
+#match-tactic-modal .tactic-buttons button:not(:disabled):hover {
+    background: color-mix(in srgb, var(--primary-color) 24%, #161616);
+}
+
+#tactic-modal .tactic-buttons button::after,
+#match-tactic-modal .tactic-buttons button::after {
+    --cap: 1.9rem;
+}
+
+/* Dimmed by colour, so the page behind does not show through */
+#tactic-modal .tactic-buttons button:disabled,
+#match-tactic-modal .tactic-buttons button:disabled {
+    opacity: 1;
+    color: color-mix(in srgb, var(--text-color) 55%, #161616);
+}
+
+#tactic-modal .tactic-buttons button:disabled::after,
+#match-tactic-modal .tactic-buttons button:disabled::after {
+    opacity: 0.4;
 }
 
 /* --- Twist cards: rune strips and eyes --- */
