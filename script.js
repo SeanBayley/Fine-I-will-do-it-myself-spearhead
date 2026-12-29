@@ -38,6 +38,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const ENHANCEMENT_KEY = 'selectedEnhancement';
 
     let factionPickerApi = null;
+    let latestLoad = 0; // Only the newest faction request may fill the page
     let currentSpearheadMeta = null;
 
     // --- Helper function to check if both selections are made ---
@@ -233,6 +234,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // --- Function to Load and Display Spearhead Data ---
     function loadAndDisplayFaction(selectedDataFile, isRestoring = false) {
+        latestLoad += 1;
+        const thisLoad = latestLoad;
         document.body.className = '';
 
         if (selectedDataFile) {
@@ -274,6 +277,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 return response.json();
             })
             .then((factionData) => {
+                if (thisLoad !== latestLoad) return;
                 console.log('Fetched spearhead data:', factionData);
                 currentFactionData = factionData;
                 currentSpearheadMeta = {
@@ -330,6 +334,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 checkSelectionsComplete();
             })
             .catch((error) => {
+                if (thisLoad !== latestLoad) return;
                 console.error('Error loading spearhead data:', error);
                 currentFactionData = null;
                 currentSpearheadMeta = null;

@@ -18,3 +18,7 @@ This project aims to create a web page that consolidates the rules for Age of Si
 - [ ] Implement enhancement display
 - [ ] Ensure responsiveness and cross-browser compatibility (including Opera GX)
 - [ ] Final testing and deployment 
+
+## Tests
+
+`npm test` plays solo and two-player games in a hidden Chrome or Edge window and checks the army data. It needs no packages; set `CHROME_PATH` if your browser is installed somewhere unusual.

@@ -47,6 +47,7 @@ window.createMatchAbilityToolkit = function createMatchAbilityToolkit(options) {
             turn: match.activeSide,
             phase: match.currentPhase,
             round: match.currentRound,
+            roundTurnsCompleted: match.roundTurnsCompleted,
             phaseNames: match.phaseNames || [
                 'Hero Phase',
                 'Movement Phase',
@@ -97,15 +98,12 @@ window.createMatchAbilityToolkit = function createMatchAbilityToolkit(options) {
                 case 'until_start_of_next_hero_phase': {
                     // Shield of Azyr: lasts until the start of that side's next hero phase
                     const heroPhaseIndex = 0;
-                    if (clock.phase !== heroPhaseIndex) return false;
-                    if (clock.turn !== this.appliedAt.turn) return false;
-                    if (clock.round === this.appliedAt.round && this.appliedAt.phase === heroPhaseIndex) {
-                        return false;
-                    }
-                    return (
-                        clock.round > this.appliedAt.round ||
-                        (clock.round === this.appliedAt.round && this.appliedAt.phase > heroPhaseIndex)
-                    );
+                    const owner = this.sourceSideId || this.appliedAt.turn;
+                    // Between rounds nobody has started a turn yet, so it cannot be anyone's hero phase
+                    if (clock.roundTurnsCompleted >= 2) return false;
+                    if (clock.phase !== heroPhaseIndex || clock.turn !== owner) return false;
+                    // Still in the turn it was used in — keep it
+                    return clock.round !== this.appliedAt.round || this.appliedAt.turn !== owner;
                 }
                 default:
                     return false;
@@ -179,6 +177,13 @@ window.createMatchAbilityToolkit = function createMatchAbilityToolkit(options) {
                     unitKeywords.some((uk) => uk.toLowerCase() === keyword.toLowerCase())
                 );
                 if (!ok) return false;
+            }
+            // At least one of these is enough, e.g. "an INFANTRY or CAVALRY unit"
+            if (criteria.any_keywords?.length) {
+                const unitKeywords = (unit.keywords || []).map((keyword) => keyword.toLowerCase());
+                if (!criteria.any_keywords.some((keyword) => unitKeywords.includes(keyword.toLowerCase()))) {
+                    return false;
+                }
             }
             // exclude_self only applies when targeting your own army
             if (!isEnemyTargeting(ability)) {
@@ -484,31 +489,41 @@ window.createMatchAbilityToolkit = function createMatchAbilityToolkit(options) {
         return `${unitName}:${abilityName}`;
     }
 
-    function canUseAbility(side, unitName, abilityName) {
-        const key = getAbilityUsageKey(unitName, abilityName);
-        const usage = side.abilityUsage[key];
-        if (!usage) {
-            const unit = side.factionData?.units?.find((u) => u.name === unitName);
-            const ability = unit?.abilities?.find((a) => a.name === abilityName);
-            if (ability?.usage) {
-                side.abilityUsage[key] = {
-                    used: 0,
-                    maxUses: ability.usage.max_uses,
-                    resetPeriod: ability.usage.reset_period
-                };
-            }
-            return true;
+    /** Uses spent of a unit's ability, or null when it can be used any number of times. */
+    function getUnitAbilityUsage(side, unitName, abilityName) {
+        const unit = side.factionData?.units?.find((u) => u.name === unitName);
+        const limits = unit?.abilities?.find((a) => a.name === abilityName)?.usage;
+        if (!limits) return null;
+
+        // The selected enhancement is on the unit card and in the phase rules, and both share one count
+        const isEnhancement = abilityName === side.enhancement;
+        const store = isEnhancement ? side.enhancementUsage : side.abilityUsage;
+        const key = isEnhancement ? `enhancement_${abilityName}` : getAbilityUsageKey(unitName, abilityName);
+        if (!store[key]) {
+            store[key] = { used: 0, maxUses: limits.max_uses, resetPeriod: limits.reset_period };
         }
-        return usage.used < usage.maxUses;
+        return store[key];
+    }
+
+    function canUseAbility(side, unitName, abilityName) {
+        const usage = getUnitAbilityUsage(side, unitName, abilityName);
+        return !usage || usage.used < usage.maxUses;
     }
 
     function useAbility(side, unitName, abilityName) {
-        const key = getAbilityUsageKey(unitName, abilityName);
-        const usage = side.abilityUsage[key];
+        const usage = getUnitAbilityUsage(side, unitName, abilityName);
         if (usage) {
             usage.used += 1;
             console.log(`Side ${side.id} used ${abilityName} (${usage.used}/${usage.maxUses})`);
+            if (abilityName === side.enhancement) populateUnifiedPhaseRules(getMatch().sides);
         }
+    }
+
+    /** Whether it is a turn this side may use the ability in: its own, or any turn for "any" and "enemy" phases. */
+    function isUsableThisTurn(side, ability) {
+        const match = getMatch();
+        if (!match.isActive) return false;
+        return match.activeSide === side.id || /\b(any|enemy)\b/i.test(`${ability.timing} ${ability.frequency}`);
     }
 
     function resetAbilityUsage(side, resetPeriod) {
@@ -862,7 +877,7 @@ window.createMatchAbilityToolkit = function createMatchAbilityToolkit(options) {
                     if (item.targeting && item.effects && side) {
                         const canUse = canUsePhaseAbility(side, item);
                         const usageText = item.usage ? getUsageText(side, item) : '';
-                        const enabled = canUse && match.isActive && match.activeSide === item.sideId;
+                        const enabled = canUse && isUsableThisTurn(side, item);
                         listItem.innerHTML = `
                             <div class="phase-ability-row ability-with-button">
                                 ${chip}
@@ -977,19 +992,19 @@ window.createMatchAbilityToolkit = function createMatchAbilityToolkit(options) {
         showTargetingModal(side, abilityForTargeting, caster);
     }
 
+    // Only effects with a duration are shown on units. Instant ones resolve at once, and entries
+    // without a duration (e.g. addAbility) describe how an enhancement changes the unit card.
+    function getLastingEffects(ability) {
+        return (ability.effects || []).filter((effect) => effect.duration && effect.duration !== 'instant');
+    }
+
     function applyPhaseAbilityEffects(side, abilityData, target, source, caster) {
         const relation = isEnemyTargeting(abilityData) ? 'hostile' : 'friendly';
         const targetSide = getTargetPoolSide(side, abilityData) || side;
 
-        (abilityData.effects || []).forEach((effectData) => {
-            if (effectData.duration === 'instant') {
-                console.log(
-                    `Side ${side.id} instant effect (${relation}): ${effectData.description} → ${target.name} [side ${targetSide.id}]`
-                );
-                return;
-            }
+        getLastingEffects(abilityData).forEach((effectData) => {
             const effect = new AbilityEffect(
-                { name: abilityData.name, effects: abilityData.effects },
+                { name: abilityData.name, effects: [effectData] },
                 target,
                 caster,
                 effectData.duration,
@@ -1011,6 +1026,7 @@ window.createMatchAbilityToolkit = function createMatchAbilityToolkit(options) {
         }
 
         targetSide.effectManager.updateEffectDisplay();
+        renderSideUnits(side);
         if (targetSide.id !== side.id) {
             renderSideUnits(targetSide);
         }
@@ -1045,7 +1061,8 @@ window.createMatchAbilityToolkit = function createMatchAbilityToolkit(options) {
 
     function applyAbilityEffects(side, ability, target, caster) {
         if (!ability.effects) {
-            console.warn('Ability has no effects', ability.name);
+            // Nothing to show on the target, but the use still counts
+            useAbility(side, caster.name, ability.name);
             return;
         }
         if (!side.effectManager.validateEffectData({ ability, target, caster })) return;
@@ -1054,15 +1071,9 @@ window.createMatchAbilityToolkit = function createMatchAbilityToolkit(options) {
         const targetSide = getTargetPoolSide(side, ability) || side;
 
         useAbility(side, caster.name, ability.name);
-        ability.effects.forEach((effectData) => {
-            if (effectData.duration === 'instant') {
-                console.log(
-                    `Side ${side.id} instant unit effect (${relation}): ${effectData.description} → ${target.name}`
-                );
-                return;
-            }
+        getLastingEffects(ability).forEach((effectData) => {
             const effect = new AbilityEffect(
-                ability,
+                { ...ability, effects: [effectData] },
                 target,
                 caster,
                 effectData.duration,
@@ -1092,8 +1103,9 @@ window.createMatchAbilityToolkit = function createMatchAbilityToolkit(options) {
         document.getElementById(targetingModalIds.abilityName).textContent = ability.name;
         document.getElementById(targetingModalIds.abilityDescription).textContent = ability.description || '';
         document.getElementById(targetingModalIds.range).textContent = `Range: ${ability.targeting?.range || '—'}`;
-        const keywords = ability.targeting?.targeting_criteria?.keywords || [];
-        document.getElementById(targetingModalIds.keywords).textContent = `Keywords: ${keywords.join(', ') || 'Any'}`;
+        const { keywords = [], any_keywords: anyKeywords = [] } = ability.targeting?.targeting_criteria || {};
+        document.getElementById(targetingModalIds.keywords).textContent =
+            `Keywords: ${keywords.join(', ') || anyKeywords.join(' or ') || 'Any'}`;
 
         const grid = document.getElementById(targetingModalIds.grid);
         grid.innerHTML = '';
@@ -1216,10 +1228,9 @@ window.createMatchAbilityToolkit = function createMatchAbilityToolkit(options) {
                 const frequency = escapeHtml(ability.frequency || '');
                 if (ability.targeting) {
                     const canUse = canUseAbility(side, unit.name, ability.name);
-                    const usage = side.abilityUsage[getAbilityUsageKey(unit.name, ability.name)];
+                    const usage = getUnitAbilityUsage(side, unit.name, ability.name);
                     const usageText = usage ? ` (${usage.used}/${usage.maxUses})` : '';
-                    const match = getMatch();
-                    const enabled = canUse && match.isActive && match.activeSide === side.id;
+                    const enabled = canUse && isUsableThisTurn(side, ability);
                     abilitiesHtml += `<li class="ability-with-button">
                         <span class="ability-name" data-description="${description}" data-timing="${timing}" data-frequency="${frequency}">${escapeHtml(ability.name)}${usageText}</span>
                         <button type="button" class="ability-activate-btn ${enabled ? '' : 'disabled'}"
